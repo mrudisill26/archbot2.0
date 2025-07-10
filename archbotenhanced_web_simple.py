@@ -1314,7 +1314,7 @@ WEB_TEMPLATE = '''
                         <input type="text" id="messageInput" class="input-field" 
                                placeholder="Ask about architecture patterns, demos, or best practices..." 
                                autocomplete="off">
-                        <button id="sendBtn" class="send-btn">Send 🚀</button>
+                        <button id="sendBtn" class="send-btn">Send</button>
                     </div>
                     
                     <div id="suggestions" class="suggestions">
