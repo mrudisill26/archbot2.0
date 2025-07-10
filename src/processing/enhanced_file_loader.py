@@ -146,6 +146,14 @@ class EnhancedFileLoader:
         """
         structured_metadata = {}
         
+        # First, look for URL field at the top of the file (before MetaData section)
+        url_pattern = r':url @(.+?)(?=\n|$)'
+        url_match = re.search(url_pattern, content, re.IGNORECASE)
+        if url_match:
+            url = url_match.group(1).strip()
+            if url:
+                structured_metadata['url'] = url
+        
         # Look for MetaData section
         metadata_pattern = r'MetaData:\s*\n(.*?)(?=\n\n|\n[A-Z]|\n_|\nSome|\Z)'
         metadata_match = re.search(metadata_pattern, content, re.DOTALL | re.IGNORECASE)
