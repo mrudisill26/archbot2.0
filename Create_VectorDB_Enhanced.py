@@ -21,12 +21,9 @@ sys.path.append(str(Path(__file__).parent.parent))
 from config.settings import Settings
 from src.processing.text_splitter import TextSplitter
 from src.processing.embedder import Embedder
+from src.processing.enhanced_file_loader import EnhancedFileLoader
 from src.vectorstore.chroma_store import ChromaStore
 from langchain_core.documents import Document
-
-# Import our enhanced file loader
-sys.path.append(str(Path(__file__).parent.parent / "src" / "processing"))
-from enhanced_file_loader import EnhancedFileLoader
 
 # ============================================================================
 # CONFIGURATION SECTION
