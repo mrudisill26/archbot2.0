@@ -1059,10 +1059,44 @@ WEB_TEMPLATE = '''
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <style>
+        @import url('https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@300;400;500;600;700&display=swap');
+        
         * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        .red-hat-text-regular {
+            font-family: "Red Hat Text", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: 400;
+            font-style: normal;
+        }
+        
+        .red-hat-text-medium {
+            font-family: "Red Hat Text", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: 500;
+            font-style: normal;
+        }
+        
+        .red-hat-text-semibold {
+            font-family: "Red Hat Text", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: 600;
+            font-style: normal;
+        }
+        
+        .red-hat-text-bold {
+            font-family: "Red Hat Text", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: 700;
+            font-style: normal;
+        }
+        
         body { 
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: #fce3e3;
+            font-family: "Red Hat Text", -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-optical-sizing: auto;
+            font-weight: 400;
+            font-style: normal;
+            background: #e0e0e0;
             min-height: 100vh;
             padding: 20px;
         }
