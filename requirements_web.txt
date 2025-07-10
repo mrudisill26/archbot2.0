@@ -1,0 +1,9 @@
+# Additional requirements for web interface functionality
+# Install with: pip install -r requirements_web.txt
+
+# Chainlit for web chat interface
+chainlit>=1.0.0
+
+# All other dependencies are already included in requirements.txt
+# Make sure to install the base requirements first:
+# pip install -r requirements.txt 

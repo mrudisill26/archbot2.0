@@ -1,0 +1,31 @@
+# Enhanced ArchBotTwo Web Interface Requirements
+
+# Core AI/ML dependencies
+langchain>=0.1.0
+chromadb>=0.4.0
+google-generativeai>=0.3.0
+python-dotenv>=1.0.0
+numpy>=1.24.0
+pandas>=2.0.0
+
+# Web Framework dependencies
+flask>=2.3.0
+flask-cors>=4.0.0
+flask-session>=0.5.0
+chainlit>=1.0.0
+uvicorn>=0.24.0
+fastapi>=0.104.0
+
+# Additional utilities
+requests>=2.31.0
+pydantic>=2.0.0
+typing-extensions>=4.8.0
+aiofiles>=23.0.0
+
+# Development and testing
+pytest>=7.4.0
+pytest-asyncio>=0.21.0
+
+# Optional performance enhancements
+redis>=5.0.0  # For production session storage
+gunicorn>=21.0.0  # For production deployment 
