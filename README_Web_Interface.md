@@ -2,6 +2,8 @@
 
 A sophisticated web interface for the Enhanced ArchBotTwo system that provides an intelligent, conversational search experience for architecture assets and technical documentation.
 
+> **📁 Data Files Included**: This repository comes with 74 architecture documents already uploaded in the `./data/raw` directory. No additional data setup is required!
+
 ## 🚀 Features
 
 ### Core Capabilities
@@ -31,6 +33,15 @@ A sophisticated web interface for the Enhanced ArchBotTwo system that provides a
 ### Required Services
 - **Google Gemini API Key**: For AI-powered responses
 - **Vector Database**: Pre-created using `Create_VectorDB_Enhanced.py`
+- **Data Files**: Architecture documents are already included in the repository
+
+## ⚡ Quick Start
+
+Since the data files are already included in the repository, you can get started quickly:
+
+1. **Set up your environment** → Get your Google Gemini API key
+2. **Create the vector database** → Index the included 74 architecture documents  
+3. **Run the web interface** → Start chatting with your architecture assets!
 
 ## 🛠️ Installation
 
@@ -85,18 +96,20 @@ LOG_LEVEL=INFO
 
 ### 3. Create Vector Database (Required)
 
-Before running the web interface, you need a vector database:
+Before running the web interface, you need a vector database. The architecture documents are already included in the repository:
 
 ```bash
-# Create vector database from your architecture documents
+# Create vector database from the included architecture documents
 python Create_VectorDB_Enhanced.py --source ./data/raw --output ./vectordb
 ```
 
 This process will:
-- Index all your architecture documents
-- Extract metadata and titles
+- Index all the included architecture documents (74 files already available)
+- Extract metadata and titles from the existing documents
 - Create embeddings using Google Gemini
 - Store everything in ChromaDB
+
+**Note**: The data files are already uploaded to the repository in the `./data/raw` directory, so no additional data setup is required.
 
 ## 🚀 Running the Application
 
@@ -302,7 +315,7 @@ GET /api/health                   # Health check
 
 #### 1. "No vector databases found"
 ```bash
-# Solution: Create vector database first
+# Solution: Create vector database first (data files are already included)
 python Create_VectorDB_Enhanced.py --source ./data/raw --output ./vectordb
 ```
 
@@ -345,7 +358,7 @@ export LOG_LEVEL=DEBUG
 
 ### Update Vector Database
 ```bash
-# Rebuild with new documents
+# Rebuild with existing documents (or add new ones to ./data/raw)
 python Create_VectorDB_Enhanced.py --source ./data/raw --output ./vectordb
 
 # The web interface will automatically use the latest database
