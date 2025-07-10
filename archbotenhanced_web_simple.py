@@ -1109,10 +1109,25 @@ WEB_TEMPLATE = '''
             overflow: hidden;
         }
         .header { 
-            background: #a60000;
-            color: white; 
+            background: white;
+            color: black; 
             padding: 30px; 
-            text-align: center; 
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .header-logo {
+            flex: 0 0 auto;
+            margin-right: 30px;
+        }
+        .header-logo img {
+            height: 50px;
+            width: auto;
+            border-radius: 8px;
+        }
+        .header-text {
+            flex: 1;
+            text-align: right;
         }
         .header h1 { font-size: 2.5em; margin-bottom: 10px; }
         .header p { font-size: 1.2em; opacity: 0.9; }
@@ -1154,6 +1169,7 @@ WEB_TEMPLATE = '''
         .bot-message { 
             background: white; 
             border: 1px solid #e9ecef;
+            padding: 12px;
             box-shadow: 0 2px 5px rgba(0,0,0,0.1);
         }
         .input-area { 
@@ -1176,7 +1192,7 @@ WEB_TEMPLATE = '''
         }
         .input-field:focus { border-color: #667eea; }
         .send-btn { 
-            background: #a60000; 
+            background: #ee0000; 
             color: white; 
             border: none; 
             padding: 15px 30px; 
@@ -1261,15 +1277,20 @@ WEB_TEMPLATE = '''
 <body>
     <div class="container">
         <div class="header">
-            <h1>ArchBot</h1>
-            <p>Advanced Architecture Asset Intelligence</p>
+            <div class="header-logo">
+                <img src="https://www.redhat.com/architect/portfolio/images/site-logo.png" alt="ArchBot Logo" />
+            </div>
+            <div class="header-text">
+                <h1>ArchBot</h1>
+                <p>Advanced Architecture Asset Intelligence</p>
+            </div>
         </div>
         
         <div class="chat-area">
             <div class="chat-main">
                 <div id="messages" class="messages">
                     <div class="bot-message">
-                        <strong>🎯 Welcome to Enhanced ArchBotTwo!</strong><br><br>
+                        <strong>Welcome to ArchBot!</strong><br><br>
                         I can help you find architecture patterns, demos, and best practices from our asset repository.<br><br>
                         <strong>Try asking about:</strong>
                         <ul style="margin: 10px 0; padding-left: 20px;">
