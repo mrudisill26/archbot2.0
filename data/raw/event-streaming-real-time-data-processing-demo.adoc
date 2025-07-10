@@ -1,0 +1,58 @@
+= Event Streaming And Real Time Data Processing
+Vamsi Ravula
+:homepage: https://gitlab.com/osspa/portfolio-architecture-examples/
+:imagesdir: images
+:icons: font
+:source-highlighter: prettify
+:toc: left
+:toclevels: 5
+
+MetaData:
+Name:Event Streaming and Real Time Data Processing
+Summary:Build an event streaming platform with Red Hat Streams for Apache Kafka. Track user activity to develop a recommendation engine and leverage real-time data processing for insights.
+MetaDesc:This demo showcases the process of building an event streaming platform with Red Hat Streams for Apache Kafka. It guides users through tracking user activity to develop a recommendation engine. The demo highlights the capabilities of real-time data processing and event streaming to drive insights and enhance the user experience on various platforms.
+Keywords:Event Streaming, Real-time Data Processing, Red Hat Streams for Apache Kafka, User Activity Tracking, Recommendation Engine, Data-driven Insights, Apache Kafka, Data Processing
+Vertical:All
+Solution:ApplicationPlatform
+Platform:
+Product:OpenShift,AMQ
+ProductType:Demo
+
+== Introduction
+
+Welcome to a demo of building an event streaming platform with https://developers.redhat.com/products/streams-for-apache-kafka/overview[Red Hat Streams for Apache Kafka]. Learn how to track user activity on an ecommerce site to identify popular products and develop a recommendation engine.
+
+== Demo
+
+++++
+<!--ARCADE EMBED START-->
+<div style="position: relative; padding-bottom: calc(56.25% + 41px); height: 0; width: 100%;">
+  <iframe src="https://demo.arcade.software/ZSVqZDf5UOpCsBEJ3QyC?embed&embed_mobile=inline&embed_desktop=inline&show_copy_link=true" 
+          title="Event Streaming And Real Time Data Processing" 
+          frameborder="0" 
+          loading="lazy" 
+          webkitallowfullscreen 
+          mozallowfullscreen 
+          allowfullscreen 
+          allow="clipboard-write" 
+          style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; color-scheme: light;" >
+  </iframe>
+</div>
+<!--ARCADE EMBED END-->
+++++
+
+== What's next
+Red Hat offers free programs and trials to get you started.
+
+--
+* Deploy this https://www.solutionpatterns.io/solution-pattern-recommendation-engine/solution-pattern-template/03-demo.html[demo] in your own environment
+* Download https://developers.redhat.com/products/streams-for-apache-kafka/overview[Streams for Apache Kafka]
+
+--
+
+== Provide feedback
+You can offer to help correct or enhance this architecture by filing an https://gitlab.com/osspa/portfolio-architecture-examples/-/blob/main/event-streaming-real-time-data-processing-demo.adoc[issue or submitting a merge request against this Portfolio Architecture product in our GitLab repositories].
+
+
+
+

@@ -1,0 +1,181 @@
+= Self-service provisioning with Red Hat Developer Hub Demo
+Valentina Rodriguez Sosa
+:homepage: https://gitlab.com/osspa/portfolio-architecture-examples/
+:imagesdir: images
+:icons: font
+:source-highlighter: prettify
+:toc: left
+:toclevels: 5
+
+MetaData:
+Name:Self-service provisioning with Red Hat Developer Hub Demo
+Summary:Enable self-service for OpenShift and app migration, simplifying VM creation and environment setup.
+MetaDesc:Explore Red Hat Developer Hub's self-service capabilities for OpenShift, ACS, and ACM. Simplify app migration, VM creation, and environment configuration with consistent, automated practices.
+Keywords:Platform Engineering, self-service, IDP, RHDH, OpenShift, Developer Experience, environments, Red Hat Developer Hub, application modernization, virtualization, developer productivity, and VMs.
+Vertical:All
+Solution:ApplicationPlatform
+Platform:
+Product:OpenShift,Developer Hub,OpenShift Virtualization
+ProductType:Demo
+
+== Introduction
+Gartner named Platform Engineering one of the top 10 strategic technology trends for 2024 and predicts that by 2026. Self-service is one of the core pillars of Platform Engineering. Click through for a high-level overview showcasing how Red Hat Developer Hub can be self-service, bringing capabilities from OpenShift, ACS, ACM, and third-party tools.
+
+== Demo
+
+=== Introduction to Self-service provisioning with Red Hat Developer Hub
+In this section, you will learn
+
+- Fundamentals of Red Hat Developer Hub
+- Overview of Software templates
+- Self-service with Red Hat Developer Hub
+- Application Archetypes
+
+++++
+<!--ARCADE EMBED START-->
+<div style="position: relative; padding-bottom: calc(56.25% + 41px); height: 0; width: 100%;">
+  <iframe src="https://demo.arcade.software/dH3WbyLaCj6PAncs9row?embed&embed_mobile=inline&embed_desktop=inline&show_copy_link=true" 
+          title="Introduction to Self-service provisioning with Red Hat Developer Hub" 
+          frameborder="0" 
+          loading="lazy" 
+          webkitallowfullscreen 
+          mozallowfullscreen 
+          allowfullscreen 
+          allow="clipboard-write" 
+          style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; color-scheme: light;" >
+  </iframe>
+</div>
+<!--ARCADE EMBED END-->
+++++
+
+=== Self-service provisioning environments with Red Hat Developer Hub 
+In this section, you will learn:
+
+- Self-service environments
+- Red Hat OpenShift Web Console
+- Red Hat Developer Hub Software templates
+- Red Hat Developer Hub Self-service environments
+- Visualize Network Policies from Red Hat Advanced Cluster Security
+
+++++
+<!--ARCADE EMBED START-->
+<div style="position: relative; padding-bottom: calc(56.25% + 41px); height: 0; width: 100%;">
+  <iframe src="https://demo.arcade.software/uMZrcpdrj1BgEFYvgQrB?embed&embed_mobile=inline&embed_desktop=inline&show_copy_link=true" 
+          title="Self-service provisioning environments with Red Hat Developer Hub " 
+          frameborder="0" 
+          loading="lazy" 
+          webkitallowfullscreen 
+          mozallowfullscreen 
+          allowfullscreen 
+          allow="clipboard-write" 
+          style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; color-scheme: light;" >
+  </iframe>
+</div>
+<!--ARCADE EMBED END-->
+++++
+
+
+=== Extend and Enable Application Capabilities to end-users
+In this section, you will learn how to:
+
+- Access Self-service environments
+- Explore the Red Hat OpenShift Web Console
+- Understand Red Hat Developer Hub Software templates
+
+Self-Service Use Cases with Red Hat Developer Hub:
+
+- Configure Distributed tracing with Jaeger on a namespace 
+- Build a database, MongoDB Atlas
+- Configure Service Mesh on a namespace
+
+++++
+<!--ARCADE EMBED START-->
+<div style="position: relative; padding-bottom: calc(56.25% + 41px); height: 0; width: 100%;">
+  <iframe src="https://demo.arcade.software/bPkV0jgWs2keiwulyl1O?embed&embed_mobile=inline&embed_desktop=inline&show_copy_link=true" 
+          title="Extend and Enable Application Capabilities to end-users" 
+          frameborder="0" 
+          loading="lazy" 
+          webkitallowfullscreen 
+          mozallowfullscreen 
+          allowfullscreen 
+          allow="clipboard-write" 
+          style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; color-scheme: light;" >
+  </iframe>
+</div>
+<!--ARCADE EMBED END-->
+++++
+
+=== Self-service provisioning VMs with Red Hat Developer Hub (Platform Engineering)
+
+Red Hat Developer Hub provides a single pane of glass that also allows legacy applications and third-party systems to be migrated by leveraging Red Hat OpenShift Virtualization. Teams can build virtual machines through the Red Hat Developer Hub, streamlining the development process and reducing complexity. This comprehensive approach not only enhances productivity but also supports the seamless integration of diverse application delivery technologies.
+
+
+Benefits of building virtual machines with Red Hat Developer Hub include:
+
+- The ability to scale operations by providing self-service provisioning.
+- Consistency across organizations based on best practices when building in VMs.
+- The capability to ensure the VMs created are the only ones available for provisioning.
+- The capacity to automate VM creation using software templates for consistency and scale across different teams.
+
+++++
+<!--ARCADE EMBED START-->
+<div style="position: relative; padding-bottom: calc(56.25% + 41px); height: 0; width: 100%;">
+  <iframe src="https://demo.arcade.software/K9xFoLcl0SDAGv1NI5Kc?embed&embed_mobile=inline&embed_desktop=inline&show_copy_link=true" 
+          title="Self-service provisioning VMs with Red Hat Developer Hub (Platform Engineering)" 
+          frameborder="0" 
+          loading="lazy" 
+          webkitallowfullscreen 
+          mozallowfullscreen 
+          allowfullscreen 
+          allow="clipboard-write" 
+          style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; color-scheme: light;" >
+  </iframe>
+</div>
+<!--ARCADE EMBED END-->
+++++
+
+=== Self-service provisioning ephemeral environments with Red Hat Developer Hub and ACM (Platform Engineering) 
+
+In this section, you will learn:
+
+- Fundamentals of Red Hat Developer Hub (RHDH)
+- Overview of Software templates
+- Self-service with Red Hat Developer Hub
+- Overview Red Hat Red Hat Advanced Cluster Management for Kubernetes
+- Overview of Hosted Control Planes and OpenShift Virtualization
+- How to build ephemeral environments with RHDH
+
+++++
+<!--ARCADE EMBED START-->
+<div style="position: relative; padding-bottom: calc(56.25% + 41px); height: 0; width: 100%;">
+  <iframe src="https://demo.arcade.software/5fJL6m1DLOIhffHrw95s?embed&embed_mobile=inline&embed_desktop=inline&show_copy_link=true" 
+          title="Self-service provisioning ephemeral environments with Red Hat Developer Hub and ACM (Platform Engineering) " 
+          frameborder="0" 
+          loading="lazy" 
+          webkitallowfullscreen 
+          mozallowfullscreen 
+          allowfullscreen 
+          allow="clipboard-write" 
+          style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; color-scheme: light;" >
+  </iframe>
+</div>
+<!--ARCADE EMBED END-->
+++++
+
+
+== What's next
+Red Hat offers free programs and trials to get you started.
+--
+* Gain hands-on experience with Red Hat OpenShift no-cost https://www.redhat.com/en/products/trials?products=openshift[product trials]
+* Visit the https://www.redhat.com/en/technologies/cloud-computing/openshift/virtualization/learn[Red Hat OpenShift Virtualization learning hub]
+--
+
+
+
+
+== Provide feedback
+You can offer to help correct or enhance this content by filing an https://gitlab.com/osspa/portfolio-architecture-examples/-/blob/main/self-service-provisioning-developer-hub-demo.adoc[issue or submitting a merge request against this Portfolio Architecture product in our GitLab repositories].
+
+
+
+

@@ -1,0 +1,66 @@
+= Ansible Lightspeed 90-day trial demo
+Anshul Behl
+:homepage: https://gitlab.com/osspa/portfolio-architecture-examples/
+:imagesdir: images
+:icons: font
+:source-highlighter: prettify
+:toc: left
+:toclevels: 5
+
+MetaData:
+Name:Ansible Lightspeed 90-day trial demo
+Summary:Automate easily with Ansible Lightspeed. Create task recommendations, generate playbooks, and view playbook explanations with your trial account.
+MetaDesc:Explore how to activate and navigate the 90-day Ansible Lightspeed trial in this interactive demo, which walks through task recommendations, playbook generation, and explanations to enhance your automation workflows.
+Keywords:Ansible Lightspeed, Ansible Automation, 90-day trial, Playbook generation, Task recommendations, Automation Platform, Playbook explanations
+Vertical:All
+Solution:Automation
+Platform:
+Product:Ansible
+ProductType:Demo
+
+== Introduction
+Automate effortlessly with Ansible Lightspeed's 90-day trial. A Red Hat Ansible Automation Platform subscription (trial or paid) is required, but no IBM watsonx Code Assistant subscription is needed. With your trial account, create task recommendations, generate playbooks, and view playbook explanations.
+
+Explore how to activate your Ansible Lightspeed trial in this interactive walkthrough, where you'll learn to:
+
+- Install the Ansible extension in VS Code
+- Enable Ansible Lightspeed related settings in the extension
+- Login to Ansible Lightspeed (Requires an Ansible Automation Platform subscription)
+- Start trial after login
+- Try Ansible Lightspeed
+
+== Demo
+
+++++
+<!--ARCADE EMBED START-->
+<div style="position: relative; padding-bottom: calc(56.25% + 41px); height: 0; width: 100%;">
+  <iframe src="https://demo.arcade.software/vsc1VRTxVyIId2MW9TVX?embed&embed_mobile=inline&embed_desktop=inline&show_copy_link=true" 
+          title="Ansible Lightspeed 90-day trial demo" 
+          frameborder="0" 
+          loading="lazy" 
+          webkitallowfullscreen 
+          mozallowfullscreen 
+          allowfullscreen 
+          allow="clipboard-write" 
+          style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; color-scheme: light;" >
+  </iframe>
+</div>
+<!--ARCADE EMBED END-->
+++++
+
+
+== What's next
+Red Hat offers free programs and trials to get you started.
+
+--
+* Activate your Ansible Lightspeed trial with your https://c.ai.ansible.redhat.com/[Red Hat login], or sign up for a free https://developers.redhat.com/content-gateway/link/3882328[no-cost 60-day Ansible Automation Platform trial] to get started.
+--
+
+* Learn more about https://www.redhat.com/en/technologies/management/ansible/ansible-lightspeed[Red Hat Ansible Lightspeed with IBM watsonx Code Assistant]
+
+== Provide feedback
+You can offer to help correct or enhance this architecture by filing an https://gitlab.com/osspa/portfolio-architecture-examples/-/blob/main/ansible-lightspeed-trial-demo.adoc[issue or submitting a merge request against this Portfolio Architecture product in our GitLab repositories].
+
+
+
+

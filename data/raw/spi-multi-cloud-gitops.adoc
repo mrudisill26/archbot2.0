@@ -1,0 +1,187 @@
+= Hybrid Multicloud management with GitOps
+Christia Lin @christina_wm
+:homepage: https://gitlab.com/osspa/portfolio-architecture-examples
+:imagesdir: images
+:icons: font
+:source-highlighter: prettify
+:toc: left
+
+MetaData:
+Name:Hybrid Multicloud management with GitOps
+Summary:Unify continuous delivery as well as secured secret management across both hybrid and multicloud environments.
+MetaDesc:Unify continuous delivery as well as secured secret management across both hybrid and multicloud environments, avoid configuration drift.
+Keywords:Unify, secret management, hybrid cloud, multocloud, GitOps, Config drift
+Vertical:All
+Solution:ContainerManagement, Automation
+Platform:Cloud
+Product:OpenShift,Ansible,ACM,Identity,RHEL,Consulting,Training
+ProductType:Portfolio Architecture,Validated Pattern
+
+_Some details will differ based on the requirements of a specific implementation but all validated patterns, based on a Red Hat architecture, generalize one or more successful deployments of a use case._
+
+== Use case
+
+* Use a GitOps approach to manage hybrid and multi-cloud deployments across both public and private clouds.
+
+* Enable cross-cluster governance and application lifecycle management.
+
+* Securely manage secrets across the deployment.
+
+== Background
+
+Organizations are aiming to develop, deploy, and operate applications on an open hybrid cloud in a stable, simple, and secure way. This hybrid strategy includes multi-cloud deployments where workloads might be running on multiple clusters and on multiple clouds—private or public. 
+
+This strategy requires an infrastructure-as-code approach: GitOps. GitOps uses Git repositories as a single source of truth to deliver infrastructure-as-code. Submitted code checks the continuous integration (CI) process, while the continuous delivery (CD) process checks and applies requirements for things like security, infrastructure-as-code, or any other boundaries set for the application framework. All changes to code are tracked, making updates easy while also providing version control should a rollback be needed.
+
+
+== Solution overview
+
+This architecture covers hybrid and multi-cloud management with GitOps as shown in Figure 1. At a high level this requires a management hub, for DevOps and GitOps, and infrastructure that extends to one or more managed clusters running on private or public clouds. The automated infrastructure-as-code approach can manage the versioning of components and deploy according to the infrastructure-as-code configuration.
+
+Why Hybrid Multicloud management with GitOps? It helps provide:
+
+* Unifying management across cloud environments.
+* Dynamic infrastructure security.
+* Infrastructural continuous delivery best practices.
+
+
+--
+image:https://gitlab.com/osspa/portfolio-architecture-examples/-/raw/main/images/intro-marketectures/hybrid-multicloud-management-gitops-marketing-slide.png[alt="Marketecture of Hybrid Multicloud management with GitOps", width=700]
+--
+
+_Figure 1 shows a high-level overview of the solution including the business drivers, management hub, and the clusters under management._
+
+
+
+== Logical diagram
+--
+image:https://gitlab.com/osspa/portfolio-architecture-examples/-/raw/main/images/logical-diagrams/spi-multi-cloud-gitops-ld-public.png[alt="Logical view of  Hybrid Multicloud management with GitOps", width=700]
+--
+
+_Figure 2. Logical diagram of hybrid multi-cloud management with GitOps._
+
+As you can see in Figure 2, logically this solution can be viewed as being composed of an automation component, unified management (including secrets management), and the cluster(s) under management—all running on top of a user-chosen mixture of on-prem data center(s) and public cloud(s).
+
+== The technology
+
+The following technology was chosen for this solution.
+
+====
+https://www.redhat.com/en/technologies/cloud-computing/openshift/try-it[*Red Hat OpenShift Platform*] is a unified platform to quickly build, modernize, and deploy both traditional and cloud-native applications at scale. It is packaged with a complete set of services for bringing apps to market on your choice of infrastructure. It’s based on an enterprise-ready Kubernetes container platform built for an open hybrid cloud strategy. It provides a consistent application platform to manage hybrid cloud, public cloud, and edge deployments.  OpenShift has a pre-configured, pre-installed, and self-updating monitoring stack that provides monitoring for core platform components. It also enables the use of external secret management systems (like HashiCorp Vault in this case) to securely add secrets into the OpenShift platform. https://www.redhat.com/en/technologies/cloud-computing/openshift/ocp-self-managed-trial?intcmp=7013a000003Sh3TAAS[*Try It >*]
+
+https://www.redhat.com/en/technologies/cloud-computing/openshift/try-it?intcmp=7013a00000318EWAAY[*Red Hat OpenShift GitOps*] is a declarative application continuous delivery tool for Kubernetes based on the ArgoCD project. Application definitions, configurations, and environments are declarative and version-controlled in Git. It can automatically push the desired application state into a cluster, quickly find out if the application state is in sync with the desired state, and manage applications in multi-cluster environments.
+
+
+https://www.redhat.com/en/technologies/management/advanced-cluster-management?intcmp=7013a00000318EWAAY[*Red Hat Advanced Cluster Management for Kubernetes*] controls clusters and applications from a single console, with built-in security policies. It extends the value of Red Hat OpenShift by deploying applications, managing multiple clusters, and enforcing policies across multiple clusters at scale. https://www.redhat.com/en/technologies/management/advanced-cluster-management/trial?intcmp=7013a000003Sh3TAAS[*Try It >*]
+
+https://www.redhat.com/en/technologies/management/ansible?intcmp=7013a00000318EWAAY[*Red Hat Ansible Automation Platform*] provides an enterprise framework for building and operating IT automation at scale across hybrid clouds including edge deployments. It enables users across an organization to create, share, and manage automation—from development and operations to security and network teams. https://www.redhat.com/en/technologies/management/ansible/trial?intcmp=7013a000003Sh3TAAS[*Try It >*]
+
+https://www.hashicorp.com/products/vault[*Hashicorp Vault*]  provides a secure centralized store for dynamic infrastructure and applications across clusters, including over low-trust networks between clouds and data centers.
+
+This solution also uses a variety of *observability tools* including the Prometheus monitoring and Grafana dashboard projects that are integrated with OpenShift as well as components of the Observatorium meta-project which includes Thanos and the Loki API.
+
+
+====
+
+== Architectures
+
+Figure 3 provides a schematic diagram overview of the complete solution including both components and data flows.
+
+Subsequent schematic diagrams go into more detail on:
+
+* Bootstrapping the management hub (Figure 4)
+* Hybrid multi-cloud GitOps (Figure 5)
+* Dynamic security management (Figure 6)
+* Observability in hybrid multi-cloud environments (Figure 7)
+
+--
+image:https://gitlab.com/osspa/portfolio-architecture-examples/-/raw/main/images/schematic-diagrams/schema-gitops-vp.png[alt="Schematic view of hybrid multicloud management with Gitops", width=700]
+--
+
+_Figure 3. Overview schematic diagram of the complete solution._
+
+
+=== Bootstrapping the management hub
+--
+image:https://gitlab.com/osspa/portfolio-architecture-examples/-/raw/main/images/schematic-diagrams/spi-multi-cloud-gitops-sd-install.png[alt="Schematic view of Bootstrapping the management hub", width=700]
+--
+
+_Figure 4. Schematic diagram of bootstrapping the management hub._
+
+Figure 4 provides a schematic diagram showing the setup of the management hub using Ansible playbooks. The process is as follows:
+
+. Set up the Red Hat OpenShift Platform that hosts the Management Hub. The OpenShift installation program provides flexible ways to install OpenShift. An  Ansible playbook kicks off the installation with necessary configurations.
+. Ansible playbooks are again used to deploy and configure Red Hat Advanced Cluster Management for Kubernetes and, later, other supporting components (such as external secrets management) on top of the provisioned OpenShift cluster.
+. Another Ansible playbook installs HashiCorp Vault, a Red Hat partner product chosen for this solution, that can be used to manage secrets for OpenShift clusters.
+. An Ansible playbook is used again to configure and trigger the Openshift GitOps operator on the hub cluster. This deploys the Openshift GitOps instance to enable continuous delivery.
+
+=== Hybrid multicloud GitOps
+--
+image:https://gitlab.com/osspa/portfolio-architecture-examples/-/raw/main/images/schematic-diagrams/spi-multi-cloud-gitops-sd-security.png[alt="Schematic view of Hybrid multicloud GitOps", width=700]
+--
+
+_Figure 5. Schematic diagram of hybrid multi-cloud management with GitOps._
+
+
+Figure 5 provides a schematic diagram showing remaining activities associated with setting up the management hub and clusters using Red Hat Advanced Cluster Management.
+
+. Manifest and configuration are set as code template in the form of “Kustomization” yaml. It describes the desired end state of the managed cluster. When done, it is pushed into the source control management repository with a version assigned to each update.
+. OpenShift GitOps watches the repository and detects changes in the repository.
+. OpenShift GitOps creates/updates the manifest by creating Kuberenetes objects on top of Red Hat Advanced Cluster Management for Kubernetes.
+. Red Hat Advanced Cluster Management for Kubernetes provisions/updates/deletes managed clusters and configuration according to the manifest. In the manifest, you can configure which cloud provider the cluster will run on, the name of the cluster, along with infrastructure and worker node details . Governance policy can also be applied as well as provisioning an agent in the cluster as the bridge between the control center and the managed cluster.
+. OpenShift GitOps will continuously watch between the code repository and status of the clusters reported back to Red Hat Advanced Cluster Management for Kubernetes. In the case of any configuration drift or failure, it will automatically try to remediate by applying the manifest (or show alerts for manual intervention if necessary).
+
+
+
+=== Dynamic security management
+--
+image:https://gitlab.com/osspa/portfolio-architecture-examples/-/raw/main/images/schematic-diagrams/spi-multi-cloud-gitops-sd-gitops.png[alt="Schematic view of Dynamic security management", width=700]
+--
+
+_Figure 6. Schematic showing the setup and use of external secrets management._
+
+Figure 6 provides a schematic diagram showing how secrets are handled in this solution.
+
+During setup, the token to securely access HashiCorp Vault is stored in Ansible Vault. It is encrypted to protect sensitive content.
+
+Red Hat Advanced Cluster Management for Kubernetes allows us to have centralized control over the managed clusters. It acquires the token from Ansible Vault during install and distributes it among the clusters.
+
+To allow the cluster access to the external vault, we need to set up the external secret management (with Helm in this case). OpenShift Gitops is used to deploy the external secret object to a managed cluster.
+
+External secret management fetches secrets from HashiCorp Vault using the token we created in step 2 and constantly watches for updates.
+Secrets are created in each namespace, where applications can use them.
+
+Secrets are created in each namespace, where applications can then use them.
+
+
+=== Observability in hybrid multicloud environment
+--
+image:https://gitlab.com/osspa/portfolio-architecture-examples/-/raw/main/images/schematic-diagrams/spi-multi-cloud-gitops-sd-monitoring.png[alt="Schematic view of Observability in hybrid multicloud environment", width=700]
+--
+
+_Figure 7. Schematic showing the use of Observatorium and other tools to add observability to the solution._
+
+Figure 7 provides a schematic diagram of integrating a variety of open source tools to implement observability.
+
+. The Grafana dashboard in Hub cluster makes queries. The central Querier component in Observatorium processes the Prom. QL queries and aggregates the results.
+. Prometheus scrapes metrics in the local cluster; a Thanos sidecar pushes metrics to Observatorium to persist in storage.
+. A Thanos sidecar acts as a proxy that serves Prometheus’s local data over Thanos’s gRPC API from the Querier.
+. Promtail is used to collect logs and push to Observatorium’s Loki API.
+. In Observatorium, the Loki distributor sends logs in batches to ingester, where they will be persisted. A couple of things to beware of: both ingester and querier require significant memory resources.
+. The Grafana dashboard in Hub cluster display logs via requesting real-time display (tail) with WebSocket or a time-series-based query with HTTP.
+
+
+== Additional information
+
+For more implementation information, please check out the Validated Pattern: https://validatedpatterns.io/patterns/multicloud-gitops/
+
+
+== What's next
+Red Hat offers free programs and trials to get you started.
+--
+* Explore containers, Kubernetes, and OpenShift in the https://developers.redhat.com/developer-sandbox[*Developer Sandbox*] for free, no setup required.
+* Download https://developers.redhat.com/products/ansible/overview[*Red Hat Ansible Automation Platform*]
+--
+
+== Provide feedback on this architecture
+You can offer to help correct or enhance this architecture by filing an https://gitlab.com/osspa/portfolio-architecture-examples/-/blob/main/spi-multi-cloud-gitops.adoc[issue or submitting a merge request against this Portfolio Architecture product in our GitLab repositories].

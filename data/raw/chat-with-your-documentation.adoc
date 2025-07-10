@@ -1,0 +1,77 @@
+= Chat with your Documentation
+Ricardo Garcia Cavero @rgarciac
+:homepage: https://gitlab.com/osspa/portfolio-architecture-examples/
+:imagesdir: images
+:icons: font
+:source-highlighter: prettify
+:toc: left
+:toclevels: 5
+
+MetaData:
+Name: Chat With Your Documentation
+Summary:RAG chatbot using a custom application, Milvus for vector store, vLLM, Langchain and Gradio
+MetaDesc:Explore how to build and deploy a RAG-based chatbot using OpenShift, vLLM, Milvus, and Langchain. Follow a step-by-step walkthrough with video, code examples, and deployment instructions.
+Keywords:RAG chatbot, OpenShift AI, vLLM, Milvus, Langchain, LLM serving, Gradio UI, vector store, document ingestion, semantic search.
+Vertical:All
+Solution:AI
+Platform:
+Product:OpenShift AI
+ProductType:AIBlueprint
+
+== Overview
+Although the available code is normally pretty well documented, especially the notebooks, giving a full overview will surely help you understand how all of the different elements fit together.
+
+For this walkthrough we will be using this application, which is a RAG-based Chatbot that will use a Milvus vector store, vLLM for LLM serving, Langchain as the "glue" between those components, and Gradio as the UI engine.
+
+== Software Bill of Materials
+
+This walkthrough uses:
+
+* Milvus as the vector store
+* vLLM for LLM serving
+* Langchain as the integration layer
+* Gradio as the UI
+
+== See in Action (Video)
+
+
+== Requirements
+
+* An OpenShift cluster with RHOAI or ODH deployed
+* A node with a GPU (24GB VRAM recommended)
+* Model: `mistralai/Mistral-7B-Instruct-v0.2`
+
+Model Serving can be deployed either as:
+
+* A custom server runtime in ODH/RHOAI
+* A standalone server in OpenShift
+
+Vector Store:
+
+* Milvus deployment with OpenShift instructions available
+* Used to store document embeddings
+
+== Deploy
+
+
+=== Document Ingestion
+
+Use the notebook to ingest documents (PDFs, web pages). Test your Vector Store setup with a second notebook.
+
+NOTE: These notebooks use NomicAI embeddings. Langchain’s default embeddings are also supported in other versions of the notebooks.
+
+=== Testing the RAG Flow
+
+```python
+model_kwargs = {'trust_remote_code': True}
+embeddings = HuggingFaceEmbeddings(
+    model_name="nomic-ai/nomic-embed-text-v1",
+    model_kwargs=model_kwargs,
+    show_progress=False
+)
+
+```
+== Provide feedback 
+You can offer to help correct or enhance this architecture by filing an https://gitlab.com/osspa/portfolio-architecture-examples/-/blob/main/chat-with-your-documentation.adoc[issue or submitting a merge request against this Portfolio Architecture product in our GitLab repositories].
+
+

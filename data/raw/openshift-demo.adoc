@@ -1,0 +1,65 @@
+= Red Hat OpenShift Container Platform
+Quentin Geldenhuys
+:homepage: https://gitlab.com/osspa/portfolio-architecture-examples/
+:imagesdir: images
+:icons: font
+:source-highlighter: prettify
+:toc: left
+:toclevels: 5
+
+MetaData:
+Name:Red Hat OpenShift Container Platform
+Summary:Build and deploy applications using container images and Git on OpenShift. Learn how to administrate OpenShift, maximize developer experience, and deploy applications.
+MetaDesc:This demo walks users through the process of deploying applications on Red Hat OpenShift, showcasing how to use container images and build source code from a Git repository. It covers essential aspects like administering OpenShift, optimizing the developer experience, and deploying applications in a Kubernetes-based environment. By providing step-by-step resources and tools, this demo helps users understand the full potential of Red Hat OpenShift for both development and deployment workflows.
+Keywords:OpenShift, Container Images, Git, Kubernetes, Application Deployment, Red Hat OpenShift, Developer Experience, OpenShift Administration
+Vertical:All
+Solution:ApplicationPlatform
+Platform:Cloud
+Product:OpenShift
+ProductType:Demo
+
+
+== Introduction
+
+Welcome to a tailored demo for your needs on Red Hat OpenShift, guiding you through where and how to start building and deploying your applications.
+
+Our demo guides you through deploying applications on Red Hat OpenShift using container images and building source code from a Git repository.It provides resources and tools to help you get started.
+
+* How to administrate Red Hat OpenShift
+* How to maximize developer experience on Red Hat OpenShift
+* How to deploy application in Red Hat OpenShift 
+
+== Demo
+
+++++
+<!--ARCADE EMBED START-->
+<div style="position: relative; padding-bottom: calc(56.25% + 41px); height: 0; width: 100%;">
+  <iframe src="https://demo.arcade.software/xXqCibbViiQHrFOfaHOe?embed&embed_mobile=inline&embed_desktop=inline&show_copy_link=true" 
+          title="Red Hat OpenShift Container Platform" 
+          frameborder="0" 
+          loading="lazy" 
+          webkitallowfullscreen 
+          mozallowfullscreen 
+          allowfullscreen 
+          allow="clipboard-write" 
+          style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; color-scheme: light;" >
+  </iframe>
+</div>
+<!--ARCADE EMBED END-->
+++++
+
+
+== What's next
+Red Hat offers free programs and trials to get you started.
+
+* Learn how to use Red Hat OpenShift at your own pace with these step-by-step Red Hat https://www.redhat.com/en/interactive-labs/openshift#deploy[interactive labs]
+* Gain hands-on experience with Red Hat OpenShift no-cost https://www.redhat.com/en/products/trials?sc_cid=701f2000000txokAAA&utm_source=bambu&utm_medium=organic_social&blaid=6268092&products=openshift[product trials]
+
+
+
+== Provide feedback
+You can offer to help correct or enhance this architecture by filing an https://gitlab.com/osspa/portfolio-architecture-examples/-/blob/main/openshift-demo.adoc[issue or submitting a merge request against this Portfolio Architecture product in our GitLab repositories].
+
+
+
+

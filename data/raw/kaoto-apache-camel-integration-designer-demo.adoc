@@ -1,0 +1,153 @@
+= Kaoto - Integration Designer for Apache Camel Demo
+Bruno Meseguer
+:homepage: https://gitlab.com/osspa/portfolio-architecture-examples/
+:imagesdir: images
+:icons: font
+:source-highlighter: prettify
+:toc: left
+:toclevels: 5
+
+MetaData:
+Name:Kaoto - Integration Designer for Apache Camel Demo
+Summary:Explore installation, route creation, visual data mapping, OpenShift deployment, and AI-enabled integrations in this interactive tutorial.
+MetaDesc:Discover how to integrate Apache Camel with Kaoto in this interactive tutorial. Learn installation, route creation, visual data mapping, OpenShift deployment, and AI-enabled integrations to streamline development.
+Keywords:Apache Camel, enterprise integration, lowcode, nocode, vs code
+Vertical:All
+Solution:ApplicationPlatform
+Platform:
+Product:ApacheCamel,Application Foundations
+ProductType:Demo
+
+== Introduction
+
+Explore the fundamentals of Red Hat build of Apache Camel integration using Kaoto through our interactive tutorial series. This introductory guide provides an overview of the key features of this innovative integration designer, offering a solid foundation for beginners to start their journey with the tool. The series covers:
+
+0. Introduction to Kaoto and its capabilities to create Apache Camel projects
+1. Installation of the Kaoto VS Code extension
+2. Creation of initial Camel routes and execution
+3. Utilization of Kaoto's visual Data Mapper
+4. Deployment of Apache Camel projects to OpenShift
+5. Exploration of AI-enabled integrations using Apache Camel
+
+Each chapter builds upon the previous, providing a comprehensive understanding of Kaoto's capabilities in designing and implementing Apache Camel projects
+
+== Demo
+=== Quick Overview of the Integration Designer for Apache Camel
+++++
+<!--ARCADE EMBED START-->
+<div style="position: relative; padding-bottom: calc(56.25% + 41px); height: 0; width: 100%;">
+  <iframe src="https://demo.arcade.software/v8su021krRqxZCsgrqPB?embed&embed_mobile=inline&embed_desktop=inline&show_copy_link=true" 
+          title="Quick Overview of the Integration Designer for Apache Camel" 
+          frameborder="0" 
+          loading="lazy" 
+          webkitallowfullscreen 
+          mozallowfullscreen 
+          allowfullscreen 
+          allow="clipboard-write" 
+          style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; color-scheme: light;" >
+  </iframe>
+</div>
+<!--ARCADE EMBED END-->
+++++
+
+=== Installing the VS Code Extension for Apache Camel Development
+++++
+<!--ARCADE EMBED START-->
+<div style="position: relative; padding-bottom: calc(56.25% + 41px); height: 0; width: 100%;">
+  <iframe src="https://demo.arcade.software/7xLSUDHx4Mx4iDHXpOLH?embed&embed_mobile=inline&embed_desktop=inline&show_copy_link=true" 
+          title="Installing the VS Code Extension for Apache Camel Development" 
+          frameborder="0" 
+          loading="lazy" 
+          webkitallowfullscreen 
+          mozallowfullscreen 
+          allowfullscreen 
+          allow="clipboard-write" 
+          style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; color-scheme: light;" >
+  </iframe>
+</div>
+<!--ARCADE EMBED END-->
+++++
+
+=== Creating Your First Apache Camel Route
+++++
+<!--ARCADE EMBED START-->
+<div style="position: relative; padding-bottom: calc(56.25% + 41px); height: 0; width: 100%;">
+  <iframe src="https://demo.arcade.software/nDB3FPJjyzNKQDx0HbZZ?embed&embed_mobile=inline&embed_desktop=inline&show_copy_link=true" 
+          title="Creating Your First Apache Camel Route" 
+          frameborder="0" 
+          loading="lazy" 
+          webkitallowfullscreen 
+          mozallowfullscreen 
+          allowfullscreen 
+          allow="clipboard-write" 
+          style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; color-scheme: light;" >
+  </iframe>
+</div>
+<!--ARCADE EMBED END-->
+++++
+
+=== Exploring the Visual Data Mapper for Apache Camel
+++++
+<!--ARCADE EMBED START-->
+<div style="position: relative; padding-bottom: calc(56.25% + 41px); height: 0; width: 100%;">
+  <iframe src="https://demo.arcade.software/Hjr6Zk5GSf7xGJDdffvL?embed&embed_mobile=inline&embed_desktop=inline&show_copy_link=true" 
+          title="Exploring the Visual Data Mapper for Apache Camel" 
+          frameborder="0" 
+          loading="lazy" 
+          webkitallowfullscreen 
+          mozallowfullscreen 
+          allowfullscreen 
+          allow="clipboard-write" 
+          style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; color-scheme: light;" >
+  </iframe>
+</div>
+<!--ARCADE EMBED END-->
+++++
+
+=== Deploying Apache Camel on OpenShift
+++++
+<!--ARCADE EMBED START-->
+<div style="position: relative; padding-bottom: calc(56.25% + 41px); height: 0; width: 100%;">
+  <iframe src="https://demo.arcade.software/ne0suVTwm4ZeSLdPbmQJ?embed&embed_mobile=inline&embed_desktop=inline&show_copy_link=true" 
+          title="Deploying Apache Camel on OpenShift" 
+          frameborder="0" 
+          loading="lazy" 
+          webkitallowfullscreen 
+          mozallowfullscreen 
+          allowfullscreen 
+          allow="clipboard-write" 
+          style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; color-scheme: light;" >
+  </iframe>
+</div>
+<!--ARCADE EMBED END-->
+++++
+
+
+=== AI Example - Building LLM Tools with Apache Camel
+++++
+<!--ARCADE EMBED START-->
+<div style="position: relative; padding-bottom: calc(56.25% + 41px); height: 0; width: 100%;">
+  <iframe src="https://demo.arcade.software/MKRNHMad7mFypxFqH2ad?embed&embed_mobile=inline&embed_desktop=inline&show_copy_link=true" 
+          title="AI Example - Building LLM Tools with Apache Camel" 
+          frameborder="0" 
+          loading="lazy" 
+          webkitallowfullscreen 
+          mozallowfullscreen 
+          allowfullscreen 
+          allow="clipboard-write" 
+          style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; color-scheme: light;" >
+  </iframe>
+</div>
+<!--ARCADE EMBED END-->
+++++
+
+
+== What's next
+Red Hat offers free programs and trials to get you started.
+
+--
+* Try Camel in the https://developers.redhat.com/products/redhat-build-of-apache-camel/getting-started[Developer Sandbox]. 
+
+--
+== Provide feedback
+You can offer to help correct or enhance this architecture by filing an https://gitlab.com/osspa/portfolio-architecture-examples/-/blob/main/kaoto-apache-camel-integration-designer-demo.adoc[issue or submitting a merge request against this Portfolio Architecture product in our GitLab repositories].

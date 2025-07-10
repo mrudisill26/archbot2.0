@@ -1,0 +1,148 @@
+= Service Continuity with Partner Ecosystem
+Ricardo Garcia Cavero @rgarciac
+:homepage: https://gitlab.com/osspa/portfolio-architecture-examples/
+:imagesdir: images
+:icons: font
+:source-highlighter: prettify
+:toc: left
+:toclevels: 5
+
+MetaData:
+Name:Service Continuity with Partner Ecosystem
+Summary:Red Hat OpenShift Virtualization helps you manage VMs and containers together, offering a modern, cost-effective alternative to legacy virtualization.
+MetaDesc:Run and manage virtual machines and containers on one platform with Red Hat OpenShift Virtualization. Migrate from legacy virtualization, lower costs, and modernize your infrastructure with flexible deployment options like ROSA.
+Keywords:virtualization, VMware, Red Hat OpenShift Virtualization, ROSA, Red Hat OpenShift Service on AWS, virtualization modernization
+Vertical:All
+Solution:Virtualization
+Platform:
+Product:OpenShift
+ProductType:Demo
+
+
+_Some details will differ based on the requirements of a specific implementation but all Red Hat architectures generalize one or more successful deployments of a use case._
+
+== Use case
+
+Ensure that applications are responsive and they continue to deliver their services whenever an issue occurs (regardless of its cause), using automatic remediation so there is no need to spend time troubleshooting.
+
+== Background
+
+Application platforms need to ensure that all the applications running on them provide their services according to the SLAs that have been agreed for them. This is especially important for those that are mission critical and for which any downtime is really impactful.
+
+== Solution overview
+
+This architecture has Red Hat OpenShift at its core. It is completed with products from Dynatrace and Trilio and it is an example of how Red Hat's rich partner ecosystem is essential to delivering robust solutions, as it is the product of close collaboration between Red Hat, Accenture, Dynatrace and Trilio.
+
+In Figure 1 we can see the main business drivers that lead customers to adopt this solution.
+
+--
+image:https://gitlab.com/osspa/portfolio-architecture-examples/-/raw/main/images/intro-marketectures/service-continuity-marketing-slide.png[alt="Service Continuity with Partner Ecosystem", width=700]
+
+
+--
+
+
+_Figure 1. Overview of Service Continuity architecture_
+
+It is important to note that besides helping with the availability of the applications, this solution also makes it easy to keep them and the platform they run on compliant with internal and external regulations.
+
+
+== Summary video 
+video::Z80n1QXyMkI[youtube]
+
+
+== Logical diagrams
+
+In Figure 2 we can see the different building blocks that shape the solution at a high level, without going into product details yet.
+
+--
+image:https://gitlab.com/osspa/portfolio-architecture-examples/-/raw/main/images/logical-diagrams/service-continuity-ld.png[alt="Generic components of the Service Continuity Solution", width=700]
+
+--
+
+
+_Figure 2. Logical diagram of the Service Continuity solution._
+
+== The technology
+
+https://www.redhat.com/en/technologies/cloud-computing/openshift/try-it?intcmp=7013a00000318EWAAY[*Red Hat OpenShift*] is a Kubernetes based platform where all types of applications can run, whether they are cloud-native or using virtual machines. https://www.redhat.com/en/technologies/cloud-computing/openshift/ocp-self-managed-trial?intcmp=7013a000003Sh3TAAS[*Try It >*]
+
+https://www.redhat.com/en/technologies/management/ansible?intcmp=7013a00000318EWAAY[*Red Hat Ansible Automation Platform*] is used in this solution to run the automations to restore the backups and spin up the applications and virtual machines in the secondary Red Hat OpenShift cluster. https://www.redhat.com/en/technologies/management/ansible/trial?intcmp=7013a000003Sh3TAAS[*Try It >*]
+
+https://www.redhat.com/en/technologies/management/ansible/event-driven-ansible?intcmp=7013a00000318EWAAY[*Event-Driven Ansible] Part of Ansible Automation Platform that listens for events, in this case, for those that signal an error in the normal functioning of the applications that are running on the Red Hat OpenShift clusters. https://www.redhat.com/en/engage/event-driven-ansible-20220907?intcmp=7013a000003Sh3TAAS[*Try It >*]
+
+https://www.redhat.com/en/technologies/management/advanced-cluster-management?intcmp=7013a00000318EWAAY[*Red Hat OpenShift Advanced Cluster Management for Kubernetes*] monitors the state of all the components deployed on Red Hat OpenShift gathering information that it sends to Ansible Automation Platform so that corrective actions can be taken in case they are needed. https://www.redhat.com/en/technologies/management/advanced-cluster-management/trial?intcmp=7013a000003Sh3TAAS[*Try It >*]
+
+https://argoproj.github.io/cd/[*ArgoCD*] deploys the applications to the Red Hat OpenShift clusters.
+
+https://trilio.io/products/openshift-backup-and-recovery?intcmp=7013a00000318EWAAY[*Trilio for Red Hat OpenShift*] provides backup, restore, disaster recovery and anti-ransomware functionalities for all kinds of workloads on Red Hat OpenShift clusters. That includes, of course, virtual machines.
+
+https://www.dynatrace.com/hub/detail/red-hat-openshift?intcmp=7013a00000318EWAAY[*Dynatrace for Red Hat OpenShift*] monitors the Red Hat OpenShift clusters using AIOps and providing logs, metrics and recommendations for resource optimization.
+
+== Architecture
+
+In this architecture we will see how the platform behaves under normal operation and when an error has been detected.
+
+=== Normal operation 
+
+--
+image:https://gitlab.com/osspa/portfolio-architecture-examples/-/raw/main/images/schematic-diagrams/service-continuity-normal-sd.png[alt="Service Continuity normal operation", width=700]
+
+--
+
+_Figure 3. Service Continuity architecture under normal operation_
+
+
+This solution uses two Red Hat OpenShift application clusters and another Red Hat OpenShift hub cluster with Red Hat Advanced Cluster Management for Kubernetes (RHACM). The one on the left-hand side in Figure 3, that is the cluster where applications are running and the one on the right-hand side of the diagram which is a disaster recovery cluster where no applications are deployed.
+
+The Trilio operator has been deployed in both clusters and thanks to that we can use the Trilio Continuous Recovery and Restore capability that allows applications to be recovered in seconds or minutes. What it does is to ensure that an image of the applications and data is always available in the disaster recovery cluster as well as in a storage solution (S3 or other).
+
+Dynatrace gets observability data from the cluster and the applications using OneAgent, which runs as a Red Hat OpenShift operator.
+
+RHACM in the hub cluster ensures that the operators and the agents for Trilio and Dynatrace are installed and configured on the other two clusters and it manages their lifecycle. 
+
+The initial deployment of the applications to the cluster that is in use is done using ArgoCD.
+
+
+
+=== Error detected
+
+--
+image:https://gitlab.com/osspa/portfolio-architecture-examples/-/raw/main/images/schematic-diagrams/service-continuity-error-sd.png[alt="Service continuity after an error is detected", width=700]
+
+--
+
+__Figure 4. Service continuity ensured when an error is detected__
+
+When Dynatrace detects an anomaly in the cluster or in the applications running on it (for the latter it uses Synthetic Click Paths, a feature that simulates access to the applications from different locations), it creates an event that is sent to Event-Driven Ansible (EDA), thanks to the Dynatrace integration with it. Once the event is received, a Rulebook (automation asset that contains calls to Ansible playbooks) is triggered by EDA so that the backup of the image is restored in the disaster recovery cluster and then as another action in the Rulebook, ArgoCD is asked to deploy the application where the problem has been detected. The last action in the Rulebook is to reconfigure the load balancer so that the traffic to the application is directed to the disaster recovery cluster.
+
+
+
+== What's next
+Red Hat offers free programs and trials to get you started.
+
+--
+* Explore containers, Kubernetes, and OpenShift in the https://developers.redhat.com/developer-sandbox[*Developer Sandbox*] for free, no setup required.
+--
+
+--
+* Download https://developers.redhat.com/products/ansible/overview[*Red Hat Ansible Automation Platform.*]
+--
+
+You can also start exploring the possibilities of Trilio and Dynatrace solutions in combination with Red Hat OpenShift.
+
+--
+* Learn more about https://docs.trilio.io/kubernetes/getting-started/red-hat-openshift[*Trilio for Red Hat OpenShift.*]
+--
+
+--
+* Find out more about https://www.dynatrace.com/technologies/redhat-monitoring/openshift-monitoring/[*Dynatrace monitoring for Red Hat OpenShift.*]
+--
+
+== Provide feedback
+You can offer to help correct or enhance this architecture by filing an https://gitlab.com/osspa/portfolio-architecture-examples/-/blob/main/service-continuity.adoc[issue or submitting a merge request against this Portfolio Architecture product in our GitLab repositories].
+
+The opinions expressed on this website are those of the individual authors and do not necessarily reflect the views of their employer or Red Hat. The content published on this site is contributed by the community and is for informational purposes only. It is not intended to be, and should not be considered as, official Red Hat documentation, support, or advice.
+
+
+

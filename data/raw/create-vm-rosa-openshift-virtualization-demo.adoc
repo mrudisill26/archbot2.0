@@ -1,0 +1,62 @@
+= Create VM on ROSA with OpenShift Virtualization Demo
+Gaurav Midha
+:homepage: https://gitlab.com/osspa/portfolio-architecture-examples/
+:imagesdir: images
+:icons: font
+:source-highlighter: prettify
+:toc: left
+:toclevels: 5
+
+MetaData:
+Name:Create a VM on Red Hat OpenShift Service on AWS Using OpenShift Virtualization
+Summary:Create a VM using storage backed by AWS FSx for NetApp ONTAP on ROSA with OpenShift Virtualization.
+MetaDesc:Learn how to create a VM on ROSA using AWS FSx for NetApp ONTAP storage with OpenShift Virtualization.
+Keywords:Virtualization, ROSA, FSx, NetApp ONTAP
+Vertical:All
+Solution:Virtualization, ApplicationPlatform
+Platform:AWS
+Product:OpenShift,OpenShift Virtualization,ROSA
+ProductType:Demo
+
+== Introduction
+
+In this interactive walkthrough you will learn how to create a VM using storage backed by AWS FSx for NetApp ONTAP on ROSA with OpenShift Virtualization.
+
+== Demo
+
+++++
+<!--ARCADE EMBED START-->
+<div style="position: relative; padding-bottom: calc(56.25% + 41px); height: 0; width: 100%;">
+  <iframe src="https://demo.arcade.software/2WiSXUrFeVXhzDm2KPLO?embed&embed_mobile=inline&embed_desktop=inline&show_copy_link=true" 
+          title="Create VM on ROSA with OpenShift Virtualization Demo" 
+          frameborder="0" 
+          loading="lazy" 
+          webkitallowfullscreen 
+          mozallowfullscreen 
+          allowfullscreen 
+          allow="clipboard-write" 
+          style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; color-scheme: light;" >
+  </iframe>
+</div>
+<!--ARCADE EMBED END-->
+++++
+
+
+
+== What's next
+Red Hat offers free programs and trials to get you started.
+
+* Learn how to use Red Hat OpenShift at your own pace with these step-by-step Red Hat https://www.redhat.com/en/interactive-labs/openshift#deploy[interactive labs]
+*  gain hands-on experience with Red Hat OpenShift no-cost https://www.redhat.com/en/products/trials?products=openshift[product trials]
+--
+* Visit the https://www.redhat.com/en/technologies/cloud-computing/openshift/virtualization/learn[Red Hat OpenShift Virtualization learning hub]
+--
+
+
+
+== Provide feedback
+You can offer to help correct or enhance this architecture by filing an https://gitlab.com/osspa/portfolio-architecture-examples/-/blob/main/create-vm-rosa-openshift-virtualization-demo.adoc[issue or submitting a merge request against this Portfolio Architecture product in our GitLab repositories].
+
+
+
+

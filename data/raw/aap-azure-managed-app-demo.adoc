@@ -1,0 +1,61 @@
+= Ansible Automation Platform on Microsoft Azure - Managed Application Demo
+Hicham Mourad
+:homepage: https://gitlab.com/osspa/portfolio-architecture-examples/
+:imagesdir: images
+:icons: font
+:source-highlighter: prettify
+:toc: left
+:toclevels: 5
+
+MetaData:
+Name:Ansible Automation Platform on Microsoft Azure
+Summary:This demo guides you through deploying Ansible Automation Platform on Azure, covering prerequisites, deployment, and post-deployment steps.
+MetaDesc: Explore the step-by-step process of deploying Ansible Automation Platform on Microsoft Azure as a Managed Application. This demo covers essential pre-deployment steps, the deployment process, and key post-deployment tasks, providing you with all the guidance needed to start confidently
+KeyWords: Ansible Automation Platform deployment, Microsoft Azure Managed Application, Deploy Ansible on Azure, Ansible deployment prerequisites, Post-deployment tasks for Ansible on Azure
+Vertical: All
+Solution: Automation
+Platform: Azure
+Product: Ansible Azure
+Product Type: Demo
+
+== Introduction
+
+This demo will take you through deploying Ansible Automation Platform on Microsoft Azure - the Managed Application.  It starts by discussing the pre requisite steps, then the deployment itself, and then finally the post deployment tasks.  Walk through this demo and you will know exactly what you need to do to get started!
+
+== Demo
+
+++++
+<!--ARCADE EMBED START-->
+<div style="position: relative; padding-bottom: calc(56.25% + 41px); height: 0; width: 100%;">
+  <iframe src="https://demo.arcade.software/CQzJZL2lJFvfrUrJTOYx?embed&embed_mobile=inline&embed_desktop=inline&show_copy_link=true" 
+          title="Ansible Automation Platform on Microsoft Azure - Managed Application Demo" 
+          frameborder="0" 
+          loading="lazy" 
+          webkitallowfullscreen 
+          mozallowfullscreen 
+          allowfullscreen 
+          allow="clipboard-write" 
+          style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; color-scheme: light;" >
+  </iframe>
+</div>
+<!--ARCADE EMBED END-->
+++++
+
+== What's next
+Red Hat offers free programs and trials to get you started.
+
+--
+* Get Started with https://www.redhat.com/en/technologies/management/ansible/azure[Ansible Automation on Azure]
+--
+
+--
+* Product trial for https://www.redhat.com/en/technologies/management/ansible/trial[Red Hat Ansible Automation Platform]
+--
+
+
+== Provide feedback
+You can offer to help correct or enhance this architecture by filing an https://gitlab.com/osspa/portfolio-architecture-examples/-/blob/main/aap-azure-managed-app-demo.adoc[issue or submitting a merge request against this Portfolio Architecture product in our GitLab repositories].
+
+
+
+

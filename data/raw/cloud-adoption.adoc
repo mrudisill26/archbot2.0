@@ -1,0 +1,137 @@
+= Adopting Cloud for Application Workloads
+Eric D. Schabell @eschabell, Iain Boyle @iainboy
+:homepage: https://gitlab.com/osspa/portfolio-architecture-examples
+:imagesdir: images
+:icons: font
+:source-highlighter: prettify
+:toc: left
+
+
+MetaData:
+Name: Adopting Cloud for Application Workloads
+Summary: Accelerating cloud adoption with effective automation for deploying and managing workloads across multiple cloud infrastructures.
+MetaDesc: Red Hat Cloud Adoption solution empowers your organization to quickly scale cloud deployments and automate workloads management remotely across multiple cloud infrastructures according to performance, security, compliance, and cost requirements.
+KeyWords: Cloud Adoption,  scale cloud deployments,  automate workloads management , cloud infrastructures
+Vertical: all
+Solution: ApplicationPlatform
+Platform:
+Product: Ansible,Insights,OpenShift,Quay,RHEL,Satellite,Consulting,Training
+ProductType: Portfolio Architecture
+
+_Some details will differ based on the requirements of a specific implementation but all Red Hat architectures generalize one or more successful deployments of a use case._
+
+
+== Use case 
+
+Accelerate cloud adoption using effective automation to deploy and manage workloads across multiple cloud infrastructures to meet performance, security, compliance, and cost requirements.
+
+== Background
+
+A hybrid cloud strategy promotes workload portability–which means that applications work consistently across different environments, allowing a single computing platform to span across and communicate with multiple clouds. However, portability and consistency of cloud application workloads across a hybrid environment don’t just magically happen. They require a deliberate and concerted focus on many aspects of the overall system architecture—including automation and management.
+
+Automation and management are important for deploying and managing workloads across multiple cloud infrastructures for the following reasons:
+
+* *Reduces human error:* Manually deploying and managing workloads across multiple clouds is a complex and error-prone task. Automation can help to eliminate human errors, such as typos in configuration files. For example, Ansible can create a deployment script that runs on each cloud platform.
+
+* *Improves visibility* It can be difficult to get a clear picture of what is happening across multiple cloud infrastructures. The right management solution can help to improve visibility by providing a view of all of the workloads deployed and resources in use.
+
+* *Improves efficiency* Automation can help to improve the efficiency of deploying and managing workloads across multiple clouds by automating repetitive tasks and freeing up IT staff to focus on more strategic jobs and decisions.
+
+* *Increases agility:* Automation can help organizations to quickly deploy and scale workloads as needed. This is important for organizations that need to be able to respond quickly to changes in demand or market conditions.
+
+* *Reduces costs:* Automation can help to reduce the costs of deploying and managing workloads across multiple clouds by reducing the need for manual labor.
+
+* *Improves compliance:* Automation and management can help organizations to improve their compliance with regulations by ensuring that workloads are deployed and managed in a consistent and secure manner.
+
+== Solution overview
+
+Figure 1 shows an overview of Adopting Cloud for Application Workloads solution. Key business drivers are:
+
+* Consistency of RHEL estate across all public clouds and datacenters
+* Quickly scale cloud deployments 
+* Remote management and automation
+
+
+Some of the solution elements that are worthy of particular note are the Red Hat Enterprise Linux platforms themselves that provide the foundation with which Red Hat Satellite’s intelligent management and Red Ansible Automation Platform interact, the underlying hybrid cloud environment, and the infrastructure that maintains the application code artifacts.
+
+--
+image:https://gitlab.com/osspa/portfolio-architecture-examples/-/raw/main/images/intro-marketectures/cloud-adoption-marketing-slide.png[750,700]
+--
+_Figure 1. Overview of Adopting Cloud for Application Workloads solution._
+
+== Logical diagram
+
+Figure 2 provides a logical view of the solution in more detail, including the key cloud services and the key datacenter elements.
+
+--
+image:https://gitlab.com/osspa/portfolio-architecture-examples/-/raw/main/images/logical-diagrams/cloud-adoption-ld.png[750, 700]
+--
+_Figure 2. Logical diagram of Adopting Cloud for Application Workloads solution._
+
+== The technology
+
+The following technology was chosen for this solution:
+
+====
+https://www.redhat.com/en/technologies/management/satellite?intcmp=7013a00000318EWAAY[*Red Hat Satellite*]  is the smart management element in this architecture, used for tracking, managing, auditing, and collecting data on the entire infrastructure to ensure that all necessary baselines are met. It combines the flexible and powerful infrastructure management capabilities with the ability to execute remediation plans. It helps to securely manage any environment supported by Red Hat Enterprise Linux, from physical machines to hybrid clouds.
+
+https://www.redhat.com/en/technologies/management/ansible?intcmp=7013a00000318EWAAY[*Red Hat Ansible Automation Platform*] is a foundation for building and operating automation across an organization. The platform includes all the tools needed to implement enterprise-wide automation. It enables cluster and network operations administrators to automate deployment of functional components across a hybrid cloud. In this solution, it facilitates consistent,repeatable,and tested infrastructure automation tasks as needed by the other elements managing the hybrid cloud. This element is directed to execute based on the findings of Red Hat Satellite. https://www.redhat.com/en/technologies/management/ansible/trial?intcmp=7013a000003Sh3TAAS[*Try It >*]
+
+https://www.redhat.com/en/technologies/cloud-computing/quay?intcmp=7013a00000318EWAAY[*Red Hat Quay*], part of the core datacenter in this solution, is a private container registry that stores and builds container images. It analyzes your images for security vulnerabilities, identifying potential issues that can help you mitigate security risks.It can not only store pulls from approved external image registries, but also the built images from the automated CI/CD workflow. https://www.redhat.com/en/technologies/cloud-computing/quay/trial?intcmp=7013a000003Sh3TAAS[*Try It >*]
+
+https://www.redhat.com/en/technologies/linux-platforms/enterprise-linux?intcmp=7013a00000318EWAAY[*Red Hat Enterprise Linux*] (RHEL)  is the world’s leading enterprise Linux platform. It’s an open source operating system (OS) and the foundation from which you can scale existing apps—and roll out emerging technologies—across bare-metal, virtual, container, and all types of cloud environments. In this solution, it is the key host element whose image registry facilitates the deployment of infrastructure, services, and applications across the entire hybrid cloud infrastructure. https://www.redhat.com/en/technologies/linux-platforms/enterprise-linux/server/trial?intcmp=7013a000003Sh3TAAS[*Try It >*]
+
+https://www.redhat.com/en/technologies/management/?intcmp=7013a00000318EWAAY[*Red Hat Insights*] is the key to monitoring and data collection across the entire hybrid cloud infrastructure. Based on this data and working together with insights services, automated actions can take place around updates, security patches, infrastructure rollouts, workload management, and workload migrations. This is the key to an organization's ability to successfully adopt a hybrid cloud infrastructure.
+====
+
+== Architectures
+
+Figures 3 and 4 provide schematic diagram views that take network-centric and more data-centric views respectively of the Adopting Cloud for Application Workloads solution. 
+
+=== Cloud Adoption overview
+--
+image:https://gitlab.com/osspa/portfolio-architecture-examples/-/raw/main/images/schematic-diagrams/cloud-adoption-network-sd.png[750, 700]
+--
+_Figure 3. Network-centric schematic diagram of Adopting Cloud for Application Workloads solution._
+
+
+The process begins in the core datacenter where images are built. Application source code is stored in a source code management system (SCM)) and deployed out to the image registry found in a physical data center, a private cloud, or in any public clouds desired. Red Hat Quay is used to sync these registries.
+Cloud services assist by analyzing the data to help manage responses and maintain a repository of automated actions. Analyzed data is the basis for specific insights that can be used to generate plans in support of infrastructure management.
+
+Infrastructure management uses Red Hat Satellite to monitor all deployments and locations. It uses input from the cloud services provided through insights/management and automation repositories. Remediation can be triggered as needed by Red Hat Satellite; automation orchestration will take action as defined in the automation playbooks to fix deployments.
+
+Infrastructure management also uses insights gained to inform deploying new updates and managing security patches across all infrastructure destinations.
+
+
+=== Cloud Adoption data overview
+--
+image:https://gitlab.com/osspa/portfolio-architecture-examples/-/raw/main/images/schematic-diagrams/cloud-adoption-data-sd.png[750, 700]
+--
+_Figure 4. Data-centric schematic diagram of Adopting Cloud for Application Workloads solution._
+
+Figure 4 shows how data interacts in this solution. Here are some examples:
+
+* The file storage of the SCM system delivers code to the Server build image pipeline from which the image is stored in Red Hat Quay or an alternative
+
+* Playbooks from Enterprise operating automation (including Ansible Analytics) are delivered to Automation orchestration
+
+* Configurations are delivered to the Red Hat Enterprise Linux hosts from Automation orchestration
+
+* The Image store delivers a payload to Red Hat Satellite (smart management) which, in turn exchanges data with the Insights service and Insights platform.
+
+== What's next
+Red Hat offers free programs and trials to get you started.
+--
+* Download https://developers.redhat.com/products/ansible/overview[Red Hat Ansible Automation Platform]
+* Download https://developers.redhat.com/products/rhel/overview[Red Hat Enterprise Linux]
+* Try https://developers.redhat.com/products/rhel/download#publicandprivatecloudreadyrhelimages7522[Red Hat Insights] with a no-cost RHEL for Developers subscription.
+
+* Interactive Labs for hands-on, step-by-step lessons on products and technologies.
+** https://www.redhat.com/en/interactive-labs/get-started-argo-cd-gitops-red-hat-openshift[Get started with Argo CD and GitOps with Red Hat OpenShift]
+** https://www.redhat.com/en/interactive-labs/get-started-red-hat-openshift-developers[Getting Started with OpenShift for Developers]
+** https://play.instruqt.com/embed/redhat/tracks/devops-controller?token=em_CThk70fjjSxb1wnt&show_challenges=true[DevOps and CI/CD with automation controller]
+--
+
+== Provide feedback on this architecture
+You can offer to help correct or enhance this architecture by filing an https://gitlab.com/osspa/portfolio-architecture-examples/-/blob/main/cloud-adoption.adoc[issue or submitting a merge request against this Portfolio Architecture product in our GitLab repositories].
+

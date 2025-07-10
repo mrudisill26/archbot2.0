@@ -1,0 +1,63 @@
+= Red Hat Trusted Application Pipeline for AI applications Demo
+Ricardo Garcia Cavero @rgarciac
+:homepage: https://gitlab.com/osspa/portfolio-architecture-examples/
+:imagesdir: images
+:icons: font
+:source-highlighter: prettify
+:toc: left
+:toclevels: 5
+
+MetaData:
+Name:Red Hat Trusted Application Pipeline for AI applications Demo
+Summary:Discover how to easily increase security in your entire Software Development Life Cycle while helping developers maximize their productivity and reduce on-boarding complexities
+MetaDesc:Discover how to easily increase security in your entire Software Development Life Cycle while helping developers maximize their productivity and reduce on-boarding complexities
+Keywords:Secure Supply Chain, Trusted Application Pipeline, Developer Hub, SBOM, Software Bill of Materials, Trusted Artifact Signer, OpenShift, CI/CD, ACS
+Vertical:All
+Solution:ApplicationPlatform
+Platform:
+Product:OpenShift,ApplicationPipeline,ACS
+ProductType:Demo
+
+== Introduction
+
+See how developers and data scientists can easily collaborate using Developer Hub and Red Hat OpenShift AI, making sure that their AI applications are secured through their entire lifecycle
+
+
+== Demo
+
+++++
+<!--ARCADE EMBED START-->
+<div style="position: relative; padding-bottom: calc(56.25% + 41px); height: 0; width: 100%;">
+  <iframe src="https://demo.arcade.software/j9Y48I0AhchWf59bsM61?embed&embed_mobile=inline&embed_desktop=inline&show_copy_link=true" 
+          title="Red Hat Trusted Application Pipeline for AI applications" 
+          frameborder="0" 
+          loading="lazy" 
+          webkitallowfullscreen 
+          mozallowfullscreen 
+          allowfullscreen 
+          allow="clipboard-write" 
+          style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; color-scheme: light;" >
+  </iframe>
+</div>
+<!--ARCADE EMBED END-->
+++++
+
+
+== What's next
+Red Hat offers free programs and trials to get you started.
+
+--
+* Secure your software supply chain with Red Hat's trusted tools and https://developers.redhat.com/products/trusted-software-supply-chain/getting-started[learning paths].
+--
+
+--
+* Start with Red Hat OpenShift AI: https://www.redhat.com/en/technologies/cloud-computing/openshift/openshift-ai#try-it[Try the Sandbox or a 60-day trial].
+--
+
+
+== Provide feedback
+You can offer to help correct or enhance this architecture by filing an https://gitlab.com/osspa/portfolio-architecture-examples/-/blob/main/trusted-application-pipeline-ai-demo.adoc[issue or submitting a merge request against this Portfolio Architecture product in our GitLab repositories].
+
+
+
+

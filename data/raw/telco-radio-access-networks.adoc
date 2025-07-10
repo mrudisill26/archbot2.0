@@ -1,0 +1,132 @@
+= Radio Access Networks for Telcos
+ Ishu Verma  @ishuverma, Hanen Garcia
+:homepage: https://gitlab.com/osspa/portfolio-architecture-examples
+:imagesdir: images
+:icons: font
+:source-highlighter: prettify
+:description: 5G RAN modernization by taking advantage of latest cloud technology
+:Keywords: Telco 5G, OpenShift, Ansible, Hybrid Cloud, Linux, Automation, Mobile Broadband, Radio Access Network
+:toc: left
+:toclevels: 5
+
+MetaData:
+Name:Radio Access Networks for Telcos 
+Summary:By taking advantage of cloud computing, radio access networks (RAN) solutions are able to accelerate the digital transformation of mobile networks.
+MetaDesc:Modernizing radio access network (RAN) with cloud computing to reduce Capex/Opex, increase agility and enable new services
+Keywords:Telco, Edge, Hybrid cloud, RAN
+Vertical:Telco & Media
+Solution:ContainerManagement
+Platform:
+Product:ACM,AMQ,Consulting,Identity,OpenShift,Quay,RHEL,Satellite,Training
+ProductType:Portfolio Architecture
+
+_Updated November 2023._
+
+_Some details will differ based on the requirements of a specific implementation but all Red Hat architectures generalize one or more successful deployments of a use case._
+
+== Use case
+
+Deploy a software-defined open radio access network (open RAN) as part of a mobile network.
+
+== Background
+
+Telcos are increasingly replacing proprietary and other single-purpose hardware with software-defined functions running on standard servers.
+One such function is RANs which account for significant overall network expenses and have emerged as a key focus area as more edge and 5G applications are deployed by telco customers. A RAN links user equipment, such as a cellphone, computer, or any remotely controlled machine to the core network, which manages subscriber information, location, and more.
+
+Software-defined open RANs, based on developing industry standards, allow telcos to simplify network operations and improve flexibility, availability, and efficiency—all while serving an increasing number of devices and bandwidth-hungry applications.
+
+== Solution overview
+
+--
+image:https://gitlab.com/osspa/portfolio-architecture-examples/-/raw/main/images/intro-marketectures/telco-ran-marketing-slide.png[alt="High level view of Radio Access Network", width=700]
+
+--
+_Figure 1. RAN overview_
+
+An open RAN disaggregates traditional RAN solutions by:
+
+- Splitting the remote radio head and baseband unit → radio unit, distributed unit, and centralized unit (user and control plane) as seen in Figure 1.
+- Decoupling the dedicated hardware → commercial off-the-shelf (COTS) and general purpose hardware available with cloud service providers (CSP).
+
+This approach allows for the use of less (and less expensive) hardware. However, it also increases flexibility, provides the ability to spin workloads up and down with minimal effort, and allows workloads to be scaled elastically to address changing network demands.
+
+== Logical diagram
+--
+image:https://gitlab.com/osspa/portfolio-architecture-examples/-/raw/main/images/logical-diagrams/telco-ran-ld.png[alt="Conceptual view of Radio Access Network deployed at various locations", width=700]
+
+--
+_Figure 2. Radio Access Network architecture, as logically and physically distributed across multiple locations._
+
+== The technology
+
+
+The following technology was chosen for this solution:
+
+====
+https://www.redhat.com/en/technologies/cloud-computing/openshift/try-it?intcmp=7013a00000318EWAAY[*Red Hat OpenShift*]  is a unified platform to quickly build, modernize, and deploy both traditional and cloud-native applications at scale. It is packaged with a complete set of services for bringing apps to market on your choice of infrastructure. It’s based on an enterprise-ready Kubernetes container platform built for an open hybrid cloud strategy. It provides a consistent application platform to manage hybrid cloud, public cloud, and edge deployments.  https://www.redhat.com/en/technologies/cloud-computing/openshift/ocp-self-managed-trial?intcmp=7013a000003Sh3TAAS[*Try It >*]
+
+https://www.redhat.com/en/technologies/management/satellite?intcmp=7013a00000318EWAAY[*Red Hat Satellite*] combines flexible and powerful infrastructure management capabilities with the ability to execute remediation plans. It helps you more securely manage any environment supported by Red Hat Enterprise Linux, from physical machines to hybrid clouds. 
+
+https://www.redhat.com/en/technologies/jboss-middleware/amq?intcmp=7013a00000318EWAAY[*Red Hat Advanced Cluster Management for Kubernetes*] controls clusters and applications from a single console, with built-in security policies. Extend the value of Red Hat OpenShift by deploying apps, managing multiple clusters, and enforcing policies across multiple clusters at scale. https://www.redhat.com/en/technologies/management/advanced-cluster-management/trial?intcmp=7013a000003Sh3TAAS[*Try It >*]
+
+https://www.redhat.com/en/technologies/cloud-computing/quay?intcmp=7013a00000318EWAAY[*Red Hat Quay*] is a private container registry that stores, builds, and deploys container images. It analyzes your images for security vulnerabilities, identifying potential issues that can help you mitigate security risks. https://www.redhat.com/en/technologies/cloud-computing/quay/trial?intcmp=7013a000003Sh3TAAS[*Try It >*]
+
+https://www.redhat.com/en/technologies/cloud-computing/openshift-data-foundation?intcmp=7013a00000318EWAAY[*Red Hat OpenShift Data Foundation*] is software-defined storage for containers. Engineered as the data and storage services platform for Red Hat OpenShift, Red Hat OpenShift Data Foundation helps teams develop and deploy applications quickly and efficiently across clouds. https://www.redhat.com/en/technologies/cloud-computing/openshift/data-foundation/trial?intcmp=7013a000003Sh3TAAS[*Try It >*]
+
+https://www.redhat.com/en/technologies/linux-platforms/enterprise-linux?intcmp=7013a00000318EWAAY[*Red Hat Enterprise Linux*] is the world’s leading enterprise Linux platform. It’s an open source operating system (OS). It’s the foundation from which you can scale existing apps—and roll out emerging technologies—across bare-metal, virtual, container, and all types of cloud environments. Includes Red Hat identity management which provides a centralized and unified way to manage identity stores, authentication, policies, and authorization policies in a Linux-based domain. https://www.redhat.com/en/technologies/linux-platforms/enterprise-linux/server/trial?intcmp=7013a000003Sh3TAAS[*Try It >*]
+====
+
+== Architectures
+=== Telco 5G Radio Access Networks Overview
+--
+image:https://gitlab.com/osspa/portfolio-architecture-examples/-/raw/main/images/schematic-diagrams/telco-ran-sd.png[alt="Network topology of network components", width=700]
+
+_Figure 3. Schematic diagram of centralized RAN_
+
+By decoupling RAN software from the underlying hardware platforms, commodity hardware platforms can be used for deploying RAN components like CU (Central Units) and the DU (Distributed Units). This architecture supports the open RAN deployment scenario in which the Distributed Units are located at the edge sites and Central Units are located at the regional data center. The RU (Radio Unit) is deployed at the cell site.
+
+The regional data center hosts operators needed for deployment and operations of various infrastructure components like Intel wireless FEC accelerator, SR-IOV NIC accelerator, precision time protocol (PTP), storage, logging, cluster management, and GitOps.
+
+The central data center hosts 5G core components and other management functions such as cluster management and the code/configuration repository).
+
+The https://www.o-ran.org/[O-RAN Alliance] defines interfaces between components (as shown in Figure 3) as follows:
+
+- Orchestrator and RAN components — A1 interface.
+- RIC (RAN Intelligent Controller) and CU/DU — E2 Interface.
+- CU-CP (control plane) and CU-UP (user plane) — E1 Interface.
+- CU-DU — F1 interface.
+- DU-RU  — Open FrontHaul.
+- Orchestrator and Cloud Platform (O-Cloud) — O2 Interface.
+
+--
+=== Radio Access Networks management and orchestration
+--
+image:https://gitlab.com/osspa/portfolio-architecture-examples/-/raw/main/images/schematic-diagrams/telco-ran-mgmt-sd.png[alt="Management and Orchestration of RAN components", width=700]
+
+--
+_Figure 4. Schematic diagram of RAN management and orchestration_
+
+As service providers deploy applications across multiple sites, new operational and business challenges arise that include:
+
+- Management that is error-prone and not scalable
+- Inconsistency with security controls across environments
+- Lack of an easy way to verify components
+- Difficulty in managing configurations, policies, and compliance
+
+GitOps is the preferred solution to manage such complex operational scenarios. Figure 4 shows schematically how a GitOps Operator can be deployed to manage both centralized and distributed RAN components with GitOps workflows across multiple sites.
+
+The various components of the RAN solution are orchestrated in a standardized manner using Kubernetes primitives and Red Hat Advanced Cluster Management for Kubernetes (ACM). The event streaming data for various metrics and logs is enabled with Kafka.
+
+== What's next
+Red Hat offers free programs and trials to get you started.
+--
+* Explore containers, Kubernetes, and OpenShift in the https://developers.redhat.com/developer-sandbox[Developer Sandbox] for free, no setup required.
+* Download https://developers.redhat.com/products/rhel/overview[Red Hat Enterprise Linux]
+* Interactive Labs for hands-on, step-by-step lessons on products and technologies.
+** https://play.instruqt.com/embed/redhat/tracks/step-by-step-automation-with-validated-content?token=em_LRfwLWjuZnC-4mHr&show_challenges=true[Step By Step Automation With Ansible Network Validated Content]
+** https://play.instruqt.com/embed/redhat/tracks/network-lab-1?token=em_bkpb1mcbod8qprrg[Network automation: Backup and restore]
+** https://play.instruqt.com/embed/redhat/tracks/event-driven-netops?token=em_W0qtY5GifN13CZ1a&show_challenges=true[Event-Driven Ansible and Arista NetOps]
+--
+
+== Provide feedback
+You can offer to help correct or enhance this architecture by filing an issue or submitting a merge request against this architecture product in our https://gitlab.com/osspa/portfolio-architecture-examples/-/blob/main/telco-radio-access-networks.adoc[GitLab repositories].

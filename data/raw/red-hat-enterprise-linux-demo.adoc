@@ -1,0 +1,66 @@
+= Migrating from CentOS to RHEL Demo
+Quentin Geldenhuys
+:homepage: https://gitlab.com/osspa/portfolio-architecture-examples/
+:imagesdir: images
+:icons: font
+:source-highlighter: prettify
+:toc: left
+:toclevels: 5
+
+MetaData:
+Name:Migrating from CentOS to RHEL Demo
+Summary:Learn how to easily migrate to Red Hat Enterprise Linux. Understand the business and technical reasons for making the switch.
+MetaDesc:This interactive demo walks users through the process of converting from CentOS to Red Hat Enterprise Linux, offering a detailed understanding of the migration steps. It highlights both business and technical reasons to migrate, showcasing the value of Red Hat Enterprise Linux in enterprise environments. Users will gain insights into the benefits of the platform and the tools available to facilitate a smooth migration process.
+Keywords:CentOS to Red Hat Enterprise Linux Migration, Business Benefits, Technical Migration, Red Hat Enterprise Linux, CentOS Conversion, Enterprise Linux Platform, Linux Migration, Business and Technical Justification
+Vertical:All
+Solution:OperatingSystem
+Platform:
+Product:RHEL
+ProductType:Demo
+
+== Introduction
+
+Learn how to convert from CentOS to RHEL with RHEL Insights
+CentOS Linux 7 reached end of life (EOL) on June 30, 2024.
+
+Organizations running CentOS Linux must migrate to a new operating system (OS) to continue receiving updates, security patches, and new features.
+
+What does this mean for your existing systems? If you’re on CentOS Linux 7, now is the time to prepare and get your migration plans in place. We can show you how.
+
+This interactive demo will show you how to convert from CentOS to Red Hat Enterprise Linux easily and why you need to migrate to Red Hat Enterprise Linux from both business and technical perspectives.
+
+
+== Demo
+
+++++
+<!--ARCADE EMBED START-->
+<div style="position: relative; padding-bottom: calc(56.25% + 41px); height: 0; width: 100%;">
+  <iframe src="https://demo.arcade.software/I5EZorOadLsEJfM3SOfK?embed&embed_mobile=inline&embed_desktop=inline&show_copy_link=true" 
+          title="Red Hat Enterprise Linux" 
+          frameborder="0" 
+          loading="lazy" 
+          webkitallowfullscreen 
+          mozallowfullscreen 
+          allowfullscreen 
+          allow="clipboard-write" 
+          style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; color-scheme: light;" >
+  </iframe>
+</div>
+<!--ARCADE EMBED END-->
+++++
+
+
+== What's next
+Red Hat offers free programs and trials to get you started.
+
+* Learn how to use Red Hat Enterprise Linux hift at your own pace with these step-by-step Red Hat https://www.redhat.com/en/interactive-labs#red-hat-enterprise-linux-labs[interactive labs]
+* Gain hands-on experience with Red Hat Enterprise Linux no-cost https://www.redhat.com/en/products/trials?products=rhel[product trials]
+
+
+
+== Provide feedback
+You can offer to help correct or enhance this architecture by filing an https://gitlab.com/osspa/portfolio-architecture-examples/-/blob/main/red-hat-enterprise-linux-demo.adoc[issue or submitting a merge request against this Portfolio Architecture product in our GitLab repositories].
+
+
+
+

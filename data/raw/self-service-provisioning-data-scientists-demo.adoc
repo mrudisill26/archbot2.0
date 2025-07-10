@@ -1,0 +1,78 @@
+= Self-service provisioning for Data Scientists Demo
+Hicham Mourad
+:homepage: https://gitlab.com/osspa/portfolio-architecture-examples/
+:imagesdir: images
+:icons: font
+:source-highlighter: prettify
+:toc: left
+:toclevels: 5
+
+MetaData:
+Name:Self-service provisioning for Data Scientists Demo
+Summary:Accelerate AI/ML development with self-service provisioning and scalable Platform Engineering.
+MetaDesc:Discover how self-service provisioning empowers data scientists and developers to accelerate AI/ML development. Explore its role in scaling operations and enhancing Platform Engineering efficiency in the AI era
+Keywords:self-service provisioning, platform engineering, AI scalability, AI/ML development, data science operations, developer acceleration, machine learning deployment, AI platform automation
+Vertical:All
+Solution:AI
+Platform:
+Product:OpenShift AI,Developer Hub
+ProductType:Demo
+
+== Introduction
+Self-service is one of the core pillars of Platform Engineering.  The rise of AI makes it critical to scale operations and Platform Engineering teams to help data scientists and developers accelerate AI/ML Development. 
+
+== Demo
+
+=== Model Serving
+++++
+<!--ARCADE EMBED START-->
+<div style="position: relative; padding-bottom: calc(56.25% + 41px); height: 0; width: 100%;">
+  <iframe src="https://demo.arcade.software/GZv8rvGuEHiO0jFObYp0?embed&embed_mobile=inline&embed_desktop=inline&show_copy_link=true" 
+          title="Self-service provisioning for Data Scientists Demo" 
+          frameborder="0" 
+          loading="lazy" 
+          webkitallowfullscreen 
+          mozallowfullscreen 
+          allowfullscreen 
+          allow="clipboard-write" 
+          style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; color-scheme: light;" >
+  </iframe>
+</div>
+<!--ARCADE EMBED END-->
+++++
+
+=== Model Training
+++++
+<!--ARCADE EMBED START-->
+<div style="position: relative; padding-bottom: calc(56.25% + 41px); height: 0; width: 100%;">
+  <iframe src="https://demo.arcade.software/oUSVjmhY44o99vrYgKua?embed&embed_mobile=inline&embed_desktop=inline&show_copy_link=true" 
+          title="Self-service provisioning for Data Scientists Demo" 
+          frameborder="0" 
+          loading="lazy" 
+          webkitallowfullscreen 
+          mozallowfullscreen 
+          allowfullscreen 
+          allow="clipboard-write" 
+          style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; color-scheme: light;" >
+  </iframe>
+</div>
+<!--ARCADE EMBED END-->
+++++
+
+
+== What's next
+Red Hat offers free programs and trials to get you started.
+
+--
+
+* Try OpenShift AI 60-day trial. https://www.redhat.com/en/technologies/cloud-computing/openshift/openshift-ai/trial[Get started today].
+--
+
+
+
+== Provide feedback
+You can offer to help correct or enhance this architecture by filing an https://gitlab.com/osspa/portfolio-architecture-examples/-/blob/main/self-service-provisioning-data-scientists-demo.adoc[issue or submitting a merge request against this Portfolio Architecture product in our GitLab repositories].
+
+
+
+

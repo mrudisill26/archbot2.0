@@ -1,0 +1,141 @@
+= Mission Critical Application Platform
+Ricardo Garcia Cavero @rgarciac
+:homepage: https://gitlab.com/osspa/portfolio-architecture-examples/
+:imagesdir: images
+:icons: font
+:source-highlighter: prettify
+:toc: left
+:toclevels: 5
+
+MetaData:
+Name: Mission Critical Application Platform
+Summary:Modernize an infrastructure and application platform, delivering scalability and resilience, while maintaining consistent operational costs.
+MetaDesc:Improve operational efficiency, talent acquisition and retention, domain competition, application modernization, and secure, compliant container orchestration at scale
+Keywords:Modernization, mission critical, application development, high availability, compliance, security, improved scaling
+Vertical:All
+Solution:Virtualization, ApplicationPlatform, Automation
+Platform:
+Product:ACM,Ansible,Consulting,OpenShift,ACS,OpenShift Virtualization
+ProductType:Portfolio Architecture
+
+_Some details will differ based on the requirements of a specific implementation but all Red Hat architectures generalize one or more successful deployments of a use case._
+
+== Use case
+ 
+Modernize an infrastructure and application platform, delivering scalability and resilience, while maintaining consistent operational costs.
+
+== Background 
+
+In order to keep up with the pace of current market demands, companies need to be able to create new applications and maintain their existing ones with total flexibility, following strict security policies. Equally as important, applications must also be highly available. All this calls for a robust platform that can host workloads on any type of infrastruture while maintaining low costs, even when scaling.
+
+== Solution overview
+
+Mission critical workloads, regardless of industry, have on thing in common - the need to maintain operation, no matter what. Being able to limit downtime is crucial, and one way we're approaching this is not only to make the platform highly available, but also limiting the radius in which workloads are affected, so in the event of failure, even then the impact to the business is limited. As a result we've found this doesn't only offer a strong insurance policy for the business, but it actually greatly improves day to day operations in how we maintain and even scale the environment.
+
+In Figure 1 we can see a high level diagram of the architecture and the main business drivers that lead customers to consider building such a platform, which can be summarized in having a robust and secure platform that allows developers to be creative and shortens the development lifecycles, that can scale out as per customer needs and that leverages automation for ease of management.
+
+
+====
+Mission Critical Application Platform:
+
+. Create high resiliency in a mission critical application platform while fostering developer innovation
+. Facilitate growth while constraining the operational overhead required to scale
+. Simplify upgrades and leverage automation to reduce complexities of maintaining a scaling application platform
+====
+
+--
+image:https://gitlab.com/osspa/portfolio-architecture-examples/-/raw/main/images/intro-marketectures/nested-openshift-marketecture.webp[alt="Mission critical application platform", width=700]
+
+--
+_Figure 1. Overview of Mission Critical Application Platform architecture_
+
+Building a platform like this addresses a broad variety of challenges that customers usually find, namely:
+
+* Modernizing applications and the infrastructure on which they run
+* Having a highly resilient platform for applications, with a very small blast radius in case of failures
+* Centralizing the controls for configuration, deployments and monitoring of all the applications across the hybrid cloud in a single console
+* Being able to scale the services provided by the applications while being compliant with security regulations all time
+* Improving efficiency by using virtualization at scale for all the deployments 
+
+== Summary video
+
+Summary Video In Progress - TBD
+
+== Logical diagrams
+
+Figure 2 shows a logical diagram of the solution with the kubernetes clusters where the applications are deployed and run, a governance cluster to manage all of them and the automation orchestration solution to manage the whole lifecycle of the platform. As we can see, all the components can run on bare-metal in the datacenter, on public cloud, private cloud or a combination of all of them (hybrid cloud).
+--
+image:https://gitlab.com/osspa/portfolio-architecture-examples/-/raw/main/images/logical-diagrams/nested-ocp-ld.png[alt="Generic components of mission critical application platform", width=700]
+
+--
+_Figure 2. The application platform with its different components_
+
+== The technology
+
+The following technology was chosen for this solution:
+
+https://www.redhat.com/en/technologies/cloud-computing/openshift/try-it?intcmp=7013a00000318EWAAY[*Red Hat OpenShift*] is a unified platform to quickly build, modernize, and deploy both traditional and cloud-native applications at scale. It is packaged with a complete set of services for bringing apps to market on your choice of infrastructure. It’s based on an enterprise-ready Kubernetes container platform built for an open hybrid cloud strategy. It provides a consistent application platform to manage hybrid cloud, public cloud, and edge deployments.  https://www.redhat.com/en/technologies/cloud-computing/openshift/ocp-self-managed-trial?intcmp=7013a000003Sh3TAAS[*Try It >*]
+
+https://www.redhat.com/en/technologies/management/ansible?intcmp=7013a00000318EWAAY[*Red Hat Ansible Automation Platform*] is used for adding a powerful layer of automation to a hybrid cloud environment. It provides an enterprise framework for building and operating IT automation at scale across hybrid clouds including edge deployments. It enables users across an organization to create, share, and manage automation—-from development and operations to security and network teams. Through playbooks, Ansible can deliver updates to large quantities of systems simultaneously, delivering consistent, reliable, and rapid response to any events triggered by this solution. https://www.redhat.com/en/technologies/management/ansible/trial?intcmp=7013a000003Sh3TAAS[*Try It >*]
+
+https://www.redhat.com/en/technologies/cloud-computing/openshift/virtualization[*Red Hat OpenShift Virtualization*] allows to run virtual machines and containers on the same platform, not needing to have different solutions for classic applications that run on virtual machines and those that are cloud native 
+
+https://www.redhat.com/en/technologies/management/advanced-cluster-management[*Red Hat OpenShift Advanced Cluster Management for Kubernetes*] centralizes the management of all the Red Hat OpenShift clusters in one console, ensuring that all of them are compliant with the policies defined by the customer https://www.redhat.com/en/technologies/management/advanced-cluster-management/trial?intcmp=7013a000003Sh3TAAS[*Try It >*]
+
+https://www.redhat.com/en/technologies/cloud-computing/openshift/advanced-cluster-security-kubernetes[*Red Hat OpenShift Advanced Cluster Security for Kubernetes*] adds a strong layer of security to the build, deployment and execution of applications https://www.redhat.com/en/technologies/cloud-computing/openshift/advanced-cluster-security-kubernetes/cloud-service/trial?intcmp=7013a000003Sh3TAAS[*Try It >*]
+
+
+
+== Architectures
+
+As we mentioned earlier, the platform is based on Red Hat OpenShift, to be more precise, on Red Hat OpenShift Platform Plus because it includes Red Hat OpenShift Advanced Cluster Management for Kubernetes and Red Hat OpenShift Advanced Cluster Security for Kubernetes. The other main component that takes care of automating those management use cases not covered by Red Hat OpenShift Platform Plus is Ansible Automation Platform. And the other key solution to this implementation is Red Hat OpenShift Virtualization with which we will be able to scale the number of clusters without adding complexity to their management, making it possible for a small team of SREs to administer the platform.
+
+Despite the simplicity of this solution, given virtualized layers of this architecture visualizing it can be a bit more complex. Before looking at the entire platform we will introduce its building blocks one layer at a time.
+
+--
+image:https://gitlab.com/osspa/portfolio-architecture-examples/-/raw/main/images/schematic-diagrams/nested-ocp-infra-sd.png[alt="Single Red Hat OpenShift infrastructure cluster", width=700]
+
+--
+_Figure 3. Red Hat OpenShift infrastructure cluster_
+
+An infrastructure cluster is a Red Hat OpenShift cluster that is deployed on-premises in a single rack. Its control nodes run Red Hat CoreOS and its worker nodes are dedicated to running Red Hat OpenShift Virtualization that will host the control nodes of tenant clusters.
+
+--
+image:https://gitlab.com/osspa/portfolio-architecture-examples/-/raw/main/images/detail-diagrams/nested-ocp-dd-infra.png[alt="Red Hat OpenShift cluster details", width=700]
+
+--
+_Figure 4. Detailed diagram of a Red Hat OpenShift infrastructure cluster_
+
+This detailed diagram shows some network and storage recommendations for the infrastructure clusters
+
+--
+image:https://gitlab.com/osspa/portfolio-architecture-examples/-/raw/main/images/schematic-diagrams/nested-ocp-infra-triplet.png[alt="Red Hat OpenShift infrastructure triplet", width=700]
+
+--
+_Figure 5. Red Hat OpenShift infrastructure triplet_
+
+Figure 5 represents an infrastructure triplet, that is, three infrastruture clusters of which provide, with virtualization, the control nodes of the tenant clusters (each of the infrastructure clusters provides one control node to each tenant cluster). The worker nodes run on bare metal in the datacenter for greater security and isolation.
+
+--
+image:https://gitlab.com/osspa/portfolio-architecture-examples/-/raw/main/images/schematic-diagrams/nested-ocp-sd.png[alt="Detailed view of the mission critical application platform", width=700]
+
+--
+_Figure 6. Mission critical application platform in detail_
+
+Finally, in Figure 6 we can see the whole platform. The clusters where the applications run are spread across locations and the control plane is in a different datacenter. In that datacenter, we're also running Ansible Automation Platform, of which is connected to both the control plane and the rest of the clusters, as well as other tools like SCM, CMDB and image registries. In leveraging OpenShift Virtualization to create these infrastructure triplets, we're not only providing that layer of high resiliency that will protect us from impact of failures by allowing for quick recovery, but we're also lessening the radius in which an impact is felt. So in the event of a failure the impact is smaller, and with a shorter time to recovery.
+
+
+== What's next
+Red Hat offers free programs and trials to get you started.
+--
+* Learn more about Red Hat OpenShift Virtualization https://www.redhat.com/en/technologies/cloud-computing/openshift/virtualization/learn[*Red Hat OpenShift Virtualization Learning Hub*]
+* Explore containers, Kubernetes, and OpenShift in the https://developers.redhat.com/developer-sandbox[*Developer Sandbox*] for free, no setup required.
+* Download https://developers.redhat.com/products/ansible/overview[*Red Hat Ansible Automation Platform*]
+--
+
+
+== Provide feedback
+You can offer to help correct or enhance this architecture by filing an https://gitlab.com/osspa/portfolio-architecture-examples/-/blob/main/mission-critical-platform.adoc[issue or submitting a merge request against this Portfolio Architecture product in our GitLab repositories].
+
+The opinions expressed on this website are those of the individual authors and do not necessarily reflect the views of their employer or Red Hat. The content published on this site is contributed by the community and is for informational purposes only. It is not intended to be, and should not be considered as, official Red Hat documentation, support, or advice.
+

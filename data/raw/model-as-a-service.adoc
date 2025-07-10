@@ -1,0 +1,134 @@
+= Scalable and cost efficient enterprise AI with Model as a Service (MaaS)
+Ishu Verma @IoT_ishu
+:homepage: https://gitlab.com/osspa/portfolio-architecture-examples/
+:imagesdir: images
+:icons: font
+:source-highlighter: prettify
+:toc: left
+:toclevels: 5
+
+MetaData:
+Name:
+Summary:Enterprise IT can deliver AI services across teams, enabling developers to build apps without worrying about infrastructure like GPUs.
+MetaDesc:Models as a Service (MaaS) allows enterprise IT to become the service provider of AI services that could be consumed by the entire company. The models are accessed by developers who can now focus on building AI apps and don’t have to be concerned with the underlying infrastructure complexities (e.g. GPUs).
+Keywords:LLM, models, API gateway, vLLM, OpenShift AI
+Vertical:All
+Solution:AI
+Platform:
+Product:API,Identity,OpenShift AI
+ProductType:Portfolio Architecture
+
+
+_Some details will differ based on the requirements of a specific implementation but all Red Hat architectures generalize one or more successful deployments of a use case._
+
+== Use case
+
+Models as a Service (MaaS) allows enterprise IT to become the service provider of AI services that can be consumed by the entire company. The models are accessed by developers who can now focus on building AI apps and don’t have to be concerned with the underlying infrastructure complexities (e.g. GPUs).
+
+== Background
+
+As enterprises enthusiastically adopt AI, each business group is striving to build its own bespoke AI solutions covering a wide range of use cases (Chatbot, code assistant). Enterprises have varied needs for AI models to meet the needs of disparate business functions.
+
+Generative AI models can be accessed through 3rd party hosted services (OpenAI, Claude, Gemini) are easy to get started with but become very expensive when used at scale. There are data privacy and security issues as the enterprise data is exposed to these 3rd parties. Generative AI and other models can also be self-hosted by the enterprise but could result in a duplication of effort across various business groups resulting in increased costs and time to market.
+
+With new generative AI models being released every other week and the overall rapid pace of AI advancements, it’s becoming nearly impossible for enterprises to keep up. There are dozens of options of models: from very large size (450B parameters) to smaller versions of these models (quantized or fewer parameters) to a mixture of expert models. Many developers lack expertise in choosing the right model or making optimal use of expensive resources (e.g. GPUs).
+
+There needs to be a better approach for enterprises to take advantage of AI momentum without breaking the bank.
+
+== Solution overview
+
+Models as a Service (MaaS) enables enterprises to offer open-source models (and the required AI stack) that can be used as  an shared resource. In effect, enterprise IT becomes the service provider of AI services that could be consumed by the entire company.
+
+Users can choose from state-of-the-art frontier models to quantized or small language models that are orders of magnitude smaller but provide similar performance at a fraction of the cost
+
+The models can be tuned and customized with private enterprise data and can run on less powerful hardware consuming less energy. There can be multiple instances of models to address different use cases and deployment environments.
+
+The models can be easily accessed by developers who can now focus on building AI apps and don’t have to be concerned with the underlying infrastructure complexities (e.g. GPUs).
+
+Enterprise IT can monitor the usage by various business groups and charge back for their consumption of AI services by each team/project. IT can also apply the best practices of AI management (e.g. versioning, regression testing).
+
+--
+image:https://gitlab.com/osspa/portfolio-architecture-examples/-/raw/main/images/intro-marketectures/model-as-a-service.png as a Service.png[alt="Model as a Service", width=700]
+--
+
+_Figure 1. Overview of the Model as a Service Solution._
+
+
+== Summary video
+++++
+<!--ARCADE EMBED START-->
+<div style="position: relative; padding-bottom: calc(56.25% + 41px); height: 0; width: 100%;">
+  <iframe src="https://demo.arcade.software/ge5SXCBqu9gkwQumlu6a?embed&embed_mobile=inline&embed_desktop=inline&show_copy_link=true"
+          title="Scalable and cost efficient enterprise AI with Model as a Service (MaaS)"
+          frameborder="0"
+          loading="lazy"
+          webkitallowfullscreen
+          mozallowfullscreen
+          allowfullscreen
+          allow="clipboard-write"
+          style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; color-scheme: light;" >
+  </iframe>
+</div>
+<!--ARCADE EMBED END-->
+++++
+
+
+
+== Logical diagram
+
+As seen in Figure 2, MaaS solution stack consists of Red Hat OpenShift AI, API Gateway and SSO. It delivers end-to-end AI governance (3scale), zero-trust access (Keycloak), Inference server (vLLM) and hybrid flexibility (OpenShift AI) on a single platform. It uses consistent tooling to deploy the solution on-prem and cloud with OpenShift.
+
+--
+image:https://gitlab.com/osspa/portfolio-architecture-examples/-/raw/main/images/logical-diagrams/MaaS-ld.png[alt="Model as a Service generic components ", width=700]
+--
+_Figure 2. Logical diagram of the Model as a Service solution stack._
+
+== The technology
+
+The following technology was chosen for this solution:
+
+
+https://www.redhat.com/en/technologies/cloud-computing/openshift/try-it?intcmp=7013a00000318EWAAY[*Red Hat OpenShift*] is a unified platform to quickly build, modernize, and deploy both traditional and cloud-native applications at scale. It is packaged with a complete set of services for bringing applications to market on your choice of infrastructure. It’s based on an enterprise-ready Kubernetes container platform built for an open hybrid cloud strategy. It provides a consistent application platform to manage hybrid cloud, public cloud, and edge deployments. https://www.redhat.com/en/technologies/cloud-computing/openshift/ocp-self-managed-trial?intcmp=7013a000003Sh3TAAS[*Try It >*]
+
+
+https://www.redhat.com/en/technologies/linux-platforms/enterprise-linux?intcmp=7013a00000318EWAAY[*Red Hat Enterprise Linux*] is the world’s leading enterprise Linux platform. It’s an open source operating system (OS). It’s the foundation from which you can scale existing applications—and roll out emerging technologies—across bare-metal, virtual, container, and all types of cloud environments. https://www.redhat.com/en/technologies/linux-platforms/enterprise-linux/server/trial?intcmp=7013a000003Sh3TAAS[*Try It >*]
+
+== Architectures
+
+=== Model as a Service Workflow
+--
+image:https://gitlab.com/osspa/portfolio-architecture-examples/-/raw/main/images/schematic-diagrams/MaaS-workflow-sd.png[alt="Model as a Service workflow", width=700]
+--
+
+_Figure 3. Schematic diagram for Model as a Service Workflow._
+
+Figure 3 shows the Workflow for Model as a Service. AI apps interface with an API Gateway.
+
+API Gateway provides enterprise-grade model API control. This solution stack is based on 3Scale API Gateway but any enterprise-grade API Gateway can be used as well.
+
+The Authentication component provides unified identity for LLM services. This solution stack is based on Red Hat SSO but any other enterprise-grade authentication solution can be used as well.
+
+This solution stack uses vLLM as the inference server. The vLLM framework supports multimodal models, embeddings, and reward modeling.
+
+
+==== Model as a Service multiple models
+
+--
+image:https://gitlab.com/osspa/portfolio-architecture-examples/-/raw/main/images/schematic-diagrams/MaaS-Multi-model.png[alt="Model as a Service multiple model serving", width=700]
+--
+_Figure 4. Schematic diagram for Model as a Service with multiple models._
+
+In Figure 4, we can see how multiple models can be offered to meet the needs of various use cases. The modularity of this architecture allows multiple models to be served simultaneously.
+
+== What's next
+Red Hat offers free programs and trials to get you started.
+--
+* Explore containers, Kubernetes, and OpenShift in the https://developers.redhat.com/developer-sandbox[*Developer Sandbox*] for free, no setup required.
+* Download https://developers.redhat.com/products/rhel/overview[*Red Hat Enterprise Linux*]
+--
+
+
+== Provide feedback
+You can offer to help correct or enhance this architecture by filing an https://gitlab.com/osspa/portfolio-architecture-examples/-/blob/main/model-as-a-service.adoc[issue or submitting a merge request against this Red Hat Architecture product in our GitLab repositories].
+
+The opinions expressed on this website are those of the individual authors and do not necessarily reflect the views of their employer or Red Hat. The content published on this site is contributed by the community and is for informational purposes only. It is not intended to be, and should not be considered as, official Red Hat documentation, support, or advice.

@@ -1,0 +1,56 @@
+= Event Driven Ansible with Event Streams
+Hicham Mourad
+:homepage: https://gitlab.com/osspa/portfolio-architecture-examples/
+:imagesdir: images
+:icons: font
+:source-highlighter: prettify
+:toc: left
+:toclevels: 5
+
+MetaData:
+Name:Event Driven Ansible with Event Streams
+Summary:Secure webhooks and process GitHub events with Event-Driven Ansible.
+MetaDesc:Explore how to set up and secure Event Streams in Event-Driven Ansible 2.5. This interactive demo shows webhook credential configuration and GitHub event processing.
+Keywords:Event-Driven Ansible, Event-Streams, Webhook
+Vertical:All
+Solution:Automation
+Platform:
+Product:Ansible
+ProductType:Demo
+
+== Introduction
+
+In this interactive demo we look at how to configure and use the new Event Streams feature in Event-Driven Ansible on Ansible Automation Platform 2.5. We look at configuring the credentials to enforce a higher level of security for for our webhooks, and configure an Event Stream for GitHub and demonstrate how events are processed. 
+
+== Demo
+
+++++
+<!--ARCADE EMBED START-->
+<div style="position: relative; padding-bottom: calc(56.25% + 41px); height: 0; width: 100%;">
+  <iframe src="https://demo.arcade.software/FtGfPDfilSKyk4KGYkLH?embed&embed_mobile=inline&embed_desktop=inline&show_copy_link=true" 
+          title="Event Driven Ansible with Event Streams" 
+          frameborder="0" 
+          loading="lazy" 
+          webkitallowfullscreen 
+          mozallowfullscreen 
+          allowfullscreen 
+          allow="clipboard-write" 
+          style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; color-scheme: light;" >
+  </iframe>
+</div>
+<!--ARCADE EMBED END-->
+++++
+
+== What's next
+Red Hat offers free programs and trials to get you started.
+
+--
+* Product trial for https://www.redhat.com/en/technologies/management/ansible/trial[Red Hat Ansible Automation Platform]
+--
+
+
+== Provide feedback
+You can offer to help correct or enhance this architecture by filing an https://gitlab.com/osspa/portfolio-architecture-examples/-/blob/main/event-driven-ansible-event-streams-demo.adoc[issue or submitting a merge request against this Portfolio Architecture product in our GitLab repositories].
+
+
+

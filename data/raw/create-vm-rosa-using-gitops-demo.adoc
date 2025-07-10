@@ -1,0 +1,59 @@
+= Create Virtual Machines in Red Hat OpenShift Service on AWS using GitOps Demo
+Gaurav Midha
+:homepage: https://gitlab.com/osspa/portfolio-architecture-examples/
+:imagesdir: images
+:icons: font
+:source-highlighter: prettify
+:toc: left
+:toclevels: 5
+
+MetaData:
+Name: Create Virtual Machines in Red Hat OpenShift Service on AWS using GitOps
+Summary: See how virtual machines are managed in Red Hat OpenShift Service on AWS with GitOps and Red Hat OpenShift Virtualization.
+MetaDesc:This interactive demo walks you through the process of managing and creating virtual machines on Red Hat OpenShift Service on AWS (ROSA) using GitOps. It showcases how OCP Virtualization can streamline the automation and management of virtual machines, demonstrating the efficiency and ease of deploying infrastructure with GitOps in an AWS-based OpenShift environment.
+Keywords:ROSA, GitOps, Virtual Machines, OCP Virtualization, OpenShift on AWS, Virtualization with GitOps, Infrastructure Automation, AWS-based OpenShift, Red Hat GitOps, VM management
+Vertical:All
+Solution:Virtualization, ApplicationPlatform
+Platform:AWS
+Product:ROSA
+ProductType:Demo
+
+== Introduction
+
+In this interactive click through demo, you can see how easily you can manage or create your virtual machines on Red Hat OpenShift service on Red Hat OpenShift Service on AWS.
+
+== Demo
+
+++++
+<!--ARCADE EMBED START-->
+<div style="position: relative; padding-bottom: calc(56.25% + 41px); height: 0; width: 100%;">
+  <iframe src="https://demo.arcade.software/T6m1DSH4pqRtVuJpxN1s?embed&embed_mobile=inline&embed_desktop=inline&show_copy_link=true" 
+          title="Create Virtual Machines in ROSA using GitOps" 
+          frameborder="0" 
+          loading="lazy" 
+          webkitallowfullscreen 
+          mozallowfullscreen 
+          allowfullscreen 
+          allow="clipboard-write" 
+          style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; color-scheme: light;" >
+  </iframe>
+</div>
+<!--ARCADE EMBED END-->
+++++
+
+
+
+== What's next
+Red Hat offers free programs and trials to get you started.
+
+--
+* Get started with https://developers.redhat.com/products/red-hat-openshift-service-on-aws/overview[Red Hat OpenShift Service on AWS]
+
+--
+
+== Provide feedback
+You can offer to help correct or enhance this architecture by filing an https://gitlab.com/osspa/portfolio-architecture-examples/-/blob/main/create-vm-rosa-using-gitops-demo.adoc[issue or submitting a merge request against this Portfolio Architecture product in our GitLab repositories].
+
+
+
+

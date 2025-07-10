@@ -1,0 +1,69 @@
+= InstructLab Demo
+Ricardo Garcia Cavero @rgarciac
+:homepage: https://gitlab.com/osspa/portfolio-architecture-examples/
+:imagesdir: images
+:icons: font
+:source-highlighter: prettify
+:toc: left
+:toclevels: 5
+
+MetaData:
+Name: InstructLab
+Summary:InstructLab simplifies LLM training and alignment, allowing users to contribute through synthetic data generation and tuning via the ilab CLI. An open-source project that makes AI model improvement accessible to everyone.
+MetaDesc:InstructLab simplifies LLM training and alignment, enabling easy contributions through the ilab CLI for synthetic data generation and tuning, making AI development more accessible.
+Keywords:InstructLab, LLM training, LLM alignment, ilab CLI, Synthetic data, AI tuning, Open-source AI, AI development, Red Hat AI, AI improvement
+Vertical:All
+Solution:AI
+Platform:
+Product:RHEL
+ProductType:Demo
+
+== Introduction
+
+Click through for a high-level overview of setting up and using the ilab command-line tool to contribute to InstructLab, a fully open-source project from Red Hat and the MIT-IBM Watson AI Lab. This guide will walk you through:
+
+* Installing and initializing ilab to work with Large Language Models (LLMs)
+* Downloading, serving, and interacting with models using the ilab CLI
+* Enhancing model capabilities through synthetic data generation and alignment
+
+InstructLab introduces https://arxiv.org/abs/2403.01081[Large-scale Alignment for ChatBots (LAB)], helping to improve LLMs by making it easy to contribute knowledge and skills. By following this guide, you'll learn how to leverage InstructLab's innovative methods to reduce the cost and complexity of LLM training, making the process accessible for all contributors. Get ready to dive into the exciting world of LLMs and model alignment!
+
+== Demo
+
+++++
+<!--ARCADE EMBED START-->
+<div style="position: relative; padding-bottom: calc(56.25% + 41px); height: 0; width: 100%;">
+  <iframe src="https://demo.arcade.software/DDuvDvQ31UQWUyL5ppUm?embed&embed_mobile=inline&embed_desktop=inline&show_copy_link=true" 
+          title="Instruct lab" 
+          frameborder="0" 
+          loading="lazy" 
+          webkitallowfullscreen 
+          mozallowfullscreen 
+          allowfullscreen 
+          allow="clipboard-write" 
+          style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; color-scheme: light;" >
+  </iframe>
+</div>
+<!--ARCADE EMBED END-->
+++++
+
+
+== What's next
+Red Hat offers free programs and trials to get you started.
+
+--
+* Visit the official project GitHub at https://github.com/instructlab to learn how to get involved with the upstream https://github.com/instructlab/community[community].
+
+--
+
+--
+* If you're interested in building and serving models locally, check out the https://developers.redhat.com/articles/2024/05/07/introducing-podman-ai-lab[Podman Desktop AI Lab], an open-source extension for working with LLMs in a local environment. You can also start building and aligning your own LLMs with InstructLab on https://developers.redhat.com/products/rhel-ai/instructlab[RHEL AI].
+--
+
+
+== Provide feedback
+You can offer to help correct or enhance this architecture by filing an https://gitlab.com/osspa/portfolio-architecture-examples/-/blob/main/instruct-lab-demo.adoc[issue or submitting a merge request against this Portfolio Architecture product in our GitLab repositories].
+
+
+
+

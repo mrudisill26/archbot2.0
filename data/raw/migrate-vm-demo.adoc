@@ -1,0 +1,113 @@
+= Virtualization Migration Solution Demo
+Ricardo Garcia Cavero @rgarciac
+:homepage: https://gitlab.com/osspa/portfolio-architecture-examples/
+:imagesdir: images
+:icons: font
+:source-highlighter: prettify
+:toc: left
+:toclevels: 5
+
+MetaData:
+Name:Virtualization Migration Solution
+Summary:Explore VM migration to Red Hat OpenShift Virtualization, focusing on automation, management, monitoring, and operational streamlining.
+MetaDesc:Discover how to migrate VMs from VMware vSphere to Red Hat OpenShift Virtualization, with insights on automating processes, managing resources, monitoring performance, and streamlining operations for optimized efficiency.
+Keywords:Virtualization,OpenShift,ACM,Ansible Automation Platform,Red Hat OpenShift Virtualization
+Vertical:All
+Solution:Virtualization, ContainerManagement
+Platform:
+Product:ACM,Ansible,OpenShift,RHEL,OpenShift Virtualization
+ProductType:Demo
+
+== Introduction
+
+Click through for a high-level overview of Red Hat’s virtualization migration solution, starting in VMware vSphere and ending with the real-time monitoring and management of virtual machines (VMs) on Red Hat OpenShift Virtualization. The tour covers: 
+
+* Creating a migration plan to move workloads programmatically 
+* Migrating VMs to Red Hat® OpenShift® Virtualization
+* Integrating Red Hat Ansible® Automation Platform and the migration toolkit for virtualization to automate the migration process
+* Managing VMs and optimizing resource usage from the Red Hat OpenShift console
+* Monitoring and managing VM health and performance with Red Hat Advanced Cluster Management for Kubernetes
+* Streamlining day-to-day operations with built-in observability tools and automation playbooks
+
+== Demo
+=== Migrate VMs
+
+++++
+<!--ARCADE EMBED START-->
+<div style="position: relative; padding-bottom: calc(56.25% + 41px); height: 0; width: 100%;">
+  <iframe src="https://demo.arcade.software/fuAd4HSOdr49eVK27wAS?embed&embed_mobile=inline&embed_desktop=inline&show_copy_link=true" 
+          title="Migrate VMs" 
+          frameborder="0" 
+          loading="lazy" 
+          webkitallowfullscreen 
+          mozallowfullscreen 
+          allowfullscreen 
+          allow="clipboard-write" 
+          style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; color-scheme: light;" >
+  </iframe>
+</div>
+<!--ARCADE EMBED END-->
+++++
+
+
+=== Automate your migration at scale
+
+++++
+<!--ARCADE EMBED START-->
+<div style="position: relative; padding-bottom: calc(56.25% + 41px); height: 0; width: 100%;">
+  <iframe src="https://demo.arcade.software/EyEsT9yaTJXyDCpyRZ0i?embed&embed_mobile=inline&embed_desktop=inline&show_copy_link=true" 
+          title="Automate your migration at scale" 
+          frameborder="0" 
+          loading="lazy" 
+          webkitallowfullscreen 
+          mozallowfullscreen 
+          allowfullscreen 
+          allow="clipboard-write" 
+          style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; color-scheme: light;" >
+  </iframe>
+</div>
+<!--ARCADE EMBED END-->
+++++
+
+
+=== Manage and monitor VMs
+
+++++
+<!--ARCADE EMBED START-->
+<div style="position: relative; padding-bottom: calc(56.25% + 41px); height: 0; width: 100%;">
+  <iframe src="https://demo.arcade.software/XxUX8cPsltGgsuWf6hUU?embed&embed_mobile=inline&embed_desktop=inline&show_copy_link=true" 
+          title="Manage and monitor VMs" 
+          frameborder="0" 
+          loading="lazy" 
+          webkitallowfullscreen 
+          mozallowfullscreen 
+          allowfullscreen 
+          allow="clipboard-write" 
+          style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; color-scheme: light;" >
+  </iframe>
+</div>
+<!--ARCADE EMBED END-->
+++++
+
+
+== What's next
+Red Hat offers free programs and trials to get you started.
+
+--
+* https://www.redhat.com/en/resources/virtualization-migration-assessment-datasheet[The Virtualization Migration Assessment] provides you with a clear roadmap and timeline for migrating your VMs. 
+--
+
+--
+* Get 70% off the https://www.redhat.com/en/services/training/managing-virtual-machines-red-hat-openshift-virtualization-exam[Red Hat OpenShift Virtualization Training and Certification bundle] through December 31, 2024. 
+--
+
+--
+* Visit the https://www.redhat.com/en/technologies/cloud-computing/openshift/virtualization/learn[Red Hat OpenShift Virtualization learning hub] to find content to help you use OpenShift Virtualization—from installation to migrating and managing virtual machines.
+--
+
+== Provide feedback
+You can offer to help correct or enhance this architecture by filing an https://gitlab.com/osspa/portfolio-architecture-examples/-/blob/main/migrate-vm-demo.adoc[issue or submitting a merge request against this Portfolio Architecture product in our GitLab repositories].
+
+
+
+

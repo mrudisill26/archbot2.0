@@ -1,0 +1,77 @@
+= Red Hat Ansible Automation Platform Service on AWS Demo
+Markus Koch
+:homepage: https://gitlab.com/osspa/portfolio-architecture-examples/
+:imagesdir: images
+:icons: font
+:source-highlighter: prettify
+:toc: left
+:toclevels: 5
+
+MetaData:
+Name: Red Hat Ansible Automation Platform Service on AWS Demo
+Summary:Deploying SAP S/4 HANA on RHEL using Ansible Automation Platform. It highlights how predefined automation playbooks streamline and accelerate the process, ensuring efficiency and reducing errors.
+MetaDesc:Streamline your SAP S/4 HANA deployment on RHEL with Ansible Automation Platform. This demo showcases how predefined automation playbooks simplify and accelerate the rollout process, enhancing efficiency and reducing errors.
+Keywords:SAP S/4 HANA deployment, RHEL deployment, Ansible Automation Platform, Automation playbooks, Streamlined deployment, Efficient SAP rollout, Error-free automation, SAP on Red Hat, Ansible for SAP deployment, Automated SAP installation
+Vertical:All
+Solution:Automation
+Platform:
+Product:Ansible,RHEL for SAP Solutions
+ProductType:Demo
+
+== Introduction
+In this demo we show an approach to SAP S/4 HANA on RHEL deployment using the power of Ansible Automation Platform. The watcher will witness how predefined automation playbooks can streamline and accelerate the rollout process, making it more efficient and less error-prone than ever before.
+
+== Demo
+=== Configure Ansible-S/4 HANA Deployment in Ansible Automation Platform
+++++
+<!--ARCADE EMBED START-->
+<div style="position: relative; padding-bottom: calc(56.25% + 41px); height: 0; width: 100%;">
+  <iframe src="https://demo.arcade.software/8iuEXvRPoR4BBr5zVyg5?embed&embed_mobile=inline&embed_desktop=inline&show_copy_link=true" 
+          title="Configure Ansible-S/4 HANA Deployment in Ansible Automation Platform" 
+          frameborder="0" 
+          loading="lazy" 
+          webkitallowfullscreen 
+          mozallowfullscreen 
+          allowfullscreen 
+          allow="clipboard-write" 
+          style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; color-scheme: light;" >
+  </iframe>
+</div>
+<!--ARCADE EMBED END-->
+++++
+
+=== Deployment of S/4 HANA with Ansible Automation Platform
+
+++++
+<!--ARCADE EMBED START-->
+<div style="position: relative; padding-bottom: calc(56.25% + 41px); height: 0; width: 100%;">
+  <iframe src="https://demo.arcade.software/VwJyLb3dQ9gs6uGoKsUI?embed&embed_mobile=inline&embed_desktop=inline&show_copy_link=true" 
+          title="Deployment of S/4 HANA with Ansible Automation Platform" 
+          frameborder="0" 
+          loading="lazy" 
+          webkitallowfullscreen 
+          mozallowfullscreen 
+          allowfullscreen 
+          allow="clipboard-write" 
+          style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; color-scheme: light;" >
+  </iframe>
+</div>
+<!--ARCADE EMBED END-->
+++++
+
+== What's next
+Red Hat offers free programs and trials to get you started.
+
+--
+* Transform your SAP capabilities with open-source solutions—start your https://www.redhat.com/en/solutions/digital-transformation/sap[free trial].
+--
+
+
+
+== Provide feedback
+You can offer to help correct or enhance this content by filing an https://gitlab.com/osspa/portfolio-architecture-examples/-/blob/main/sap-s4-hana-ansible-demo.adoc[issue or submitting a merge request against this Portfolio Architecture product in our GitLab repositories].
+
+
+
+
+

@@ -1,0 +1,154 @@
+= SCADA interface modernisation
+Ricardo Garcia Cavero @rgarciac
+:homepage: https://gitlab.com/osspa/portfolio-architecture-examples
+:imagesdir: images
+:icons: font
+:source-highlighter: prettify
+:toc: left
+:toclevels: 5
+
+MetaData:
+Name:SCADA interface modernisation
+Summary:Modernise the interfaces between SCADA systems and the applications interacting with them, being compliant to regulations
+MetaDesc:Create a API-first platform to integrate SCADA devices of different generations with cloud native applications ensuring compliance with NERC and similar regulations
+Keywords:SCADA, NERC, FERC, network segregation, integration, API-first, Red Hat, Kubernetes, OpenShift, AMQ
+Vertical:Utility
+Solution:ApplicationPlatform
+Platform:Edge, On-Premise
+Product:ACM,AMQ,Ansible,API,OpenShift,Application Foundations
+ProductType:Portfolio Architecture
+
+_Updated November 2023._
+
+_Some details will differ based on the requirements of a specific implementation but all Red Hat architectures generalize one or more successful deployments of a use case._
+
+== Use case
+
+Provide interfaces with supervisory control and data acquisition (SCADA) systems that are compliant with North American Electric Reliability Corporation (NERC) regulations using different layers of API gateways to protect business service across network zones.
+
+== Background
+
+SCADA systems are used extensively in many verticals, including utility companies. SCADA devices have gone through several generations. Historically, these control systems were mostly “dumb” in that they mostly took actions in response to pre-programmed triggers and heuristics. For example, predictive maintenance commonly took place based on either a set length of time or the number of hours a machine was in service.
+
+SCADA systems also historically mostly functioned independently of the company’s information technology (IT) systems. Companies increasingly see the benefit of bridging these operational technology (OT) systems with their IT. Factory systems can be much more flexible as a result. They can also benefit from newer technologies such as AI/ML, thereby allowing for tasks like maintenance to be scheduled based on multiple real-time measurements rather than simple programmed triggers, while also bringing processing power closer to data.
+
+
+== Solution overview
+This portfolio architecture focuses on energy providers in North America that need to be compliant with NERC regulations. In order to achieve this, they will typically want to modernize the interfaces between their business applications and their SCADA systems. Doing so also allows them to make better use of collected information by analyzing it with AI/ML and decision management tools to better address customer needs.
+
+
+====
+As shown in Figure 1, SCADA interface modernisation provides the following:
+
+* Modernize access to critical network equipments and SCADA systems
+* Compliance with relevant international industry standards
+* Improve business agility by standardizing access to old and/or heterogeneous systems using messaging and APIs
+
+====
+
+
+--
+image:https://gitlab.com/osspa/portfolio-architecture-examples/-/raw/main/images/intro-marketectures/scada-interface-marketing-slide.png[alt="Architecture of an API based integration platform for interaction with SCADA devices for electricity providers", width=700]
+--
+
+_Figure 1. High-level overview of SCADA interface modernization solution._
+
+== Summary video
+video::-q66NGNGq-s[youtube]
+
+== Logical diagrams
+
+--
+image:https://gitlab.com/osspa/portfolio-architecture-examples/-/raw/main/images/logical-diagrams/scada-interfaces-ld-general.png[alt="Overall view of Red Hat OpenShift clusters in the different separated network zones", width=700]
+
+_Figure 2. Logical overview of the complete solution._
+
+Figure 2 shows a high-level overview of the complete solution including control plane and the IT/OT zones.
+
+image:https://gitlab.com/osspa/portfolio-architecture-examples/-/raw/main/images/logical-diagrams/scada-interfaces-ld-nerc.png[alt="Red Hat OpenShift cluster in the NERC/electric network zone that connects to the SCADA devices", width=700]
+
+_Figure 3. Logical diagram of the OT zone._
+
+Figure 3 drills down on the logical view of that part of the solution where the SCADA systems reside together with their associated cluster and the services that communicate to the organization’s IT system.
+
+
+image:https://gitlab.com/osspa/portfolio-architecture-examples/-/raw/main/images/logical-diagrams/scada-interfaces-ld-enterprise.png[alt="Red Hat OpenShift cluster in the enterprise/internal network zone that gets the data from the NERC/electric zone", width=700]
+
+_Figure 4. Logical diagram of the IT zone._
+
+Figure 4 drills down on the logical view of the cluster components, business applications, API management, and logging associated with the IT zone.
+
+image:https://gitlab.com/osspa/portfolio-architecture-examples/-/raw/main/images/logical-diagrams/scada-interfaces-ld-control.png[alt="Red Hat OpenShift cluster control plane with RHACM and RHACS", width=700]
+--
+
+_Figure 5. Logical diagram of the control plane and management of the solution._
+
+Finally, Figure 5 drills down on the logical view of the control plane which includes cluster management, cluster security, automation, and analytics components.
+
+== The technology
+The following technology was chosen for this solution:
+
+====
+https://www.redhat.com/en/technologies/cloud-computing/openshift/try-it?intcmp=7013a00000318EWAAY[*Red Hat OpenShift*] is a unified platform to quickly build, modernize, and deploy both traditional and cloud-native applications at scale. It is packaged with a complete set of services for bringing apps to market on your choice of infrastructure. It’s based on an enterprise-ready Kubernetes container platform built for an open hybrid cloud strategy. It provides a consistent application platform to manage hybrid cloud, public cloud, and edge deployments. In this solution, Red Hat OpenShift provides the platform on which the applications running in the electric/OT zone retrieve data from the SCADA devices and the business apps that are in the enterprise/IT zone run. https://www.redhat.com/en/technologies/cloud-computing/openshift/ocp-self-managed-trial?intcmp=7013a000003Sh3TAAS[*Try It >*]
+
+https://www.redhat.com/en/products/application-foundations?intcmp=7013a00000318EWAAY[*Red Hat Application Foundations*] (formerly Red Hat Integration) is a comprehensive set of integration and messaging technologies to connect applications and data across hybrid infrastructures. It is an agile, distributed, containerized, and API-centric solution. It provides service composition and orchestration, application connectivity and data transformation, real-time message streaming, change data capture, and API management. It includes Red Hat AMQ which enables the applications in the two separated network zones to communicate using AMQ message queues and brokers. It is deployed on top of Red Hat OpenShift.
+
+
+https://www.redhat.com/en/technologies/management/ansible?intcmp=7013a00000318EWAAY[*Red Hat Ansible Automation Platform*] provides an enterprise framework for building and operating IT automation at scale across hybrid clouds including edge deployments. It enables users across an organization to create, share, and manage automation—from development and operations to security and network teams. Among other functions in this solution, it automates the compliance of the OpenShift clusters with defined security policies. https://www.redhat.com/en/technologies/management/ansible/trial?intcmp=7013a000003Sh3TAAS[*Try It >*]
+
+https://www.redhat.com/en/technologies/linux-platforms/enterprise-linux?intcmp=7013a00000318EWAAY[*Red Hat Enterprise Linux*] is the world’s leading enterprise Linux platform. It’s the open source operating system foundation on which you can scale existing apps—and roll out emerging technologies—across bare-metal, virtual, container, and all types of cloud environments. https://www.redhat.com/en/technologies/linux-platforms/enterprise-linux/server/trial?intcmp=7013a000003Sh3TAAS[*Try It >*]
+
+====
+
+== Architectures
+=== SCADA interfaces network
+--
+image:https://gitlab.com/osspa/portfolio-architecture-examples/-/raw/main/images/schematic-diagrams/scada-interfaces-network-sd-general.png[alt="Overall network connections between the Red Hat OpenShift clusters", width=700]
+--
+
+_Figure 6. Schematic diagram overview._
+
+
+As shown in Figure 6, there are two segregated networks, one where the SCADA devices and the applications that talk to them reside (NERC/electric/OT zone) and another one where the business applications run (enterprise/internal IT zone).
+
+
+=== SCADA interfaces enterprise network
+--
+image:https://gitlab.com/osspa/portfolio-architecture-examples/-/raw/main/images/schematic-diagrams/scada-interfaces-network-sd-enterprise.png[alt="Network connections in the NERC/electric zone", width=700]
+--
+
+_Figure 7. Schematic diagram of IT zone._
+
+As seen in Figure 7, the Red Hat OpenShift cluster deployed in the internal IT zone hosts the business applications that consume data from the applications in the OT zone, mainly for analytics use.
+
+=== SCADA interfaces electric network
+--
+image:https://gitlab.com/osspa/portfolio-architecture-examples/-/raw/main/images/schematic-diagrams/scada-interfaces-network-sd-nerc.png[alt="Network connections in the enterprise/internal zone", width=700]
+--
+
+_Figure 8. Schematic diagram of OT zone._
+
+The SCADA devices are in the OT network depicted schematically in Figure 8 as is the Red Hat OpenShift cluster where the applications that obtain data directly from them run.
+
+
+=== SCADA interfaces data
+--
+image:https://gitlab.com/osspa/portfolio-architecture-examples/-/raw/main/images/schematic-diagrams/scada-interfaces-data-sd-general.png[alt="Data flow trhough the Red Hat OpenShift clusters including the control plane", width=700]
+
+image:https://gitlab.com/osspa/portfolio-architecture-examples/-/raw/main/images/schematic-diagrams/scada-interfaces-data-sd-nerc.png[alt="Data flow between the SCADA devices and the NERC/electric zone Red Hat OpenShift cluster", width=700]
+
+image:https://gitlab.com/osspa/portfolio-architecture-examples/-/raw/main/images/schematic-diagrams/scada-interfaces-data-sd-enterprise.png[alt="Data flow between the NERC/electric zone and the enterprise/internal zone Red Hat OpenShift clusters", width=700]
+--
+
+_Figures 9, 10, and 11. Schematic diagrams of the SCADA interfaces data architecture overall, in the OT network, and in the IT network correspondingly._
+
+As shown in Figures 9, 10, and 11, the Red Hat OpenShift clusters in both networks have a replica of the AMQ message queue which they use a message broker to manage. When the business applications need to request data from the SCADA devices, they create a message in the AMQ queue in the IT zone that is replicated in the queue in the OT zone. That message is read by the appropriate application which will then retrieve the needed data from the relevant SCADA device.  It’s now placed in the AMQ queue and replicated back to the queue in the IT zone and finally read by the business application that originated the request.
+
+== Download diagrams
+View and download all of the diagrams above in our open source tooling site.
+--
+https://www.redhat.com/architect/portfolio/tool/index.html?#gitlab.com/osspa/portfolio-architecture-examples/-/raw/main/diagrams/scada-interface.drawio[[Open Diagrams]]
+--
+
+== Provide feedback
+You can offer to help correct or enhance this architecture by filing an https://gitlab.com/osspa/portfolio-architecture-examples/-/blob/main/scada-interface.adoc[issue or submitting a merge request against this architecture product in our GitLab repositories].

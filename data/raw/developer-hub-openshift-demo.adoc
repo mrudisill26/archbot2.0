@@ -1,0 +1,56 @@
+= Red Hat Developer Hub on OpenShift Container Platform Demo
+Evan Shortiss
+:homepage: https://gitlab.com/osspa/portfolio-architecture-examples/
+:imagesdir: images
+:icons: font
+:source-highlighter: prettify
+:toc: left
+:toclevels: 5
+
+MetaData:
+Name:Red Hat Developer Hub on OpenShift Container Platform Demo
+Summary:Deploy Red Hat Developer Hub on OpenShift with the Helm Chart for a streamlined setup.
+MetaDesc:Deploy Red Hat Developer Hub on OpenShift Container Platform effortlessly using the Red Hat Developer Hub Helm Chart. Simplify setup and accelerate development workflows with this streamlined deployment guide
+Keywords:Red Hat Developer Hub, OpenShift Container Platform, Helm Chart deployment, internal developer portal, Backstage platform, platform engineering, developer workflows, streamlined deployment, Kubernetes, DevOps tools
+Vertical:All
+Solution:ApplicationPlatform
+Platform:
+Product:OpenShift,Developer Hub
+ProductType:Demo
+
+== Introduction
+Learn how to set up Red Hat Developer Hub on OpenShift Container Platform using the Red Hat Developer Hub Helm Chart. This step-by-step guide helps you simplify deployment, improve teamwork, and speed up development with ease.
+
+== Demo
+
+++++
+<!--ARCADE EMBED START-->
+<div style="position: relative; padding-bottom: calc(56.25% + 41px); height: 0; width: 100%;">
+  <iframe src="https://demo.arcade.software/xXqCibbViiQHrFOfaHOe?embed&embed_mobile=inline&embed_desktop=inline&show_copy_link=true" 
+          title="Red Hat Developer Hub on OpenShift Container Platform Demo" 
+          frameborder="0" 
+          loading="lazy" 
+          webkitallowfullscreen 
+          mozallowfullscreen 
+          allowfullscreen 
+          allow="clipboard-write" 
+          style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; color-scheme: light;" >
+  </iframe>
+</div>
+<!--ARCADE EMBED END-->
+++++
+
+
+== What's next
+Red Hat offers free programs and trials to get you started.
+
+--
+* Try Red Hat Developer Hub in the https://developers.redhat.com/rhdh/overview[Developer Sandbox or start your free trial]
+
+--
+
+
+
+== Provide feedback
+You can offer to help correct or enhance this architecture by filing an https://gitlab.com/osspa/portfolio-architecture-examples/-/blob/main/developer-hub-openshift-demo.adoc[issue or submitting a merge request against this Portfolio Architecture product in our GitLab repositories].
+

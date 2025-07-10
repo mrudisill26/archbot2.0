@@ -1,0 +1,133 @@
+= Telco 5G N6 LAN Consolidation with F5
+ Rimma Iontel linkedin.com/in/rimma-iontel-5267004, Ishu Verma  linkedin.com/in/ishuverma/, Ulises Alonso Camaro
+:homepage: https://gitlab.com/osspa/portfolio-architecture-examples
+:imagesdir: images
+:icons: font
+:source-highlighter: prettify
+:description: Using F5 Big-IP Next CNF solution for user plane
+:Keywords: Telco 5G, OpenShift, Ansible, Hybrid Cloud, Linux, Automation, Mobile Broadband, F5, Big-IP, CNF
+:toc: left
+
+MetaData:
+Name:Telco 5G N6 LAN Consolidation with F5
+Summary:At 5G N6 reference point (demarcation point for traffic between mobile devices and the internet), service providers can deliver value-added services such as firewall, carrier-grade NAT (CGNAT), deep packet inspection (DPI), policy control,along with traffic and content optimization. F5 BIG-IP Next CNF solutions provide Kubernetes native 5G Network Functions, implemented as microservices, optimized for Red Hat OpenShift.
+MetaDesc:The service providers need to account for varied needs of different 5G use cases ranging from processing data at the edge of the network (edge computing) for lower latencies to dynamically scaling network functions in response to changing demand.  In addition, there are challenges with increased latency with service chaining, operational complexity of mixing CNFs from various vendors and inconsistent application platform experience across  different cloud providers and on-premise data centers.  F5 BIG-IP Next CNF solutions are a suite of Kubernetes-native 5G Network Functions, implemented as microservices, optimized for Red Hat OpenShift. Its functionalities come from a microservices re-architecture of the widely used F5 BIG-IP VNFs. This allows for a high performance, dependable product from the start.
+Keywords:Telco 5G, 5G N6 LAN, CNF, F5 BIG-IP Next CNF,  Red Hat OpenShift
+Vertical:Telco & Media
+Solution:ContainerManagement, Automation
+Platform:
+Product:ACM,Ansible,Data,Identity,OpenShift,Quay
+ProductType:Portfolio Architecture
+
+_Some details will differ based on the requirements of a specific implementation but all Red Hat architectures generalize one or more successful deployments of a use case._
+
+== Use case
+
+Delivering Next Cloud-native network function (CNF) Solution with F5 Big-IP
+
+== Background
+
+5G networks using a service-based architecture (SBA) and cloud-native approach offers many advantages to service providers including agility, scalability, and reduced Capex/Opex. Cloud-native network functions (CNFs) have become the main delivery mechanism of 5G network services. As an evolution from virtual network functions (VNFs), cloud-native network functions (CNFs) are designed and implemented to run inside containers. This containerization of network architecture components makes it possible to run a variety of services on the same cluster and more easily on-board already decomposed applications, while dynamically directing network traffic to the correct pods.
+
+
+== Solution overview
+
+This architecture extends the other 5G Core portfolio architectures with Next CNF Solution with F5 Big-IP. In addition to Red Hat components, this solution includes:
+
+- F5 Next Edge Firewall CNF is an IPv4/IPv6 firewall for protecting the 5G core networks from external threads, including DDoS flood protection and IPS protocol inspection.
+- F5 Next CGNAT CNF offers large scale NAT44 & NAT64 including Application Layer Gateway (ALG) support.
+- F5 Next DNS CNF provides a transparent DNS resolver and caching services.
+- F5 Next Policy Enforcer CNF provides Traffic classification, steering & shaping, TCP and Video optimization.
+
+
+====
+The business drivers for the Telco Next CNF Solution with F5 include:
+
+. Kubernetes-orchestrated CNFs allow for a common, consistent control plane which provides for simplified operation and automation
+. Re-architecture of VNFs into microservices allows for better utilization of resources, faster deployment, and better scalability
+. Required functionality for subscribers in the N6 LAN/Gi LAN reference point
+====
+
+
+--
+image:https://gitlab.com/osspa/portfolio-architecture-examples/-/raw/main/images/intro-marketectures/telco-f5-marketecture.webp[alt="High level view of 5G N6 solution", width=700]
+
+--
+_Figure 1. Overview of the Telco Next CNF Solution with F5 showing the business drivers and the major components._
+
+== Summary video
+video::e6dHg3eW5to[youtube]
+
+
+== Logical diagram
+
+Figure 2 shows the logical grouping of the solution components which include the management cluster, external services, individual cluster components, and the relevant 5G functions.
+--
+image:https://gitlab.com/osspa/portfolio-architecture-examples/-/raw/main/images/logical-diagrams/telco-5g-f5-ld.png[alt="Generic common architectural elements of 5G solution with N6 Services for conceptual guidance", width=700]
+
+--
+_Figure 2. Logical diagram of the Telco Next CNF Solution with F5 showing the logical grouping of the components._
+
+== The technology
+
+The following technology was chosen for this solution:
+
+====
+https://www.redhat.com/en/technologies/cloud-computing/openshift/try-it?intcmp=7013a00000318EWAAY[*Red Hat OpenShift*] is a unified platform to quickly build, modernize, and deploy both traditional and cloud-native applications at scale. It is packaged with a complete set of services for bringing apps to market on your choice of infrastructure. It’s based on an enterprise-ready Kubernetes container platform built for an open hybrid cloud strategy. It provides a consistent application platform to manage hybrid cloud, public cloud, and edge deployments.  https://www.redhat.com/en/technologies/cloud-computing/openshift/ocp-self-managed-trial?intcmp=7013a000003Sh3TAAS[*Try It >*]
+
+https://www.redhat.com/en/technologies/management/ansible?intcmp=7013a00000318EWAAY[*Red Hat Ansible Automation Platform*] provides an enterprise framework for building and operating IT automation at scale across hybrid clouds including edge deployments. It enables users across an organization to create, share, and manage automation—-from development and operations to security and network teams. https://www.redhat.com/en/technologies/management/ansible/trial?intcmp=7013a000003Sh3TAAS[*Try It >*]
+
+https://www.redhat.com/en/technologies/management/advanced-cluster-management?intcmp=7013a00000318EWAAY[*Red Hat Advanced Cluster Management*] for Kubernetes controls clusters and applications from a single console, with
+built-in security policies. Extend the value of Red Hat OpenShift by deploying apps, managing multiple clusters, and
+enforcing policies across multiple clusters at scale. https://www.redhat.com/en/technologies/management/advanced-cluster-management/trial?intcmp=7013a000003Sh3TAAS[*Try It >*]
+
+https://www.redhat.com/en/technologies/cloud-computing/quay?intcmp=7013a00000318EWAAY[*Red Hat Quay*] is a private container registry that stores, builds, and deploys container images. Its used to store
+container image repositories for platform and application images, DevOps or GitOps pipelines, and automation tools for
+deployment across various clusters. https://www.redhat.com/en/technologies/cloud-computing/quay/trial?intcmp=7013a000003Sh3TAAS[*Try It >*]
+
+https://access.redhat.com/products/identity-management?intcmp=7013a00000318EWAAY[*Red Hat Identity Management*] provides a centralized and unified way to manage identity stores, authentication,
+policies, and authorization policies in a Linux-based domain. This is part of the common datacenter services applicable
+to network applications running on cloud platforms.
+
+https://www.redhat.com/en/technologies/cloud-computing/openshift-data-foundation?intcmp=7013a00000318EWAAY[*Red Hat OpenShift Data Foundation*] is software-defined storage for containers. Engineered as the data and storage
+services platform for Red Hat OpenShift, Red Hat OpenShift Data Foundation helps teams develop and deploy applications
+quickly and efficiently across clouds. It's used for persistent storage across multiple clusters. https://www.redhat.com/en/technologies/cloud-computing/openshift/data-foundation/trial?intcmp=7013a000003Sh3TAAS[*Try It >*]
+====
+
+
+
+== Architectures
+=== Telco 5G on-premise
+--
+image:https://gitlab.com/osspa/portfolio-architecture-examples/-/raw/main/images/schematic-diagrams/telco-5g-f5-sd.png[alt="Solution topology of 5G solution with functional components", width=700]
+
+--
+_Figure 3. Schematic diagram of the Telco Next CNF Solution with F5 showing how user and telemetry data, as well as automation, flow between components in the architecture._
+
+Conceptually, as shown in the Figure 3 schematic diagram, the 5G core N6 solution stack architecture can be categorized into:
+
+* Individual cluster components
+
+* Shared cluster platform services
+
+* External services
+
+* External network infrastructure
+
+* Management and orchestration
+
+== What's next
+Red Hat offers free programs and trials to get you started.
+--
+* Explore containers, Kubernetes, and OpenShift in the https://developers.redhat.com/developer-sandbox[Developer Sandbox] for free, no setup required.
+* Download https://developers.redhat.com/products/ansible/overview[Red Hat Ansible Automation Platform]
+* Interactive Labs for hands-on, step-by-step lessons on products and technologies.
+** https://play.instruqt.com/embed/redhat/tracks/step-by-step-automation-with-validated-content?token=em_LRfwLWjuZnC-4mHr&show_challenges=true[Step By Step Automation With Ansible Network Validated Content]
+** https://play.instruqt.com/embed/redhat/tracks/network-lab-1?token=em_bkpb1mcbod8qprrg[Network automation: Backup and restore]
+** https://play.instruqt.com/embed/redhat/tracks/event-driven-netops?token=em_W0qtY5GifN13CZ1a&show_challenges=true[Event-Driven Ansible and Arista NetOps]
+--
+
+
+
+== Provide feedback
+You can offer to help correct or enhance this architecture by filing an https://gitlab.com/osspa/portfolio-architecture-examples/-/blob/main/telco-f5.adoc[issue or submitting a merge request against this Portfolio Architecture product in our GitLab repositories].

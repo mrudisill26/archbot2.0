@@ -1,0 +1,60 @@
+= Red Hat Trusted Application Pipeline
+Ricardo Garcia Cavero @rgarciac
+:homepage: https://gitlab.com/osspa/portfolio-architecture-examples/
+:imagesdir: images
+:icons: font
+:source-highlighter: prettify
+:toc: left
+:toclevels: 5
+
+MetaData:
+Name:Red Hat Trusted Application Pipeline
+Summary:Explore collaboration with Developer Hub and Red Hat OpenShift AI, ensuring secure AI application lifecycles.
+MetaDesc:Discover how developers and data scientists collaborate effortlessly using Developer Hub and Red Hat OpenShift AI, ensuring secure AI application management throughout their lifecycle.
+Keywords:Secure Supply Chain, Trusted Application Pipeline, AI, Developer Hub, SBOM, Software Bill of Materials, Trusted Artifact Signer, OpenShift, CI/CD
+Vertical:All
+Solution:AI
+Platform:
+Product:OpenShift,Developer Hub
+ProductType:Demo
+
+
+== Introduction
+
+Discover how to easily increase security in your entire Software Development Life Cycle while helping developers maximize their productivity and reduce on-boarding complexities.
+
+== Demo
+
+++++
+<!--ARCADE EMBED START-->
+<div style="position: relative; padding-bottom: calc(56.25% + 41px); height: 0; width: 100%;">
+  <iframe src="https://demo.arcade.software/N4Hq69DPAHUfGLeEEYU0?embed&embed_mobile=inline&embed_desktop=inline&show_copy_link=true" 
+          title="Red Hat Trusted Application Pipeline" 
+          frameborder="0" 
+          loading="lazy" 
+          webkitallowfullscreen 
+          mozallowfullscreen 
+          allowfullscreen 
+          allow="clipboard-write" 
+          style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; color-scheme: light;" >
+  </iframe>
+</div>
+<!--ARCADE EMBED END-->
+++++
+
+
+
+== What's next
+Red Hat offers free programs and trials to get you started.
+
+--
+* Visit the https://developers.redhat.com/products/trusted-software-supply-chain/getting-started[Red Hat Trusted Software Supply Chain learning hub] to find content to help you code, build, deploy and monitor for a trusted software supply chain across any environment.
+
+--
+
+== Provide feedback
+You can offer to help correct or enhance this architecture by filing an https://gitlab.com/osspa/portfolio-architecture-examples/-/blob/main/trusted-application-pipeline-demo.adoc[issue or submitting a merge request against this Portfolio Architecture product in our GitLab repositories].
+
+
+
+

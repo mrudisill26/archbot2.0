@@ -1,0 +1,126 @@
+= Event Driven Automation
+Camry Fedei @cfedei
+:homepage: https://gitlab.com/osspa/portfolio-architecture-examples
+:imagesdir: images
+:icons: font
+:source-highlighter: prettify
+:toc: left
+
+MetaData:
+Name: Event Driven Automation
+Summary:Automating event response for configuration changes, security preparedness, or emergency incident handling across a scaling estate, whether on-premises in physical data centers or in public/private clouds.
+MetaDesc:Event Driven Automation is the core to automating your emergency response, reducing reaction times to as close to absolute-zero as possible, while adding in the benefit of alleviating time wasted on mundane day-to-day maintenance tasks.
+Keywords:Red Hat, event driven, automate, emergency response
+Vertical:Financial Service
+Solution:Automation
+Platform:
+Product:Ansible,AMQ,OpenShift,Consulting,Training
+ProductType:Portfolio Architecture
+
+_Some details will differ based on the requirements of a specific implementation but all Red Hat architectures generalize one or more successful deployments of a use case._
+
+
+
+== Use case 
+
+Automating event response for configuration changes, security preparedness, or emergency incident handling across a scaling estate, whether on-premises in physical data centers or in public/private clouds.
+
+== Background 
+
+With the growing complexity of our modern infrastructures, the importance of automating our day-to-day operations to avoid the costly overhead spent on maintaining this complex environment is increasing rapidly. From something as simple as pushing a configuration change in response to changing security regulations, to something as serious as recognizing and responding to a security threat or emergency, it's more important than ever that these responses happen as fast as possible, and are consistent and reliable across the entire organization. 
+
+== Solution overview
+
+Figure 1 provides an overview of the solution as well as showing the business drivers that are the answer to the question: Why Event Driven Automation?
+
+* Automate the remediation of events from monitored hosts
+* Scalable patching and security compliance updates
++ Security and compliance enforcement and emergency response
+
+
+
+--
+image:https://gitlab.com/osspa/portfolio-architecture-examples/-/raw/main/images/intro-marketectures/eda-marketecture-slide.png[alt="An event driven architecture designed to improve emergency response while improving automation and management of a hybrid cloud environment", width=700]
+--
+_Figure 1. Overview of the Event Driven Automation solution._
+
+== Summary video
+video::W_M2KV-GV4k[youtube]
+
+== Logical diagram
+
+Figure 2 shows the logical clustering of the Event Driven Automation components which break down into those components in a datacenter or public cloud and the external systems/sources that interact with them.
+
+--
+image:https://gitlab.com/osspa/portfolio-architecture-examples/-/raw/main/images/logical-diagrams/eda-ld.png[alt="An event driven architecture is made up of an event source, message broker, microservices, and automation orchestration", width=700]
+--
+_Figure 2. Logical diagram of the Event Driven Automation solution._
+
+
+
+== The technology
+The following technology was chosen for this solution:
+
+
+https://www.redhat.com/en/technologies/management/ansible?intcmp=7013a00000318EWAAY[*Red Hat Ansible Automation Platform*] is used for adding a powerful layer of automation to a hybrid cloud environment. It provides an enterprise framework for building and operating IT automation at scale across hybrid clouds including edge deployments. It enables users across an organization to create, share, and manage automation—-from development and operations to security and network teams. Through playbooks, Ansible can deliver updates to large quantities of systems simultaneously, delivering consistent, reliable, and rapid response to any events triggered by this solution. https://www.redhat.com/en/technologies/management/ansible/trial?intcmp=7013a000003Sh3TAAS[*Try It >*]
+
+https://access.redhat.com/products/red-hat-amq?intcmp=7013a00000318EWAAY[*Red Hat AMQ*] is a lightweight, high-performance, robust messaging platform. Here, it communicates between the event sources, all of the microservices that handle the events, and the automation layer that performs the final remediation, including results listening and response. AMQ provides efficient queuing and event streaming for seamless data exchange between applications and microservices, with extremely high throughput, and extremely low latency. 
+
+https://www.redhat.com/en/technologies/jboss-middleware/fuse?intcmp=7013a00000318EWAAY[*Red Hat Fuse*] enables collaborative, agile building of applications using microservices and containers. Since aggregation is necessary for an Event Driven solution such as this, it's even more powerful as Fuse provides this aggregation out of the box. 
+
+https://www.redhat.com/en/technologies/cloud-computing/openshift/try-it?intcmp=7013a00000318EWAAY[*Red Hat OpenShift*] is a unified platform to quickly build, modernize, and deploy both traditional and cloud-native applications at scale. It is packaged with a complete set of services for bringing apps to market on your choice of infrastructure. It's based on an enterprise-ready Kubernetes container platform built for an open hybrid cloud strategy. It provides a consistent application platform to manage hybrid cloud, public cloud, and edge deployments.  Here, it provides a consistent application platform to manage hybrid cloud, multicloud, and edge deployments. https://www.redhat.com/en/technologies/cloud-computing/openshift/ocp-self-managed-trial?intcmp=7013a000003Sh3TAAS[*Try It >*]
+
+
+== Architectures
+
+Figures 3 and 4 provide schematic diagrams focusing on the network architecture and the data flows of the solution respectively.
+
+=== Event Driven Automation (network)
+--
+image:https://gitlab.com/osspa/portfolio-architecture-examples/-/raw/main/images/schematic-diagrams/eda-sd-net.png[alt="A simple network mapping between the managed infrastructure, event source and the automated solution is required for efficient communication in an event driven architecture", width=700]
+--
+_Figure 3. Network diagram of the Event Driven Automation solution._
+
+In this simplified network diagram, you'll see that each component is broken down into its own communication channel. Dark blue is the Managed Infrastructure, yellow id for Administration, and light blue is an Internal Network for the containers running the application services and routing environment. However, this is customizable to fit your needs as long as the components in each channel are able to communicate as depicted above.
+
+
+
+=== Event Driven Automation (data)
+--
+image:https://gitlab.com/osspa/portfolio-architecture-examples/-/raw/main/images/schematic-diagrams/eda-sd-data.png[alt="An event driven architecture has a simple data flow from an event source through to the automation orchestrator, while updating status with third-party ticketing systems throughout the process", width=700]
+--
+_Figure 4. Data flows of the Event Driven Automation solution._
+
+Typical event handling in the solution goes as follows:
+
+. An event source finds an anomaly and sends message(s) to the broker for whatever event has occurred.
+. The message broker queues the incoming messages, and sends a message out to the system event service.
+. The event response is then routed through the decision management logic, and a response is determined.
+. This response is then messaged to the create task topic.
+. A task message is then processed, triggering the task service.
+. The task service then creates a service ticket and routes through the task store, where updates will be incrementally added as the event continues through the event chain.
+. Simultaneously with the task topic creation, we can see we've also invoked the automation topic.
+. An automation message is then processed, triggering the automation service.
+. This then updates the execution store which, as mentioned earlier, flows back through the system event service, and subsequently updates with the execution status.
+. This service then sends a job to the Automation Platform.
+. Red Hat Ansible executes the job (via playbook) on all applicable hosts.
+. Results are returned on the same channel to Ansible.
+. Those results are sent along to the automation service that the job was just received from.
+. Simultaneously, the results are also sent back to a message broker.
+. The results messages are then processed and trigger the automation results service.
+. That results service finally processes the updated results back through the same chain as earlier.
+
+== What's next
+Red Hat offers free programs and trials to get you started.
+--
+* Explore containers, Kubernetes, and OpenShift in the https://developers.redhat.com/developer-sandbox[Developer Sandbox] for free, no setup required.
+* Download https://developers.redhat.com/products/ansible/overview[Red Hat Ansible Automation Platform]
+* Interactive Labs for hands-on, step-by-step lessons on products and technologies.
+** https://www.redhat.com/en/interactive-labs/get-started-event-driven-ansible-rulebooks[Get started with Event-Driven Ansible and Ansible rulebooks]
+** https://play.instruqt.com/embed/redhat/tracks/getting-started-eda-controller?token=em_pnJ8mV75JMc0MhZN&show_challenges=true[Event-Driven Ansible Controller: Up and running]
+--
+
+
+
+== Provide feedback 
+You can offer to help correct or enhance this architecture by filing an https://gitlab.com/osspa/portfolio-architecture-examples/-/blob/main/event-driven-automation.adoc[issue or submitting a merge request against this Portfolio Architecture product in our GitLab repositories].

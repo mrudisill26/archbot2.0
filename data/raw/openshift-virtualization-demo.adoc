@@ -1,0 +1,74 @@
+= Red Hat OpenShift Virtualization
+Quentin Geldenhuys
+:homepage: https://gitlab.com/osspa/portfolio-architecture-examples/
+:imagesdir: images
+:icons: font
+:source-highlighter: prettify
+:toc: left
+:toclevels: 5
+
+MetaData:
+Name:Red Hat OpenShift Virtualization
+Summary:Overview of OpenShift Virtualization, showing how to add virtualized applications alongside containerized workloads.
+MetaDesc:This demo provides a detailed look into Red Hat OpenShift Virtualization, showcasing how infrastructure architects can add virtualized applications using Kubernetes Operators. Developers can integrate virtual machines (VMs) into containerized workflows, running VMs within containers on the same management platform. This combination allows organizations to leverage the speed of containers while maintaining the benefits of virtualized applications. The demo highlights how OpenShift Virtualization simplifies management by merging container and VM technologies into one cohesive system.
+Keywords:OpenShift Virtualization, Kubernetes Operators, Virtual Machines, Containers, OperatorHub, Red Hat OpenShift, Virtualized Applications, Containerized Workflows, VM in Containers
+Vertical:All
+Solution:Virtualization, ContainerManagement
+Platform:
+Product:OpenShift,OpenShift Virtualization
+ProductType:Demo
+
+== Introduction
+
+Welcome to a tailored demo for your needs on Red Hat OpenShift Virtualization
+It will provide a guided overview and technical demo of many aspects of OpenShift Virtualization.
+
+Red Hat OpenShift Virtualization is an https://www.redhat.com/en/topics/containers/what-is-a-kubernetes-operator[operator] included with any OpenShift subscription. It enables infrastructure architects to create and add virtualized applications to their projects from https://access.redhat.com/documentation/en-us/openshift_container_platform/4.2/html/operators/olm-adding-operators-to-a-cluster[OperatorHub] in the same way they would for a containerized application.
+
+Also it lets developers bring virtual machines (VMs) into containerized workflows by running a virtual machine within a container. By combining these two technologies into a single management platform, organizations take advantage of the simplicity and speed of containers and Kubernetes while still benefiting from the applications and services that have been architected for virtual machines.
+
+Learn from this guided demo to explore what you can get benefit from Red Hat OpenShift Virtualization. 
+
+* Introduction to OpenShift Virtualization
+* Learn more about Virtualization Migration Assessment
+* Customer References
+* Frequently Asked Questions from the field
+* Demos
+** VMWare web application migrated to OpenShift
+** Configuring OpenShift Virtualization to run on AWS
+** Community Demo content
+
+== Demo
+
+++++
+<!--ARCADE EMBED START-->
+<div style="position: relative; padding-bottom: calc(56.25% + 41px); height: 0; width: 100%;">
+  <iframe src="https://demo.arcade.software/o7VxrTqaElGO8GNn5pj3?embed&embed_mobile=inline&embed_desktop=inline&show_copy_link=true" 
+          title="Red Hat OpenShift Virtualization" 
+          frameborder="0" 
+          loading="lazy" 
+          webkitallowfullscreen 
+          mozallowfullscreen 
+          allowfullscreen 
+          allow="clipboard-write" 
+          style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; color-scheme: light;" >
+  </iframe>
+</div>
+<!--ARCADE EMBED END-->
+++++
+
+
+== What's next
+Red Hat offers free programs and trials to get you started.
+
+--
+* Learn how to use Red Hat OpenShift at your own pace with these step-by-step Red Hat https://www.redhat.com/en/interactive-labs/openshift#deploy[interactive labs]
+*  gain hands-on experience with Red Hat OpenShift no-cost https://www.redhat.com/en/products/trials?products=openshift[product trials]
+
+--
+== Provide feedback
+You can offer to help correct or enhance this architecture by filing an https://gitlab.com/osspa/portfolio-architecture-examples/-/blob/main/openshift-virtualization-demo.adoc[issue or submitting a merge request against this Portfolio Architecture product in our GitLab repositories].
+
+
+
+

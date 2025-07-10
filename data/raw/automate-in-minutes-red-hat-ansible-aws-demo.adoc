@@ -1,0 +1,56 @@
+= Automate in Minutes: Red Hat Ansible Automation Platform Service on AWS
+Hicham Mourad
+:homepage: https://gitlab.com/osspa/portfolio-architecture-examples/
+:imagesdir: images
+:icons: font
+:source-highlighter: prettify
+:toc: left
+:toclevels: 5
+
+MetaData:
+Name: Automate in Minutes: Red Hat Ansible Automation Platform Service on AWS
+Summary: Deploy Red Hat Ansible as a managed service on AWS and launch your first automation in minutes.
+MetaDesc: Quickly set up Red Hat Ansible Automation Platform on AWS and kick off your first automation, boosting efficiency in minutes.
+KeyWords:Red Hat Ansible Automation, Ansible on AWS, Managed Automation Service, DevOps Automation, Infrastructure as Code, Automated Deployments, Cloud Configuration Management, Rapid Deployment, AWS Cloud Services, Simplified Infrastructure Management
+Vertical:All
+Solution:Automation
+Platform:AWS
+Product:OpenShift,Ansible
+ProductType: Demo
+
+== Introduction
+
+Stand up Red Hat Ansible Automation Platform Service on AWS in minutes, then automate your first use case. Enjoy a fully managed, cloud-native solution that streamlines operations.
+
+== Demo
+
+++++
+<!--ARCADE EMBED START-->
+<div style="position: relative; padding-bottom: calc(56.25% + 41px); height: 0; width: 100%;">
+  <iframe src="https://demo.arcade.software/84NxniUGuGg9uPT5ZI2g?embed&embed_mobile=inline&embed_desktop=inline&show_copy_link=true" 
+          title="Automate in Minutes: Red Hat Ansible Automation Platform Service on AWS" 
+          frameborder="0" 
+          loading="lazy" 
+          webkitallowfullscreen 
+          mozallowfullscreen 
+          allowfullscreen 
+          allow="clipboard-write" 
+          style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; color-scheme: light;" >
+  </iframe>
+</div>
+<!--ARCADE EMBED END-->
+++++
+
+== What's next
+Red Hat offers free programs and trials to get you started.
+
+--
+* Product trial for https://www.redhat.com/en/technologies/management/ansible/trial[Red Hat Ansible Automation Platform]
+--
+
+
+== Provide feedback
+You can offer to help correct or enhance this architecture by filing an https://gitlab.com/osspa/portfolio-architecture-examples/-/blob/main/automate-in-minutes-red-hat-ansible-aws-demo.adoc[issue or submitting a merge request against this Portfolio Architecture product in our GitLab repositories].
+
+
+

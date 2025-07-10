@@ -1,0 +1,53 @@
+= Data Resiliency for VMs with Red Hat OpenShift Virtualization and Trilio
+Ricardo Garcia Cavero
+:homepage: https://gitlab.com/osspa/portfolio-architecture-examples/
+:imagesdir: images
+:icons: font
+:source-highlighter: prettify
+:toc: left
+:toclevels: 5
+
+MetaData:
+Name:Data Resiliency for VMs with Red Hat OpenShift Virtualization and Trilio
+Summary:Backup, recover, upgrade, and migrate workloads with Trilio's solution for Red Hat OpenShift Virtualization.
+MetaDesc:This demo showcases Trilio’s solution for Red Hat OpenShift Virtualization, guiding users through key processes such as backing up, recovering, upgrading, and migrating workloads. It also highlights real-time reporting for SLA-based resilience, ensuring optimal data protection and workload management in virtualized environments. The demo provides insights into how Trilio’s integration supports seamless operations for OpenShift Virtualization workloads.
+Keywords:Trilio, Red Hat OpenShift Virtualization, Workload Backup, Workload Recovery, Workload Migration, SLA-based Resilience, Real-time Reporting, Data Protection, Virtualization Solutions
+Vertical:All
+Solution:Virtualization, ContainerManagement
+Platform:
+Product:OpenShift,OpenShift Virtualization
+ProductType:Demo
+
+== Introduction
+Welcome to a demo of Trilio’s solution for Red Hat OpenShift Virtualization. Learn how to backup, recover, upgrade, and migrate workloads while ensuring real-time reporting for SLA-based resilience.
+
+== Demo
+++++
+<!--ARCADE EMBED START-->
+<div style="position: relative; padding-bottom: calc(35.4296875% + 41px); height: 0; width: 100%;">
+  <iframe src="https://demo.arcade.software/ydK4Y6MGrPQ3WlVLAbYN?embed&embed_mobile=tab&embed_desktop=inline&show_copy_link=true"
+          title="Backup and Restore for Red Hat OpenShift Virtualization with Trilio" 
+          frameborder="0" 
+          loading="lazy" 
+          webkitallowfullscreen 
+          mozallowfullscreen 
+          allowfullscreen 
+          allow="clipboard-write" 
+          style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; color-scheme: light;" >
+  </iframe>
+</div>
+<!--ARCADE EMBED END-->
+++++
+
+
+== What's next
+Red Hat offers free programs and trials to get you started.
+
+* Learn more about https://catalog.redhat.com/partners/detail/trilio[Trilio's offering]
+
+== Provide feedback
+You can offer to help correct or enhance this architecture by filing an https://gitlab.com/osspa/portfolio-architecture-examples/-/blob/main/virtualization-installation-trilio-demo.adoc[issue or submitting a merge request against this Portfolio Architecture product in our GitLab repositories].
+
+
+
+

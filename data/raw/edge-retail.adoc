@@ -1,0 +1,118 @@
+= Edge Solutions for Retail
+Enrico Guarino @eguarino, Fabio Alessandro Locati @fale, Marc Schindler @mschindl
+:homepage: https://gitlab.com/osspa/portfolio-architecture-examples
+:imagesdir: images
+:icons: font
+:source-highlighter: prettify
+:toc: left
+
+MetaData:
+Name:Edge Solutions for Retail
+Summary:Emerging technologies such as Edge and AI are transforming the retail industry, providing new opportunities for retailers to optimize inventory, personalize the shopping experience, and improve operational efficiency
+MetaDesc:Improve customer satisfaction offering a better shopping experience by using cloud native deployment and microservices with Red Hat OpenShift integrating with data from edge devices with Red Hat Integration, everything built on Red Hat Enterprise Linux
+Keywords:retail, edge, AI/ML, Red Hat OpenShift, IBM Watson, optimize inventory, improved shopping experience
+Vertical:Retail
+Solution:ContainerManagement, AI
+Platform:Edge
+Product:AMQ,Ansible,API,Application Foundations,OpenShift,RHEL
+ProductType:Portfolio Architecture
+
+_Some details will differ based on the requirements of a specific implementation but all Red Hat architectures generalize one or more successful deployments of a use case._
+
+== Use case 
+
+Incorporating edge technologies in retail allows for real-time data analysis, leading to improved operations and enhanced customer experiences
+
+== Background
+
+In the digital age, the retail industry is encountering challenges as power has shifted from retailers to consumers who now have access to vast amounts of information. To keep up with the ever-increasing demands for ultra-convenience, flawless service, and seamless experiences, retailers need to invest in innovative business models and new ways to create value for their ecosystem.
+
+To meet these elevated expectations, retailers must adopt a customer-centric approach, utilizing modern digital capabilities and intelligent technologies with real-time insights to reimagine stores as the command center for unified commerce. Regardless of the point of purchase, retailers need to provide unique and seamless shopping experiences to their customers.
+
+Edge technologies, together with artificial intelligence/machine learning (AI/ML) can be used by retailers to capture customer interactions, understand customer sentiments, and predict and anticipate unspoken needs. This, in turn, can help retailers provide innovative customer experiences and create efficient workspaces for employees.
+
+== Solution overview
+
+This architecture covers the use case of edge computing in the retail industry. In this context, edge computing refers to processing, analyzing, and storing data closer to where it is generated to enable rapid, near real-time analysis and response. This can lead to improved customer experiences, optimized store operations, and the support of new technologies. Real-time data analysis is crucial for personalizing shopping experiences and increasing revenue for retailers. 
+
+Figure 1 provides an overview of Edge Solutions for Retail and aLso shows the business drivers underpinning the retail industy's embrace of edge technologies.
+
+* *Improved Decision-making:* By leveraging edge and AI-ML technologies, retailers can make data-driven decisions in real-time, allowing them to optimize operations and enhance the customer experience.
+
+* *Enhanced Customer Experience:* IoT devices like sensors, cameras, and RFID tags can capture data on customer behavior, which can be analyzed to deliver personalized experiences and improve customer loyalty.
+
+* *Operational Efficiency:* Edge and AI-ML technologies can help retailers optimize staffing allocation, manage fresh food stock for last-mile delivery, track demand and key performance indicators (KPIs), monitor in-store promotions, and identify trends and patterns in customer data, resulting in improved operational efficiency.
+
+
+
+--
+image:https://gitlab.com/osspa/portfolio-architecture-examples/-/raw/main/images/intro-marketectures/edge-retail-marketing-slide.png[alt="Retail Edge Solution Overview featuring a schematic representation and the business drivers.", width=700]
+--
+_Figure 1. Overview of Edge Solutions for Retail._
+
+== Summary video
+video::30eHiCImSfw[youtube]
+
+
+== Logical diagram
+
+As can be seen in Figure 2, Edge Solutions for Retail can be thought of as being implemented in threee tiers: the corporate datacenter/hybrid cloud, the container plarform at the store site(s), and a variety of typically smaller devices.
+--
+image:https://gitlab.com/osspa/portfolio-architecture-examples/-/raw/main/images/logical-diagrams/edge-retail-ld.png[alt="Retail Edge Solution Logical Diagram", width=700]
+--
+_Figure 2. Logical diagram of Edge Solutions for Retail._
+
+== The technology
+
+The following technology was chosen for this solution:
+
+https://www.redhat.com/en/technologies/cloud-computing/openshift?intcmp=7013a00000318EWAAY[*Red Hat OpenShift*]  is a unified platform to quickly build, modernize, and deploy both traditional and cloud-native applications at scale. It is packaged with a complete set of services for bringing apps to market on your choice of infrastructure. It’s based on an enterprise-ready Kubernetes container platform built for an open hybrid cloud strategy. It provides a consistent application platform to manage hybrid cloud, public cloud, and edge deployments. https://www.redhat.com/en/technologies/cloud-computing/openshift/ocp-self-managed-trial?intcmp=7013a000003Sh3TAAS[*Try It >*]
+
+https://www.redhat.com/en/technologies/device-edge?intcmp=7013a00000318EWAAY[*Red Hat Device Edge*] extends operational consistency across edge and hybrid cloud environments, no matter where devices are deployed in the field. Red Hat Device Edge combines enterprise-ready lightweight Kubernetes container orchestrations using MicroShift with Red Hat Enterprise Linux to support different use cases and workloads on small, resource-constrained devices at the farthest edge.
+
+
+https://www.redhat.com/en/technologies/jboss-middleware/amq?intcmp=7013a00000318EWAAY[*Red Hat AMQ*], which includes AMQ Streams, is a data streaming platform with high throughput and low latency. Streams stores and registers events to corresponding microservices to better analyze customer bahaviours and needs.
+
+https://www.redhat.com/en/technologies/management/ansible?intcmp=7013a00000318EWAAY[*Red Hat Ansible Automation Platform*] provides an enterprise framework for building and operating IT automation at scale across hybrid clouds including edge deployments. It enables users across an organization to create, share, and manage automation—-from development and operations to security and network teams. https://www.redhat.com/en/technologies/management/ansible/trial?intcmp=7013a000003Sh3TAAS[*Try It >*]
+
+https://www.redhat.com/en/technologies/cloud-computing/openshift?intcmp=7013a00000318EWAAY[*Red Hat OpenShift GitOps*] is a declarative application continuous delivery tool for Kubernetes based on the ArgoCD project. Application definitions, configurations, and environments are declarative and version controlled in Git. It can automatically push the desired application state into a cluster, quickly find out if the application state is in sync with the desired state, and manage applications in multi-cluster environments.
+
+https://www.redhat.com/en/technologies/linux-platforms/enterprise-linux?intcmp=7013a00000318EWAAY[*Red Hat Enterprise Linux*] is the world’s leading Enterprise Linux platform. It’s an open source operating system (OS). It’s the foundation from which you can scale existing apps—and roll out emerging technologies—across bare-metal, virtual, container, and all types of cloud environments. https://www.redhat.com/en/technologies/linux-platforms/enterprise-linux/server/trial?intcmp=7013a000003Sh3TAAS[*Try It >*]
+
+https://www.ibm.com/products/ceph[*IBM Storage Ceph*] is a software-defined storage solution for block storage, file storage, and object storage used for storing, continuous deployment models, analytics, and AI/ML datasets and models.
+
+https://www.ibm.com/cloud/watson-studio[*IBM Watson Studio*] develops, trains, and tests for AI/ML modeling and visualization in sandbox environment. The models used to analyze customer behaviour in stores are being continuously trained and updated, this streamline workflow allows a more rapid, agile application lifecycle.
+
+
+https://www.ibm.com/products/cognos-analytics[*IBM Cognos Analytics with Watson*] is an AI-powered analytics platform that helps businesses make informed decisions by providing insights into their data. It uses advanced analytics, machine learning, and natural language processing to help users analyze data and create interactive reports and dashboards.
+
+
+== Architectures
+
+=== Retail Edge Solution overview
+--
+image:https://gitlab.com/osspa/portfolio-architecture-examples/-/raw/main/images/schematic-diagrams/edge-retail-sd.png[alt="Retail Edge Schematic Diagram. Covers the various services, platforms and applications that compose the solution and how those communicate to each other.", width=700]
+--
+_Figure 3. Retail Edge schematic diagram showing the various services, platforms and applications that compose the solution and how those communicate to each other._
+
+The retail industry is constantly evolving, with technology playing a key role in its transformation. AI/ML at the edge enables retailers to make data-driven decisions in real-time, optimizing operations and enhancing customer experience.
+
+IoT devices such as sensors, cameras, POS and RFID tags are used to collect data about everything from inventory levels to customer behavior. Sensors capture customer movement and interaction, tracking the activity levels in the store and the path that reveal how customers navigate through the space. Cameras understand the customer sentiment, which items they touch, monitor the inventory and even identify shoplifters.
+
+Data from edge devices is transmitted over MQTT to Red Hat AMQ for model development in the core data center and live inference in the store. MQTT is the most commonly used messaging protocol for IoT applications. Apache Camel K provides MQTT integration, normalizing and routing sensor data to other components. That sensor data is mirrored into a data lake that is provided by IBM Storage Ceph.
+
+The Real Time Analytics Dashboard gives retail managers and employees customized data alerts and analytics in real-time, allowing them to optimize staffing allocation, manage fresh food stock for last-mile delivery, and track demand and KPIs. It provides insights on how each store zone is performing in terms of driving and engaging traffic, monitors in-store promotions, and more.
+
+IBM Federated Learning allows multiple remote parties (stores) to collaboratively train a single machine learning model without sharing data. Business analysts, data scientists, and cognitive architects use IBM Watson Studio to perform model development and training. The model is deployed using Watson Machine Learning, providing a scalable model with continuous learning.
+
+IBM Cognos Analytics with Watson provides retailers valuable insights into their business operations by analyzing sales data, inventory levels, and customer behavior. This allows them to make informed decisions about product placement, pricing, and marketing strategies. With its AI capabilities, IBM Cognos Analytics with Watson also identifies trends and patterns in customer data, resulting in personalized experiences and improved customer loyalty.
+
+
+== Download diagrams
+View and download all of the diagrams above in our open source tooling site.
+--
+https://www.redhat.com/architect/portfolio/tool/index.html?#gitlab.com/osspa/portfolio-architecture-examples/-/raw/main/diagrams/edge-retail.drawio[[Open Diagrams]]
+--
+
+== Provide feedback on this architecture
+You can offer to help correct or enhance this architecture by filing an https://gitlab.com/osspa/portfolio-architecture-examples/-/blob/main/edge-retail.adoc[issue or submitting a merge request against this Portfolio Architecture product in our GitLab repositories].
