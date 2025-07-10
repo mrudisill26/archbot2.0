@@ -1450,7 +1450,7 @@ WEB_TEMPLATE = '''
             // Re-enable input
             input.disabled = false;
             sendBtn.disabled = false;
-            sendBtn.textContent = 'Send 🚀';
+            sendBtn.textContent = 'Send';
             input.focus();
         }
         
