@@ -1,6 +1,7 @@
 = Red Hat Trusted Application Pipeline
 Ricardo Garcia Cavero @rgarciac
 :homepage: https://gitlab.com/osspa/portfolio-architecture-examples/
+:url @https://www.redhat.com/architect/portfolio/detail/69-trusted-application-pipeline-ai-demo
 :imagesdir: images
 :icons: font
 :source-highlighter: prettify

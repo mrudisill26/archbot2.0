@@ -1,6 +1,7 @@
 = Create VM on ROSA with OpenShift Virtualization Demo
 Gaurav Midha
 :homepage: https://gitlab.com/osspa/portfolio-architecture-examples/
+:url @https://www.redhat.com/architect/portfolio/detail/65-create-vm-rosa-openshift-virtualization-demo
 :imagesdir: images
 :icons: font
 :source-highlighter: prettify

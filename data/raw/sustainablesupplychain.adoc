@@ -1,6 +1,7 @@
 = Sustainable supply chain
 Thalia Hooker @thooker
 :homepage: https://gitlab.com/osspa/portfolio-architecture-examples/
+:url @https://www.redhat.com/architect/portfolio/detail/36-supply-chain-optimization
 :imagesdir: images
 :icons: font
 :source-highlighter: prettify

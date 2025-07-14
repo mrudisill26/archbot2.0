@@ -1,6 +1,7 @@
 = Telco Service Assurance on Public Cloud
 Ishu Verma  @IoT_Ishu, Aviv Guetta
 :homepage: https://gitlab.com/osspa/portfolio-architecture-examples
+:url @https://www.redhat.com/architect/portfolio/detail/49-telco-oss-bss-service-assurance-on-public-cloud
 :imagesdir: images
 :icons: font
 :source-highlighter: prettify

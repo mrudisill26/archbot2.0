@@ -1,6 +1,7 @@
 = Integrating with SaaS applications
 Eric D. Schabell @eschabell
 :homepage: https://gitlab.com/osspa/portfolio-architecture-examples
+:url @https://www.redhat.com/architect/portfolio/detail/10-integrating-with-saas-applications
 :imagesdir: images
 :icons: font
 :source-highlighter: prettify

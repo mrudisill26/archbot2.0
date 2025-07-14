@@ -1,5 +1,6 @@
 = Supply Chain Returns
 :homepage: https://gitlab.com/osspa/portfolio-architecture-examples/
+:url @https://www.redhat.com/architect/portfolio/detail/47-returns
 :imagesdir: images
 :icons: font
 :source-highlighter: prettify

@@ -1,6 +1,7 @@
 = Modernizing a Retail Point of Sale Infrastructure
 Eric D. Schabell @eschabell, Iain Boyle @iainboy
 :homepage: https://gitlab.com/osspa/portfolio-architecture-examples
+:url @https://www.redhat.com/architect/portfolio/detail/13-modernizing-a-retail-point-of-sale-infrastructure
 :imagesdir: images
 :icons: font
 :source-highlighter: prettify

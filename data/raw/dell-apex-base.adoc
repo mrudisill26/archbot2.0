@@ -1,6 +1,7 @@
 = Dell APEX Cloud Platform with Red Hat OpenShift
 Ishu Verma @IoT_ishu
 :homepage: https://gitlab.com/osspa/portfolio-architecture-examples/
+:url @https://www.redhat.com/architect/portfolio/detail/52-dell-apex-cloud-platform-for-openshift
 :imagesdir: images
 :icons: font
 :source-highlighter: prettify

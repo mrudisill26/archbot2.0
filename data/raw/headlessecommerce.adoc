@@ -1,6 +1,7 @@
 = Providing a Headless E-Commerce Platform
 Eric D. Schabell @eschabell, Iain Boyle @iainboy
 :homepage: https://gitlab.com/osspa/portfolio-architecture-examples
+:url @https://www.redhat.com/architect/portfolio/detail/7-providing-a-headless-e-commerce-platform
 :imagesdir: images
 :icons: font
 :source-highlighter: prettify

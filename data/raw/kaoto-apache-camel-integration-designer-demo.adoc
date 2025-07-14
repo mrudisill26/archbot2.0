@@ -1,6 +1,7 @@
 = Kaoto - Integration Designer for Apache Camel Demo
 Bruno Meseguer
 :homepage: https://gitlab.com/osspa/portfolio-architecture-examples/
+:url @https://www.redhat.com/architect/portfolio/detail/75-kaoto-apache-camel-integration-designer-demo
 :imagesdir: images
 :icons: font
 :source-highlighter: prettify

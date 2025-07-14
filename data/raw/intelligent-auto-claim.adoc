@@ -1,6 +1,7 @@
 = Intelligent Automation Workflow for Claims
 Christina Lin @Christina_wm, Thalia Hooker
 :homepage: https://gitlab.com/osspa/portfolio-architecture-examples
+:url @https://www.redhat.com/architect/portfolio/detail/29-intelligent-automation-workflow-for-claims
 :imagesdir: images
 :icons: font
 :source-highlighter: prettify

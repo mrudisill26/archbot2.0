@@ -1,6 +1,7 @@
 = Red Hat Ansible Automation Platform Service on AWS Demo
 Markus Koch
 :homepage: https://gitlab.com/osspa/portfolio-architecture-examples/
+:url @https://www.redhat.com/architect/portfolio/detail/68-ansible-aws-demo
 :imagesdir: images
 :icons: font
 :source-highlighter: prettify

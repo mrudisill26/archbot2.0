@@ -1,6 +1,7 @@
 = Self-service provisioning with Red Hat Developer Hub Demo
 Valentina Rodriguez Sosa
 :homepage: https://gitlab.com/osspa/portfolio-architecture-examples/
+:url @https://www.redhat.com/architect/portfolio/detail/73-self-service-provisioning-developer-hub-demo
 :imagesdir: images
 :icons: font
 :source-highlighter: prettify

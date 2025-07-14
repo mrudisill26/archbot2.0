@@ -1,6 +1,7 @@
 = Scaled SAP in regulated and restricted environments
 Marc Schindler @mschindl, Fabio Alessandro Locati @fale, Enrico Guarino @eguarino
 :homepage: https://gitlab.com/osspa/portfolio-architecture-examples
+:url @https://www.redhat.com/architect/portfolio/detail/38-scaled-sap-in-regulated-and-restricted-environments
 :imagesdir: images
 :icons: font
 :source-highlighter: prettify

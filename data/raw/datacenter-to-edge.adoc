@@ -1,6 +1,7 @@
 = Data center to edge
  Ishu Verma  @ishuverma, Francesco Rossi
 :homepage: https://gitlab.com/osspa/portfolio-architecture-examples
+:url @https://www.redhat.com/architect/portfolio/detail/24-extending-cloud-from-data-center-to-edge
 :imagesdir: images
 :icons: font
 :source-highlighter: prettify

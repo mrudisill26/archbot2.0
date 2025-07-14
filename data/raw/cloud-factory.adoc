@@ -1,6 +1,7 @@
 = Automating Cloud Deployments Across Data Center
 Eric Lavarde @L1
 :homepage: https://gitlab.com/osspa/portfolio-architecture-examples
+:url @https://www.redhat.com/architect/portfolio/detail/3-automating-cloud-deployments-across-data-centers
 :imagesdir: images
 :icons: font
 :source-highlighter: prettify

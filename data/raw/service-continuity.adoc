@@ -1,6 +1,7 @@
 = Service Continuity with Partner Ecosystem
 Ricardo Garcia Cavero @rgarciac
 :homepage: https://gitlab.com/osspa/portfolio-architecture-examples/
+:url @https://www.redhat.com/architect/portfolio/detail/76-service-continuity-partners-accenture-dynatrace-red-hat-trilio
 :imagesdir: images
 :icons: font
 :source-highlighter: prettify

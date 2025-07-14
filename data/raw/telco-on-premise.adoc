@@ -1,6 +1,7 @@
 = Deploying Telco 5G in On-Premise Environment
  Rimma Iontel linkedin.com/in/rimma-iontel-5267004, Ishu Verma  @ishuverma, William Henry @ipbabble,
 :homepage: https://gitlab.com/osspa/portfolio-architecture-examples
+:url @https://www.redhat.com/architect/portfolio/detail/21-deploying-telco-5g-in-on-premise-environments
 :imagesdir: images
 :icons: font
 :source-highlighter: prettify

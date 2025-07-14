@@ -1,6 +1,7 @@
 = InstructLab Demo
 Ricardo Garcia Cavero @rgarciac
 :homepage: https://gitlab.com/osspa/portfolio-architecture-examples/
+:url @https://www.redhat.com/architect/portfolio/detail/63-instructlab-demo
 :imagesdir: images
 :icons: font
 :source-highlighter: prettify

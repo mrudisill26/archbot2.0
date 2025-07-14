@@ -1,6 +1,7 @@
 = Perfect order
 Ricardo Garcia Cavero @rgarciac
 :homepage: https://gitlab.com/osspa/portfolio-architecture-examples/
+:url @https://www.redhat.com/architect/portfolio/detail/43-perfect-order
 :imagesdir: images
 :icons: font
 :source-highlighter: prettify

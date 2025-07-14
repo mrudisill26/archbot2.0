@@ -1,6 +1,7 @@
 = Ansible Automation Platform on Microsoft Azure - Managed Application Demo
 Hicham Mourad
 :homepage: https://gitlab.com/osspa/portfolio-architecture-examples/
+:url @https://www.redhat.com/architect/portfolio/detail/67-aap-azure-managed-app-demo
 :imagesdir: images
 :icons: font
 :source-highlighter: prettify

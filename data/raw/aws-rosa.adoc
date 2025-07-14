@@ -1,6 +1,7 @@
 = Red Hat OpenShift Service on AWS Implementation
 Ricardo Garcia Cavero @rgarciac
 :homepage: https://gitlab.com/osspa/portfolio-architecture-examples/
+:url @https://www.redhat.com/architect/portfolio/detail/35-red-hat-openshift-service-on-aws-implementation
 :imagesdir: images
 :icons: font
 :source-highlighter: prettify

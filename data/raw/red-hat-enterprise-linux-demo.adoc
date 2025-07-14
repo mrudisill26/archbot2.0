@@ -1,6 +1,7 @@
 = Migrating from CentOS to RHEL Demo
 Quentin Geldenhuys
 :homepage: https://gitlab.com/osspa/portfolio-architecture-examples/
+:url @https://www.redhat.com/architect/portfolio/detail/59-red-hat-enterprise-linux-demo
 :imagesdir: images
 :icons: font
 :source-highlighter: prettify

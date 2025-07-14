@@ -1,6 +1,7 @@
 = Near Zero Downtime Maintenance for SAP
 Ricardo Garcia Cavero @rgarciac
 :homepage: https://gitlab.com/osspa/portfolio-architecture-examples
+:url @https://www.redhat.com/architect/portfolio/detail/11-near-zero-downtime-maintenance-for-sap
 :imagesdir: images
 :icons: font
 :source-highlighter: prettify

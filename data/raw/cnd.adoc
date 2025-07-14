@@ -1,6 +1,7 @@
 = Building Your Cloud Native Applications
  Eric D. Schabell @eschabell
 :homepage: https://gitlab.com/osspa/portfolio-architecture-examples
+:url @https://www.redhat.com/architect/portfolio/detail/4-building-your-cloud-native-applications
 :imagesdir: images
 :icons: font
 :source-highlighter: prettify

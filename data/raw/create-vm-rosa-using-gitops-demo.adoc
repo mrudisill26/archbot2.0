@@ -1,6 +1,7 @@
 = Create Virtual Machines in Red Hat OpenShift Service on AWS using GitOps Demo
 Gaurav Midha
 :homepage: https://gitlab.com/osspa/portfolio-architecture-examples/
+:url @https://www.redhat.com/architect/portfolio/detail/65-create-vm-rosa-openshift-virtualization-demo
 :imagesdir: images
 :icons: font
 :source-highlighter: prettify

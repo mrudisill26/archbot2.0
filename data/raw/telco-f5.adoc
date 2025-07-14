@@ -1,6 +1,7 @@
 = Telco 5G N6 LAN Consolidation with F5
  Rimma Iontel linkedin.com/in/rimma-iontel-5267004, Ishu Verma  linkedin.com/in/ishuverma/, Ulises Alonso Camaro
 :homepage: https://gitlab.com/osspa/portfolio-architecture-examples
+:url @https://www.redhat.com/architect/portfolio/detail/46-telco-5g-n6-lan-consolidation-with-f5
 :imagesdir: images
 :icons: font
 :source-highlighter: prettify

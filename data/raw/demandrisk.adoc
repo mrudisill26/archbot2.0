@@ -1,5 +1,6 @@
 = Demand Risk
 :homepage: https://gitlab.com/osspa/portfolio-architecture-examples/
+:url @https://www.redhat.com/architect/portfolio/detail/37-demand-risk
 :imagesdir: images
 :icons: font
 :source-highlighter: prettify

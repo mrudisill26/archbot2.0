@@ -1,6 +1,7 @@
 = Red Hat Developer Hub on OpenShift Container Platform Demo
 Evan Shortiss
 :homepage: https://gitlab.com/osspa/portfolio-architecture-examples/
+:url @https://www.redhat.com/architect/portfolio/detail/70-developer-hub-openshift-demo
 :imagesdir: images
 :icons: font
 :source-highlighter: prettify

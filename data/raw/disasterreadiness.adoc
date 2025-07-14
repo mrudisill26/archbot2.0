@@ -1,5 +1,6 @@
 = Disaster Readiness
 :homepage: https://gitlab.com/osspa/portfolio-architecture-examples/
+:url @https://www.redhat.com/architect/portfolio/detail/48-disaster-readiness
 :imagesdir: images
 :icons: font
 :source-highlighter: prettify

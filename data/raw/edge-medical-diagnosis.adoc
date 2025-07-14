@@ -1,6 +1,7 @@
 = Edge Medical Diagnosis
 Eric D. Schabell @eschabell
 :homepage: https://gitlab.com/osspa/portfolio-architecture-examples
+:url @https://www.redhat.com/architect/portfolio/detail/6-enabling-medical-imaging-diagnostics-with-edge
 :imagesdir: images
 :icons: font
 :source-highlighter: prettify

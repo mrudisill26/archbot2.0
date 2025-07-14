@@ -1,6 +1,7 @@
 = Automate in Minutes: Red Hat Ansible Automation Platform Service on AWS
 Hicham Mourad
 :homepage: https://gitlab.com/osspa/portfolio-architecture-examples/
+:url @https://www.redhat.com/architect/portfolio/detail/77-automate-in-minutes-red-hat-ansible-aws-demo
 :imagesdir: images
 :icons: font
 :source-highlighter: prettify
