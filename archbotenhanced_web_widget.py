@@ -1091,9 +1091,23 @@ WIDGET_TEMPLATE = '''
             text-align: center;
         }
         
+        .welcome-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .welcome-logo {
+            width: 120px;
+            height: 60px;
+            border-radius: 8px;
+            object-fit: contain;
+        }
+
         .welcome-message h1 {
             color: #333;
-            margin-bottom: 20px;
+            margin: 0;
             font-size: 2.5em;
         }
         
@@ -1102,6 +1116,16 @@ WIDGET_TEMPLATE = '''
             line-height: 1.6;
             margin-bottom: 20px;
             font-size: 1.1em;
+            text-align: center;
+        }
+        
+        .welcome-message .chat-instruction {
+            color: #ee0000;
+            font-style: italic;
+            font-weight: 500;
+            margin-bottom: 0;
+            font-size: .8em;
+            text-align: center;
         }
         
         .welcome-message .cta {
@@ -1113,6 +1137,27 @@ WIDGET_TEMPLATE = '''
             font-weight: 500;
             display: inline-block;
             margin-top: 20px;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            margin-right: 15px;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            flex: 1;
+            justify-content: flex-end;
+            margin-right: 15px;
+        }
+
+        .chat-logo {
+            width: 120px;
+            height: 50px;
+            border-radius: 4px;
+            object-fit: contain;
         }
         
         .welcome-message .cta:hover {
@@ -1141,8 +1186,8 @@ WIDGET_TEMPLATE = '''
         }
         
         .chat-widget-header {
-            background: #ee0000;
-            color: white;
+            background: #e0e0e0;
+            color: black;
             padding: 15px 20px;
             border-radius: 15px 15px 0 0;
             display: flex;
@@ -1345,7 +1390,6 @@ WIDGET_TEMPLATE = '''
             background: #f8f9fa;
             border-left: 4px solid #ee0000;
             padding: 15px;
-            margin-bottom: 15px;
             border-radius: 5px;
         }
         
@@ -1377,18 +1421,23 @@ WIDGET_TEMPLATE = '''
             background: #ee0000;
             color: white;
         }
+        
     </style>
 </head>
 <body>
     <!-- Welcome Overlay -->
     <div class="page-overlay" id="pageOverlay">
         <div class="welcome-message">
-            <h1>🤖 ArchBot</h1>
+            <div class="welcome-header">
+                <img src="https://www.redhat.com/rhdc/managed-files/Logo-Red_Hat-Hat_icon-Standard-RGB.svg" alt="ArchBot Logo" class="welcome-logo">
+                <h1>ArchBot</h1>
+            </div>
             <p>
-                Your AI assistant for architecture patterns, demos, and best practices. 
-                Click the chat button to start exploring!
+                Your AI assistant for Red Hat architecture patterns, demos, and best practices. 
             </p>
-            <a href="#" class="cta" onclick="openChat()">Start Chatting</a>
+            <p class="chat-instruction">
+                Open up the chat in the right side of the screen to get chatting!
+            </p>
         </div>
     </div>
     
@@ -1401,7 +1450,12 @@ WIDGET_TEMPLATE = '''
     <!-- Floating Chat Widget -->
     <div class="chat-widget" id="chatWidget">
         <div class="chat-widget-header">
-            <h3>🤖 ArchBot</h3>
+            <div class="header-left">
+                <img src="https://www.redhat.com/architect/portfolio/images/site-logo.png" alt="ArchBot Logo" class="chat-logo">
+            </div>
+            <div class="header-right">
+                <h4>ArchBot</h4>
+            </div>
             <button class="close-btn" id="closeChat">×</button>
         </div>
         
