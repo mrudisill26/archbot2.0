@@ -820,6 +820,10 @@ Summary should focus on what the demo demonstrates or shows, nothing else."""
             response = self._generate_conversational_what_is_response(
                 query, analysis, context, conversation_context, is_followup
             )
+        elif question_type == QuestionType.DEMO_DESCRIPTION:
+            response = self._generate_conversational_demo_description_response(
+                query, analysis, context, conversation_context, is_followup
+            )
         else:
             response = self._generate_conversational_standard_response(
                 query, analysis, context, conversation_context, is_followup, template, ranked_docs_profiles
@@ -868,6 +872,48 @@ Requirements:
         response = self.llm_client.generate_response(full_prompt, max_tokens=2000)
         return response if response else "Error generating conversational response"
     
+    def _generate_conversational_demo_description_response(self, query: str, analysis, context: str, 
+                                                         conversation_context: str, is_followup: bool) -> str:
+        """Generate conversational demo description response"""
+        
+        conversation_prefix = ""
+        if is_followup and conversation_context:
+            conversation_prefix = "Building on our previous discussion, "
+        
+        full_prompt = f"""You are a demo description specialist having a conversation with a user. 
+        Provide a natural, conversational response that explains what a specific demo is about.
+
+{conversation_prefix}
+
+Previous Conversation Context:
+{conversation_context}
+
+Enhanced Document Context:
+{context}
+
+Current Query: {query}
+
+You MUST respond in this EXACT format for demo description questions:
+
+{conversation_prefix}The [**[Source Name]**]([URL]) demo [provide 1-2 brief sentences describing what this demo demonstrates and its key value. Keep it concise and focused.]
+
+Note: If no URL is available for a document (URL field is empty), use this format instead:
+{conversation_prefix}The **[Source Name]** demo [provide 1-2 brief sentences describing what this demo demonstrates and its key value.]
+
+Requirements:
+- Be conversational and reference previous context when appropriate
+- Start with "The [Demo Name] demo" where Demo Name is linked to its URL
+- Use the TITLE field from document context for [Source Name] 
+- Use the exact URL field from document context for [URL] - do not modify it
+- Follow with 1-2 brief, concise sentences maximum
+- Focus on what the demo shows and its main benefit/learning objective
+- Be specific but concise - avoid lengthy explanations
+- Choose the most relevant demo document from the context
+"""
+        
+        response = self.llm_client.generate_response(full_prompt, max_tokens=500)
+        return response if response else "Error generating demo description response"
+    
     def _generate_conversational_standard_response(self, query: str, analysis, context: str,
                                                  conversation_context: str, is_followup: bool, template: Dict, ranked_docs_profiles) -> str:
         """Generate conversational response for non-'what is' questions"""
@@ -893,12 +939,14 @@ Requirements:
             most_common_type = type_counts.most_common(1)[0][0]
             
             # Create type-specific intro
-            if most_common_type == 'demo':
-                intro_text = f"These are {doc_count} demo{'s' if doc_count != 1 else ''} you should check out!"
-            elif most_common_type == 'architecture':
-                intro_text = f"These are {doc_count} architecture{'s' if doc_count != 1 else ''} you should check out!"
+            if 'demo' in most_common_type.lower():
+                intro_text = f"This is 1 demo you should check out!" if doc_count == 1 else f"These are {doc_count} demos you should check out!"
+            elif 'architecture' in most_common_type.lower():
+                intro_text = f"This is 1 architecture you should check out!" if doc_count == 1 else f"These are {doc_count} architectures you should check out!"
+            elif most_common_type != 'document':
+                intro_text = f"This is 1 {most_common_type} you should check out!" if doc_count == 1 else f"These are {doc_count} {most_common_type}s you should check out!"
             else:
-                intro_text = f"These are {doc_count} {most_common_type}{'s' if doc_count != 1 else ''} you should check out!"
+                intro_text = f"Here is 1 you should check out!" if doc_count == 1 else f"Here are {doc_count} you should check out!"
         else:
             intro_text = f"Here are {doc_count} you should check out!"
         
@@ -981,6 +1029,9 @@ def create_flask_app(chatbot: ArchBotWeb) -> Flask:
     def chat():
         try:
             data = request.json
+            if not data:
+                return jsonify({'success': False, 'error': 'No JSON data provided'}), 400
+                
             query = data.get('query', '')
             session_id = data.get('session_id', request.remote_addr)
             

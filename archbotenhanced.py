@@ -42,6 +42,7 @@ DEFAULT_VECTORDB_PATH = './vectordb'
 class QuestionType(Enum):
     """Enhanced question type classification"""
     DEMO_REQUEST = "demo_request"           # "I want a demo for X"
+    DEMO_DESCRIPTION = "demo_description"   # "What is [specific demo] about? Tell me about [demo]"
     HOW_TO_GUIDE = "how_to_guide"          # "How do I implement X?"
     WHAT_IS_EXPLANATION = "what_is"        # "What is X? Explain Y"
     COMPARISON = "comparison"              # "Compare X vs Y"
@@ -156,7 +157,13 @@ BUSINESS_CONTEXT_PATTERNS = {
 # Question type detection patterns
 QUESTION_TYPE_PATTERNS = {
     QuestionType.DEMO_REQUEST: [
-        r'\b(demo|demonstration|example|sample|show me|working example|hands.?on|try|test|proof of concept|poc)\b'
+        r'\b(give me.*demo|show me.*demo|i want.*demo|i need.*demo|find.*demo|looking for.*demo|search.*demo|demo.*for|demonstrations.*for)\b',
+        r'\b(working example|hands.?on|try|test|proof of concept|poc)\b'
+    ],
+    QuestionType.DEMO_DESCRIPTION: [
+        r'\b(what is .* demo about|what does .* demo do|tell me about .* demo|describe .* demo|what is that demo|what does that demo|what is this demo|what does this demo)\b',
+        r'\b(what is (the |a )?[\w\s]+ demo(?!\s+(for|about|that|which)))\b',
+        r'\b(what does (the |a )?[\w\s]+ demo(?!\s+(for|about|that|which)))\b'
     ],
     QuestionType.HOW_TO_GUIDE: [
         r'\b(how to|how do|how can|steps to|guide|tutorial|walkthrough|implement|setup|configure|deploy|install)\b'
@@ -380,8 +387,13 @@ class EnhancedQueryAnalyzer:
         if not any(type_scores.values()):
             return QuestionType.USE_CASE_DISCOVERY, 0.5
         
-        best_type = max(type_scores, key=type_scores.get)
-        max_score = type_scores[best_type]
+        # Ensure we have valid scores before calling max
+        valid_scores = {k: v for k, v in type_scores.items() if v > 0}
+        if not valid_scores:
+            return QuestionType.USE_CASE_DISCOVERY, 0.5
+            
+        best_type = max(valid_scores.items(), key=lambda x: x[1])[0]
+        max_score = valid_scores[best_type]
         confidence = min(max_score / 2.0, 1.0)  # Normalize confidence
         
         return best_type, confidence
@@ -483,6 +495,12 @@ class EnhancedQueryAnalyzer:
 RESPONSE_TEMPLATES = {
     QuestionType.DEMO_REQUEST: {
         'system_prompt': """You are a hands-on demonstration specialist. Focus on practical examples, working demos, and implementation-ready content. Prioritize assets that show real working examples.""",
+        'context_focus': 'implementation_readiness',
+        'preferred_doc_types': [DocumentType.HANDS_ON_DEMO, DocumentType.IMPLEMENTATION_GUIDE]
+    },
+    
+    QuestionType.DEMO_DESCRIPTION: {
+        'system_prompt': """You are a demo description specialist. Provide brief, clear 2-sentence summaries of what specific demos are about. Focus on explaining what the demo demonstrates and its key learning objectives.""",
         'context_focus': 'implementation_readiness',
         'preferred_doc_types': [DocumentType.HANDS_ON_DEMO, DocumentType.IMPLEMENTATION_GUIDE]
     },
@@ -655,6 +673,40 @@ Requirements:
 - Use the Filename field for [Filename]
 - No additional description of the architecture - just point to it for further learning
 """
+        # Special format for demo description questions
+        elif question_type == QuestionType.DEMO_DESCRIPTION:
+            full_prompt = f"""{system_prompt}
+
+{style_instruction}
+
+Question Analysis:
+- Type: {question_type.value} (confidence: {analysis.confidence_score:.2f})
+- Technical Entities: {analysis.technical_entities}
+- Business Context: {analysis.business_context}
+- Complexity Level: {analysis.complexity_level}
+- Target Audience: {analysis.target_audience}
+
+Enhanced Document Context:
+{context}
+
+User Query: {query}
+
+You MUST respond in this EXACT format for demo description questions:
+
+The [**[Source Name]**]([URL]) demo [provide 1-2 brief sentences describing what this demo demonstrates and its key value. Keep it concise and focused.]
+
+Note: If no URL is available for a document (URL field is empty), use this format instead:
+The **[Source Name]** demo [provide 1-2 brief sentences describing what this demo demonstrates and its key value.]
+
+Requirements:
+- Start with "The [Demo Name] demo" where Demo Name is linked to its URL
+- Use the TITLE field from document context for [Source Name] 
+- Use the exact URL field from document context for [URL] - do not modify it
+- Follow with 1-2 brief, concise sentences maximum
+- Focus on what the demo shows and its main benefit/learning objective
+- Be specific but concise - avoid lengthy explanations
+- Choose the most relevant demo document from the context
+"""
         else:
             # Standard format for all other question types
             full_prompt = f"""{system_prompt}
@@ -698,7 +750,7 @@ Requirements:
 - Do NOT use "Document 1", "Document 2" etc. as source names - use the actual titles from TITLE field!
 - FLEXIBILITY: Only show as many sources as are available in the context. Don't create fake entries to reach 3 sources.
 - REFERENCE-ONLY DOCUMENTS: Documents marked as "REFERENCE-ONLY" should be used for context and knowledge but NEVER shown in the "Top Related Sources" section. Only use regular sourceable documents for sources.
-- Replace [number] with the actual count of sources (e.g., "Here are 2 you should check out!")
+- GRAMMAR: Replace [number] with the actual count. Use "Here is 1" for singular, "Here are X" for plural (e.g., "Here is 1 you should check out!" or "Here are 2 you should check out!")
 """
         
         response = self.llm_client.generate_response(full_prompt, max_tokens=2500)
