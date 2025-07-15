@@ -1111,11 +1111,10 @@ WIDGET_TEMPLATE = '''
             font-size: 2.5em;
         }
         
-        .welcome-message p {
+        .page-overlay .welcome-message p {
             color: #666;
             line-height: 1.6;
             margin-bottom: 20px;
-            font-size: 1.1em;
             text-align: center;
         }
         
@@ -1393,7 +1392,7 @@ WIDGET_TEMPLATE = '''
             border-radius: 5px;
         }
         
-        .welcome-message p {
+        .chat-widget-messages .welcome-message p {
             color: #666;
             font-size: 0.9em;
             text-align: left;
