@@ -1592,10 +1592,11 @@ WIDGET_TEMPLATE = '''
             if (isUser) {
                 messageDiv.textContent = content;
             } else {
-                // Convert markdown links [text](url) to HTML links
+                // Convert markdown ** formatting to bold FIRST (before processing links)
+                content = content.replace(/\\*\\*(.*?)\\*\\*/g, '<strong>$1</strong>');
+                // Convert markdown links [text](url) to HTML links (after bold processing)
                 content = content.replace(/\\[([^\\]]+)\\]\\(([^)]+)\\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
-                // Convert markdown ** formatting to bold and handle line breaks
-                content = content.replace(/\\\\*\\\\*(.*?)\\\\*\\\\*/g, '<strong>$1</strong>');
+                // Handle line breaks
                 content = content.replace(/\\n/g, '<br>');
                 messageDiv.innerHTML = content;
             }
