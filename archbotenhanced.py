@@ -163,7 +163,10 @@ QUESTION_TYPE_PATTERNS = {
     QuestionType.DEMO_DESCRIPTION: [
         r'\b(what is .* demo about|what does .* demo do|tell me about .* demo|describe .* demo|what is that demo|what does that demo|what is this demo|what does this demo)\b',
         r'\b(what is (the |a )?[\w\s]+ demo(?!\s+(for|about|that|which)))\b',
-        r'\b(what does (the |a )?[\w\s]+ demo(?!\s+(for|about|that|which)))\b'
+        r'\b(what does (the |a )?[\w\s]+ demo(?!\s+(for|about|that|which)))\b',
+        r'\b(learn more about .* demo|want to learn more about .* demo|tell me more about .* demo)\b',
+        r'\b(learn more about .* architecture|want to learn more about .* architecture|tell me more about .* architecture)\b',
+        r'\b(learn more about that demo|learn more about that architecture|learn more about this demo|learn more about this architecture)\b'
     ],
     QuestionType.HOW_TO_GUIDE: [
         r'\b(how to|how do|how can|steps to|guide|tutorial|walkthrough|implement|setup|configure|deploy|install)\b'
@@ -693,19 +696,27 @@ User Query: {query}
 
 You MUST respond in this EXACT format for demo description questions:
 
+**For "learn more" requests (containing "learn more about", "want to learn more", "tell me more"):**
+Of course! That [**[Source Name]**]([URL]) [demo/architecture] is about [provide 1-2 brief sentences describing what this demonstrates and its key value. Keep it concise and focused.]
+
+**For other demo description questions:**
 The [**[Source Name]**]([URL]) demo [provide 1-2 brief sentences describing what this demo demonstrates and its key value. Keep it concise and focused.]
 
-Note: If no URL is available for a document (URL field is empty), use this format instead:
-The **[Source Name]** demo [provide 1-2 brief sentences describing what this demo demonstrates and its key value.]
+Note: If no URL is available for a document (URL field is empty), use these formats instead:
+- Learn more: Of course! That **[Source Name]** [demo/architecture] is about [description]
+- Other: The **[Source Name]** demo [description]
 
 Requirements:
-- Start with "The [Demo Name] demo" where Demo Name is linked to its URL
+- DETECT if user query contains "learn more", "want to learn more", or "tell me more" patterns
+- For learn more requests: Start with "Of course! That [Name] [demo/architecture] is about..."
+- For regular requests: Start with "The [Name] demo..."
+- Use "demo" or "architecture" based on the asset type in the document context
 - Use the TITLE field from document context for [Source Name] 
 - Use the exact URL field from document context for [URL] - do not modify it
 - Follow with 1-2 brief, concise sentences maximum
-- Focus on what the demo shows and its main benefit/learning objective
+- Focus on what the demo/architecture shows and its main benefit/learning objective
 - Be specific but concise - avoid lengthy explanations
-- Choose the most relevant demo document from the context
+- Choose the most relevant document from the context
 """
         else:
             # Standard format for all other question types

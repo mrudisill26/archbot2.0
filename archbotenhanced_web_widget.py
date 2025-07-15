@@ -599,7 +599,13 @@ class ArchBotWeb(ArchBotTwoEnhanced):
             'what does that demo do',
             'tell me about that demo',
             'what is that architecture about',
-            'what does that architecture do'
+            'what does that architecture do',
+            'learn more about that demo',
+            'learn more about that architecture',
+            'want to learn more about that demo',
+            'want to learn more about that architecture',
+            'tell me more about that demo',
+            'tell me more about that architecture'
         ]
         
         return any(pattern in query_lower for pattern in demo_summary_patterns)
@@ -612,47 +618,101 @@ class ArchBotWeb(ArchBotTwoEnhanced):
         # Get the last response to extract the referenced demo
         last_response = history[-1]['response']
         
-        # Extract the referenced demo file name from the previous response
+        # Extract the referenced demo/architecture from the previous response
         import re
-        file_match = re.search(r'File: ([^\n]+)', last_response)
-        if not file_match:
-            return "I couldn't find a specific demo reference in our previous conversation."
         
-        referenced_file = file_match.group(1).strip()
+        # First try the old "File:" pattern
+        file_match = re.search(r'File: ([^\n]+)', last_response)
+        referenced_item = None
+        
+        if file_match:
+            referenced_item = file_match.group(1).strip()
+        else:
+            # Look for conversational patterns like "check out this architecture: Name (architecture)"
+            architecture_patterns = [
+                r'check out this architecture: ([^(]+) \(architecture\)',
+                r'check out this demo: ([^(]+) \(demo\)',
+                r'\[?\*?\*?([^*\]]+)\*?\*?\]?\([^)]+\) \(architecture\)',
+                r'\[?\*?\*?([^*\]]+)\*?\*?\]?\([^)]+\) \(demo\)',
+                r'architecture: ([^(]+) \(architecture\)',
+                r'demo: ([^(]+) \(demo\)'
+            ]
+            
+            for pattern in architecture_patterns:
+                match = re.search(pattern, last_response, re.IGNORECASE)
+                if match:
+                    referenced_item = match.group(1).strip()
+                    break
+        
+        if not referenced_item:
+            return "I couldn't find a specific demo or architecture reference in our previous conversation."
         
         # Search for documents with this filename
-        all_docs = self.retriever.retrieve("demo", top_k=20)  # Get more docs to find the specific one
+        all_docs = self.retriever.retrieve(referenced_item, top_k=20)  # Search by the referenced name
         
         target_doc = None
         for doc in all_docs:
             doc_filename = doc.metadata.get('filename', '')
-            # Try exact match first
-            if doc_filename == referenced_file:
+            doc_title = doc.metadata.get('title', '')
+            
+            # Try exact matches first
+            if (doc_filename == referenced_item or 
+                doc_title == referenced_item):
                 target_doc = doc
                 break
-            # Try partial match if exact doesn't work
-            elif referenced_file in doc_filename or doc_filename in referenced_file:
+            # Try partial matches
+            elif (referenced_item.lower() in doc_filename.lower() or 
+                  doc_filename.lower() in referenced_item.lower() or
+                  referenced_item.lower() in doc_title.lower() or
+                  doc_title.lower() in referenced_item.lower()):
                 target_doc = doc
                 break
         
         if not target_doc:
             # Try searching by the filename directly
-            filename_docs = self.retriever.retrieve(referenced_file, top_k=5)
+            filename_docs = self.retriever.retrieve(referenced_item, top_k=5)
             if filename_docs:
                 target_doc = filename_docs[0]
             else:
-                return f"I couldn't find details about the {referenced_file} demo in the database."
+                return f"I couldn't find details about the {referenced_item} demo in the database."
         
         # Generate a short summary of just this demo
-        summary_prompt = f"""Provide a brief 1-2 sentence summary of what this demo is about:
+        query_lower = query.lower()
+        is_learn_more_request = any(pattern in query_lower for pattern in [
+            'learn more about', 'want to learn more', 'tell me more'
+        ])
+        
+        # Get demo/architecture type
+        asset_type = target_doc.metadata.get('asset_type', 'demo')
+        demo_or_arch = 'architecture' if 'architecture' in asset_type.lower() else 'demo'
+        
+        # Get title and URL
+        title = target_doc.metadata.get('title', 'Unknown')
+        url = target_doc.metadata.get('url', '')
+        
+        summary_prompt = f"""Provide a brief 1-2 sentence summary of what this {demo_or_arch} is about:
 
-Title: {target_doc.metadata.get('title', 'Unknown')}
+Title: {title}
 Content: {target_doc.page_content[:500]}...
 
-Summary should focus on what the demo demonstrates or shows, nothing else."""
+Summary should focus on what the {demo_or_arch} demonstrates or shows, nothing else."""
         
         summary = self.llm_client.generate_response(summary_prompt, max_tokens=150)
-        return summary if summary else f"This demo shows architecture and implementation patterns related to {target_doc.metadata.get('title', 'the referenced topic')}."
+        
+        if not summary:
+            summary = f"This {demo_or_arch} shows architecture and implementation patterns related to {title}."
+        
+        # Format response based on request type
+        if is_learn_more_request:
+            if url:
+                return f"Of course! That [**{title}**]({url}) {demo_or_arch} is about {summary.lower()}"
+            else:
+                return f"Of course! That **{title}** {demo_or_arch} is about {summary.lower()}"
+        else:
+            if url:
+                return f"The [**{title}**]({url}) {demo_or_arch} {summary.lower()}"
+            else:
+                return f"The **{title}** {demo_or_arch} {summary.lower()}"
     
     def _deduplicate_documents(self, documents: List[Document]) -> List[Document]:
         """Remove duplicate documents by filename"""
