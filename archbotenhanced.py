@@ -853,8 +853,8 @@ You MUST respond in this EXACT format for comparison questions:
 Here's a quick comparison:
 
 **When to Choose Each:**
-• Choose [Option 1] when: [specific scenario in 5-8 words]
-• Choose [Option 2] when: [specific scenario in 5-8 words]
+• Choose [Option 1] when: [business/technical reason - cost, features, integrations]
+• Choose [Option 2] when: [business/technical reason - cost, features, integrations]
 
 **Related Assets:**
 1. **[Source Name]** ([Asset Type]) - [3-4 word explanation]
@@ -863,8 +863,9 @@ Here's a quick comparison:
    *File: [Filename]*
 
 Requirements:
-- Focus ONLY on decision criteria - when to choose what
-- Keep decision criteria to 5-8 words each
+- Focus on BUSINESS/TECHNICAL reasons (cost, performance, features, integrations, compliance)
+- NEVER use circular logic like "choose AWS when you need AWS"
+- Give actual decision criteria like "lower costs", "better enterprise integrations", "stronger compliance", etc.
 - Use the TITLE field from document context for [Source Name]
 - Use the ASSET_TYPE field for [Asset Type]
 - Use the Filename field for [Filename]
