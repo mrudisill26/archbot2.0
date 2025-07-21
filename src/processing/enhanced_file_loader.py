@@ -208,9 +208,12 @@ class EnhancedFileLoader:
         Returns:
             Asset type: 'demo' or 'architecture'
         """
-        # Check product type field
-        if product_type.lower() in ['demo', 'demos']:
+        # Check product type field first (most reliable)
+        product_type_lower = product_type.lower()
+        if 'demo' in product_type_lower:
             return 'demo'
+        elif 'architecture' in product_type_lower or 'portfolio architecture' in product_type_lower:
+            return 'architecture'
         
         # Check filename
         if 'demo' in filename.lower():

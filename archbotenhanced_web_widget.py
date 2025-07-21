@@ -943,19 +943,50 @@ Requirements:
         if asset_types:
             from collections import Counter
             type_counts = Counter(asset_types)
-            most_common_type = type_counts.most_common(1)[0][0]
             
-            # Create type-specific intro
-            if 'demo' in most_common_type.lower():
-                intro_text = f"This is 1 demo you should check out!" if doc_count == 1 else f"These are {doc_count} demos you should check out!"
-            elif 'architecture' in most_common_type.lower():
-                intro_text = f"This is 1 architecture you should check out!" if doc_count == 1 else f"These are {doc_count} architectures you should check out!"
-            elif most_common_type != 'document':
-                intro_text = f"This is 1 {most_common_type} you should check out!" if doc_count == 1 else f"These are {doc_count} {most_common_type}s you should check out!"
+            # Handle mixed or single type results intelligently
+            if doc_count == 1:
+                # Single document - use its specific type
+                asset_type = asset_types[0]
+                if 'demo' in asset_type.lower():
+                    intro_text = f"This is 1 demo you should check out!"
+                elif 'architecture' in asset_type.lower():
+                    intro_text = f"This is 1 architecture you should check out!"
+                else:
+                    intro_text = f"Here is 1 {asset_type} you should check out!"
             else:
-                intro_text = f"Here is 1 you should check out!" if doc_count == 1 else f"Here are {doc_count} you should check out!"
+                # Multiple documents - check if all same type or mixed
+                unique_types = list(type_counts.keys())
+                if len(unique_types) == 1:
+                    # All same type
+                    asset_type = unique_types[0]
+                    if 'demo' in asset_type.lower():
+                        intro_text = f"These are {doc_count} demos you should check out!"
+                    elif 'architecture' in asset_type.lower():
+                        intro_text = f"These are {doc_count} architectures you should check out!"
+                    else:
+                        intro_text = f"These are {doc_count} {asset_type}s you should check out!"
+                else:
+                    # Mixed types - describe what we have
+                    demo_count = sum(1 for t in asset_types if 'demo' in t.lower())
+                    arch_count = sum(1 for t in asset_types if 'architecture' in t.lower())
+                    
+                    if demo_count > 0 and arch_count > 0:
+                        if demo_count == 1 and arch_count == 1:
+                            intro_text = f"Here are 1 demo and 1 architecture you should check out!"
+                        else:
+                            intro_text = f"Here are {demo_count} demos and {arch_count} architectures you should check out!"
+                    else:
+                        # Fall back to most common type
+                        most_common_type = type_counts.most_common(1)[0][0]
+                        if 'demo' in most_common_type.lower():
+                            intro_text = f"These are {doc_count} demos you should check out!"
+                        elif 'architecture' in most_common_type.lower():
+                            intro_text = f"These are {doc_count} architectures you should check out!"
+                        else:
+                            intro_text = f"These are {doc_count} assets you should check out!"
         else:
-            intro_text = f"Here are {doc_count} you should check out!"
+            intro_text = f"Here are {doc_count} assets you should check out!"
         
         full_prompt = f"""{template['system_prompt']}
 
