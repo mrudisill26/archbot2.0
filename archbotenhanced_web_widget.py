@@ -1003,11 +1003,17 @@ Requirements:
         
         query_lower = query.lower()
         
-        # Check what specific terms are mentioned in query
+        # Check what specific terms are mentioned in query (prioritize longer terms)
         found_terms = []
-        for term in specific_providers + specific_companies + specific_technologies:
+        all_terms = specific_providers + specific_companies + specific_technologies
+        # Sort by length (descending) to prioritize longer, more specific terms
+        all_terms.sort(key=len, reverse=True)
+        
+        for term in all_terms:
             if term in query_lower:
-                found_terms.append(term)
+                # Check if this term is not already covered by a longer term
+                if not any(term in longer_term for longer_term in found_terms):
+                    found_terms.append(term)
         
         if not found_terms:
             return {"has_mismatch": False}
@@ -1027,11 +1033,16 @@ Requirements:
         
         # If user asked for specific terms but none of the docs contain them, it's a mismatch
         missing_terms = [term for term in found_terms if term not in docs_contain_terms]
+        # Remove duplicates and sub-terms
+        unique_missing_terms = []
+        for term in missing_terms:
+            if not any(term in longer_term for longer_term in unique_missing_terms):
+                unique_missing_terms.append(term)
         
         return {
-            "has_mismatch": len(missing_terms) > 0,
+            "has_mismatch": len(unique_missing_terms) > 0,
             "requested_terms": found_terms,
-            "missing_terms": missing_terms,
+            "missing_terms": unique_missing_terms,
             "found_terms": docs_contain_terms
         }
     
