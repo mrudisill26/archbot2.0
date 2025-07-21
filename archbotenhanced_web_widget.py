@@ -993,6 +993,48 @@ Requirements:
         response = self.llm_client.generate_response(full_prompt, max_tokens=1500)
         return response if response else "Error generating comparison response"
     
+    def _check_specificity_mismatch(self, query: str, ranked_docs_profiles) -> dict:
+        """Check if user query is very specific but documents are only generic"""
+        
+        # Extract specific terms that users often ask about
+        specific_providers = ['oracle cloud', 'oracle', 'google cloud', 'gcp', 'alibaba cloud', 'digital ocean', 'linode', 'vmware']
+        specific_companies = ['oracle', 'sap', 'salesforce', 'workday', 'servicenow', 'snowflake', 'databricks']
+        specific_technologies = ['kubernetes', 'docker', 'terraform', 'helm', 'istio', 'prometheus', 'grafana']
+        
+        query_lower = query.lower()
+        
+        # Check what specific terms are mentioned in query
+        found_terms = []
+        for term in specific_providers + specific_companies + specific_technologies:
+            if term in query_lower:
+                found_terms.append(term)
+        
+        if not found_terms:
+            return {"has_mismatch": False}
+        
+        # Check if documents actually contain these specific terms
+        docs_contain_terms = []
+        for doc, profile in ranked_docs_profiles:
+            doc_content = doc.page_content.lower()
+            doc_title = doc.metadata.get('title', '').lower()
+            doc_summary = doc.metadata.get('summary', '').lower()
+            full_doc_text = f"{doc_content} {doc_title} {doc_summary}"
+            
+            for term in found_terms:
+                if term in full_doc_text:
+                    docs_contain_terms.append(term)
+                    break
+        
+        # If user asked for specific terms but none of the docs contain them, it's a mismatch
+        missing_terms = [term for term in found_terms if term not in docs_contain_terms]
+        
+        return {
+            "has_mismatch": len(missing_terms) > 0,
+            "requested_terms": found_terms,
+            "missing_terms": missing_terms,
+            "found_terms": docs_contain_terms
+        }
+    
     def _generate_conversational_standard_response(self, query: str, analysis, context: str,
                                                  conversation_context: str, is_followup: bool, template: Dict, ranked_docs_profiles) -> str:
         """Generate conversational response for non-'what is' questions"""
@@ -1000,6 +1042,9 @@ Requirements:
         conversation_prefix = ""
         if is_followup and conversation_context:
             conversation_prefix = "Continuing our discussion, "
+        
+        # Check for specificity mismatch
+        specificity_mismatch = self._check_specificity_mismatch(query, ranked_docs_profiles)
         
         # Get document count from actual ranked documents (not context parsing)
         doc_count = len(ranked_docs_profiles)
@@ -1060,7 +1105,45 @@ Requirements:
         else:
             intro_text = f"Here are {doc_count} assets you should check out!"
         
-        full_prompt = f"""{template['system_prompt']}
+        # Handle specificity mismatch
+        if specificity_mismatch["has_mismatch"]:
+            missing_terms_str = ", ".join(specificity_mismatch["missing_terms"])
+            honest_intro = f"I don't have assets specifically for **{missing_terms_str}**, but here are related {doc_count} assets that might help:"
+            
+            full_prompt = f"""{template['system_prompt']}
+
+You are having a conversation with a user. Be honest about limitations while still being helpful.
+
+Previous Conversation Context:
+{conversation_context}
+
+Enhanced Document Context:
+{context}
+
+Current Query: {query}
+
+The user asked specifically about: {missing_terms_str}
+But the available documents don't contain specific content about those terms.
+
+You MUST respond in this EXACT format:
+
+{conversation_prefix}{honest_intro}
+
+1. [**[Source Name]**]([URL]) ([Asset Type]) - [How this might be relevant as general context]
+2. [**[Source Name]**]([URL]) ([Asset Type]) - [How this might be relevant as general context] [Only if 2+ documents available]
+
+Note: If no URL is available for a document (URL field is empty), use **[Source Name]** instead of the link format.
+
+Requirements:
+- Be honest that these aren't specifically about {missing_terms_str}
+- Explain how each asset might still be helpful as related/general content
+- Use the TITLE field from document context for [Source Name]
+- Use the exact URL field from document context for [URL] - do not modify it
+- Use the ASSET_TYPE field for [Asset Type]
+- MAXIMUM 2 sources for specificity mismatches to stay focused
+"""
+        else:
+            full_prompt = f"""{template['system_prompt']}
 
 You are having a conversation with a user. Be natural and conversational.
 
