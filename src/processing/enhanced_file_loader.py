@@ -155,32 +155,40 @@ class EnhancedFileLoader:
                 structured_metadata['url'] = url
         
         # Look for MetaData section
-        metadata_pattern = r'MetaData:\s*\n(.*?)(?=\n\n|\n[A-Z]|\n_|\nSome|\Z)'
+        metadata_pattern = r'MetaData:\s*\n(.*?)(?=\n\n|\n==|\n_|\nSome|\Z)'
         metadata_match = re.search(metadata_pattern, content, re.DOTALL | re.IGNORECASE)
         
         if metadata_match:
             metadata_section = metadata_match.group(1)
             
-            # Parse individual metadata fields
-            metadata_fields = {
-                'title': r'Name:\s*(.+?)(?=\n|$)',
-                'summary': r'Summary:\s*(.+?)(?=\n|$)', 
-                'description': r'MetaDesc:\s*(.+?)(?=\n|$)',
-                'keywords': r'KeyWords:\s*(.+?)(?=\n|$)',
-                'vertical': r'Vertical:\s*(.+?)(?=\n|$)',
-                'solution': r'Solution:\s*(.+?)(?=\n|$)',
-                'platform': r'Platform:\s*(.+?)(?=\n|$)',
-                'product': r'Product:\s*(.+?)(?=\n|$)',
-                'product_type': r'Product[Tt]ype?:\s*(.+?)(?=\n|$)',
-                'reference_only': r'Reference-Only:\s*(.+?)(?=\n|$)'
+            # Parse line by line for more accurate extraction
+            lines = metadata_section.split('\n')
+            
+            # Define field mappings (case-insensitive)
+            field_mappings = {
+                'name': 'title',
+                'summary': 'summary',
+                'metadesc': 'description', 
+                'keywords': 'keywords',
+                'vertical': 'vertical',
+                'solution': 'solution',
+                'platform': 'platform',
+                'product': 'product',
+                'producttype': 'product_type',
+                'reference-only': 'reference_only'
             }
             
-            for field_name, pattern in metadata_fields.items():
-                match = re.search(pattern, metadata_section, re.IGNORECASE)
-                if match:
-                    value = match.group(1).strip()
-                    if value:
-                        # Special handling for reference_only field
+            for line in lines:
+                line = line.strip()
+                if ':' in line:
+                    # Split on first colon only
+                    key_part, value_part = line.split(':', 1)
+                    key = key_part.strip().lower()
+                    value = value_part.strip()
+                    
+                    # Map to our field names
+                    if key in field_mappings:
+                        field_name = field_mappings[key]
                         if field_name == 'reference_only':
                             structured_metadata[field_name] = value.lower() in ['true', 'yes', '1']
                         else:

@@ -52,6 +52,7 @@ class QuestionType(Enum):
     TECHNOLOGY_SELECTION = "tech_selection"# "Which technology for X?"
     USE_CASE_DISCOVERY = "use_case"       # "Use cases for X"
     ARCHITECTURE_REVIEW = "arch_review"   # "Review/evaluate X architecture"
+    METADATA_FILTER = "metadata_filter"   # "Show me assets that are solution patterns" or "assets on cloud platforms"
 
 class DocumentType(Enum):
     """Document characteristics for better matching"""
@@ -191,6 +192,12 @@ QUESTION_TYPE_PATTERNS = {
     ],
     QuestionType.ARCHITECTURE_REVIEW: [
         r'\b(review|evaluate|assess|analyze|audit|validate|architecture review)\b'
+    ],
+    QuestionType.METADATA_FILTER: [
+        r'\b(show me assets that are|assets that are|find assets that are|list assets that are|filter by|assets on|hosted on)\b',
+        r'\b(solution patterns|architecture patterns|portfolio architectures|demos|on cloud|on azure|on aws)\b',
+        r'\b(producttype|product type|platform|solution|vertical|industry)\b',
+        r'\b(what (assets|demos|architectures) are available|what do you have for)\b'
     ]
 }
 
@@ -480,6 +487,99 @@ class EnhancedQueryAnalyzer:
             return 'step_by_step'
         else:
             return 'balanced'
+
+    def extract_metadata_criteria(self, query: str) -> Dict[str, str]:
+        """
+        Extract metadata filtering criteria from user query.
+        
+        Args:
+            query: User query string
+            
+        Returns:
+            Dictionary of metadata criteria to filter by
+        """
+        query_lower = query.lower()
+        criteria = {}
+        
+        # ProductType patterns
+        if any(term in query_lower for term in ['solution pattern', 'architecture pattern', 'portfolio architecture']):
+            criteria['product_type'] = 'Portfolio Architecture'
+        elif any(term in query_lower for term in ['demo', 'demonstration']):
+            criteria['product_type'] = 'Demo'
+        elif any(term in query_lower for term in ['ai blueprint', 'aiblueprint']):
+            criteria['product_type'] = 'AIBlueprint'
+        
+        # Platform patterns  
+        if any(term in query_lower for term in ['azure', 'microsoft azure']):
+            criteria['platform'] = 'Azure'
+        elif any(term in query_lower for term in ['aws', 'amazon', 'amazon web services']):
+            criteria['platform'] = 'AWS'
+        elif any(term in query_lower for term in ['cloud', 'hybrid cloud', 'multi cloud']):
+            criteria['platform'] = 'Cloud'
+        elif any(term in query_lower for term in ['openshift', 'red hat openshift']):
+            criteria['platform'] = 'OpenShift'
+        elif any(term in query_lower for term in ['rhel', 'red hat enterprise linux']):
+            criteria['platform'] = 'RHEL'
+        
+        # Solution patterns
+        if any(term in query_lower for term in ['automation', 'ansible']):
+            criteria['solution'] = 'Automation'
+        elif any(term in query_lower for term in ['ai', 'artificial intelligence', 'machine learning']):
+            criteria['solution'] = 'AI'
+        elif any(term in query_lower for term in ['application platform', 'app platform']):
+            criteria['solution'] = 'ApplicationPlatform'
+        elif any(term in query_lower for term in ['data', 'data management', 'database']):
+            criteria['solution'] = 'Data'
+        
+        # Vertical patterns
+        if any(term in query_lower for term in ['healthcare', 'medical', 'hospital']):
+            criteria['vertical'] = 'Healthcare'
+        elif any(term in query_lower for term in ['financial', 'banking', 'finance']):
+            criteria['vertical'] = 'Financial'
+        elif any(term in query_lower for term in ['retail', 'ecommerce', 'commerce']):
+            criteria['vertical'] = 'Retail'
+        elif any(term in query_lower for term in ['manufacturing', 'industrial']):
+            criteria['vertical'] = 'Manufacturing'
+        
+        # Asset type patterns (for more granular filtering)
+        if any(term in query_lower for term in ['demo assets', 'demonstration assets']):
+            criteria['asset_type'] = 'demo'
+        elif any(term in query_lower for term in ['architecture assets', 'architectural assets']):
+            criteria['asset_type'] = 'architecture'
+        
+        return criteria
+
+    def is_metadata_filtering_query(self, query: str) -> bool:
+        """
+        Determine if the query is asking for metadata-based filtering.
+        
+        Args:
+            query: User query string
+            
+        Returns:
+            True if query requests metadata filtering, False otherwise
+        """
+        query_lower = query.lower()
+        
+        # Check for filtering trigger words
+        filter_triggers = [
+            'show me assets that are', 'assets that are', 'find assets that are',
+            'list assets', 'filter by', 'assets on', 'hosted on',
+            'what assets', 'what demos', 'what architectures',
+            'assets for', 'demos for', 'architectures for'
+        ]
+        
+        # Check for metadata field references
+        metadata_references = [
+            'solution pattern', 'architecture pattern', 'portfolio architecture',
+            'producttype', 'product type', 'platform', 'solution', 'vertical',
+            'on cloud', 'on azure', 'on aws', 'demos', 'ai blueprint'
+        ]
+        
+        has_filter_trigger = any(trigger in query_lower for trigger in filter_triggers)
+        has_metadata_reference = any(ref in query_lower for ref in metadata_references)
+        
+        return has_filter_trigger or has_metadata_reference
     
     def _identify_target_audience(self, query: str) -> List[str]:
         """Identify target audience from query"""
@@ -536,6 +636,12 @@ RESPONSE_TEMPLATES = {
         'system_prompt': """You are a troubleshooting specialist. Focus on problem resolution, debugging approaches, and solution guidance. Prioritize practical fixes.""",
         'context_focus': 'implementation_readiness',
         'preferred_doc_types': [DocumentType.TROUBLESHOOTING, DocumentType.IMPLEMENTATION_GUIDE]
+    },
+    
+    QuestionType.METADATA_FILTER: {
+        'system_prompt': """You are an asset catalog specialist. Focus on organizing and filtering architecture assets based on metadata attributes like ProductType, Platform, Solution, and Vertical. Provide clear lists organized by the requested criteria.""",
+        'context_focus': 'business_relevance',
+        'preferred_doc_types': [DocumentType.CONCEPTUAL_GUIDE, DocumentType.HANDS_ON_DEMO, DocumentType.TECHNICAL_REFERENCE]
     }
 }
 
@@ -572,7 +678,13 @@ class ArchBotTwoEnhanced:
             if analysis.technical_entities:
                 print(f"🔧 Technical focus: {list(analysis.technical_entities.keys())}")
             
-            # Retrieve documents
+            # Check if this is a metadata filtering query
+            if (analysis.question_type == QuestionType.METADATA_FILTER or 
+                self.query_analyzer.is_metadata_filtering_query(query)):
+                
+                return self._handle_metadata_filtering_query(query, analysis, top_k)
+            
+            # Retrieve documents (standard flow)
             retrieved_docs = self.retriever.retrieve(query, top_k=top_k)
             
             if not retrieved_docs:
@@ -766,6 +878,161 @@ Requirements:
         
         response = self.llm_client.generate_response(full_prompt, max_tokens=2500)
         return response if response else "Error generating tailored response"
+    
+    def _handle_metadata_filtering_query(self, query: str, analysis: EnhancedQueryAnalysis, top_k: int) -> str:
+        """Handle metadata filtering queries specially"""
+        
+        # Extract metadata criteria from the query
+        criteria = self.query_analyzer.extract_metadata_criteria(query)
+        
+        print(f"🏷️ Metadata criteria extracted: {criteria}")
+        
+        if not criteria:
+            # If no specific criteria found, provide general guidance
+            return self._generate_metadata_help_response()
+        
+        # Get assets matching the criteria
+        try:
+            if len(criteria) == 1 and 'product_type' in criteria:
+                # Pure metadata filtering without semantic search
+                matched_docs = self.retriever.get_assets_by_criteria(criteria, limit=15)
+            else:
+                # Combined semantic search with metadata filtering
+                matched_docs = self.retriever.retrieve_by_metadata(query, criteria, top_k=15)
+        except Exception as e:
+            print(f"Error in metadata filtering: {e}")
+            return f"❌ Error filtering assets: {str(e)}"
+        
+        if not matched_docs:
+            return self._generate_no_metadata_results_response(criteria)
+        
+        # Deduplicate by filename
+        unique_docs = []
+        seen_filenames = set()
+        
+        for doc in matched_docs:
+            filename = doc.metadata.get('filename', '')
+            if filename not in seen_filenames:
+                unique_docs.append(doc)
+                seen_filenames.add(filename)
+        
+        # Limit to reasonable number for display
+        display_docs = unique_docs[:10]
+        
+        # Separate reference-only from sourceable
+        sourceable_docs = []
+        reference_only_docs = []
+        
+        for doc in display_docs:
+            if doc.metadata.get('reference_only', False):
+                reference_only_docs.append(doc)
+            else:
+                sourceable_docs.append(doc)
+        
+        print(f"📚 Found {len(sourceable_docs)} sourceable documents, {len(reference_only_docs)} reference-only documents")
+        
+        # Generate specialized metadata response
+        return self._generate_metadata_filtering_response(query, criteria, sourceable_docs, reference_only_docs)
+
+    def _generate_metadata_filtering_response(self, query: str, criteria: Dict[str, str], 
+                                             sourceable_docs: List[Document], 
+                                             reference_only_docs: List[Document]) -> str:
+        """Generate response for metadata filtering queries"""
+        
+        # Create context from matched documents
+        context_parts = []
+        
+        # Add sourceable documents
+        for i, doc in enumerate(sourceable_docs):
+            real_title = doc.metadata.get('title', doc.metadata.get('display_title', doc.metadata.get('filename', 'Unknown')))
+            url = doc.metadata.get('url', '')
+            summary = doc.metadata.get('summary', '')
+            product_type = doc.metadata.get('product_type', 'Unknown')
+            platform = doc.metadata.get('platform', '')
+            solution = doc.metadata.get('solution', '')
+            vertical = doc.metadata.get('vertical', '')
+            
+            context_part = f"""
+Document {i+1}: {real_title}
+TITLE: {real_title}
+ASSET_TYPE: {doc.metadata.get('asset_type', 'unknown')}
+URL: {url}
+PRODUCT_TYPE: {product_type}
+PLATFORM: {platform}
+SOLUTION: {solution}
+VERTICAL: {vertical}
+- Filename: {doc.metadata.get('filename', 'unknown')}
+- Summary: {summary[:200] if summary else 'No summary available'}...
+- Content Preview: {doc.page_content[:150]}...
+"""
+            context_parts.append(context_part)
+        
+        context = "\n".join(context_parts)
+        
+        # Build prompt for metadata filtering
+        criteria_str = ", ".join([f"{k}: {v}" for k, v in criteria.items()])
+        
+        full_prompt = f"""You are an architecture asset catalog specialist. The user is looking for assets that match specific metadata criteria.
+
+User Query: {query}
+Metadata Criteria: {criteria_str}
+
+Matching Assets Context:
+{context}
+
+Provide a helpful response that:
+1. Acknowledges the specific criteria they're looking for
+2. Lists the matching assets in a clear, organized format
+3. Uses the format: **[Title]** ([Asset Type]) - Brief description
+   *File: [Filename]*
+
+Focus on organizing the results by the metadata criteria they specified (ProductType, Platform, Solution, etc.).
+
+CRITICAL: For [Title], use the value from "TITLE:" field in each document context.
+For [Asset Type], use the value from "ASSET_TYPE:" field.
+For [Filename], use the "- Filename:" field.
+
+If they asked for demos, emphasize the hands-on nature. If they asked for architectures, emphasize the design patterns.
+Keep descriptions brief but informative.
+"""
+        
+        response = self.llm_client.generate_response(full_prompt, max_tokens=2000)
+        return response if response else "Error generating metadata filtering response"
+
+    def _generate_metadata_help_response(self) -> str:
+        """Generate help response when no specific criteria found"""
+        metadata_summary = self.retriever.get_metadata_summary()
+        
+        return f"""I can help you find architecture assets by specific criteria! Here are the available filters:
+
+**ProductType:** {', '.join(metadata_summary['product_types'])}
+**Platforms:** {', '.join(metadata_summary['platforms'])}
+**Solutions:** {', '.join(metadata_summary['solutions'])}
+**Verticals:** {', '.join(metadata_summary['verticals'])}
+
+Try asking something like:
+- "Show me assets that are demos"
+- "Find assets on Azure platform" 
+- "What automation solution assets do you have?"
+- "List healthcare vertical assets"
+- "Show me AI solution demos"
+
+You can also combine criteria like "Show me demos for automation on AWS"
+"""
+
+    def _generate_no_metadata_results_response(self, criteria: Dict[str, str]) -> str:
+        """Generate response when no assets match the metadata criteria"""
+        criteria_str = ", ".join([f"{k}: {v}" for k, v in criteria.items()])
+        
+        return f"""I couldn't find any assets matching your criteria: {criteria_str}
+
+Try:
+- Using broader criteria (e.g., just "demos" instead of specific platform)
+- Checking available options with "what assets are available?"
+- Asking for a general topic and I'll find the best matches
+
+Would you like me to show you what assets are available in any of these categories?
+"""
     
     def _rank_by_question_type(self, documents: List[Document], profiles: List[DocumentProfile], 
                               analysis: EnhancedQueryAnalysis, template: Dict) -> List[Tuple[Document, DocumentProfile]]:

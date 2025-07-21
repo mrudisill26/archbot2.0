@@ -1038,6 +1038,49 @@ Keep the definition brief and professional."""
 
 Would you like to try a different approach or ask about something else?"""
     
+    def get_retrieval_stats(self) -> Dict[str, Any]:
+        """Get retrieval system statistics"""
+        return self.retriever.get_retrieval_stats()
+
+    def get_metadata_options(self) -> Dict[str, Any]:
+        """Get available metadata filtering options for the UI"""
+        return self.retriever.get_metadata_summary()
+
+    def search_by_metadata(self, criteria: Dict[str, str], limit: int = 10) -> List[Dict[str, Any]]:
+        """
+        Search assets by metadata criteria for API usage.
+        
+        Args:
+            criteria: Dictionary of metadata criteria 
+            limit: Maximum number of results
+            
+        Returns:
+            List of asset information dictionaries
+        """
+        try:
+            docs = self.retriever.get_assets_by_criteria(criteria, limit)
+            
+            assets = []
+            for doc in docs:
+                asset = {
+                    'title': doc.metadata.get('title', doc.metadata.get('filename', 'Unknown')),
+                    'filename': doc.metadata.get('filename', 'unknown'),
+                    'asset_type': doc.metadata.get('asset_type', 'unknown'),
+                    'product_type': doc.metadata.get('product_type', ''),
+                    'platform': doc.metadata.get('platform', ''),
+                    'solution': doc.metadata.get('solution', ''),
+                    'vertical': doc.metadata.get('vertical', ''),
+                    'summary': doc.metadata.get('summary', ''),
+                    'url': doc.metadata.get('url', '')
+                }
+                assets.append(asset)
+            
+            return assets
+            
+        except Exception as e:
+            print(f"Error in metadata search: {e}")
+            return []
+    
     def get_session_info(self, session_id: str) -> Dict[str, Any]:
         """Get session information"""
         if session_id not in self.session_data:

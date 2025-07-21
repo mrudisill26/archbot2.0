@@ -177,3 +177,153 @@ class Retriever:
             'embedding_dimension': embedding_dimension,
             'embedding_model': self.embedder.model_name
         } 
+
+    def retrieve_by_metadata(self, query: str, metadata_filter: Dict[str, Any], 
+                           top_k: int = 10, min_similarity: float = 0.0) -> List[Document]:
+        """
+        Retrieve relevant documents for a query with metadata filtering.
+        
+        Args:
+            query: Query string  
+            metadata_filter: Dictionary of metadata filters (e.g., {'product_type': 'Demo'})
+            top_k: Number of documents to retrieve
+            min_similarity: Minimum similarity threshold (0.0 to 1.0)
+            
+        Returns:
+            List of relevant Document objects matching the metadata criteria
+        """
+        # Create embedding for the query
+        query_embedding = self.embedder.embed_query(query)
+        if not query_embedding:
+            print("Failed to create query embedding")
+            return []
+        
+        # Search vector store with metadata filter
+        try:
+            results = self.vector_store.search_with_metadata_filter(
+                query_embedding, metadata_filter, top_k
+            )
+        except AttributeError:
+            # Fallback to regular search and filter manually
+            print("Using fallback metadata filtering...")
+            all_results = self.vector_store.search(query_embedding, top_k * 2)
+            results = self._manual_metadata_filter(all_results, metadata_filter)
+        
+        # Filter by minimum similarity and convert to Document objects
+        documents = []
+        for result in results:
+            if result['similarity'] >= min_similarity:
+                doc = Document(
+                    page_content=result['document'],
+                    metadata={
+                        **result['metadata'],
+                        'similarity_score': result['similarity'],
+                        'distance': result['distance'],
+                        'retrieval_query': query
+                    }
+                )
+                documents.append(doc)
+        
+        print(f"Retrieved {len(documents)} documents for query: '{query[:50]}...' with metadata filter: {metadata_filter}")
+        return documents
+
+    def get_assets_by_criteria(self, criteria: Dict[str, Any], limit: int = 20) -> List[Document]:
+        """
+        Get assets that match specific metadata criteria without similarity search.
+        Useful for browsing by ProductType, Platform, Solution, etc.
+        
+        Args:
+            criteria: Dictionary of metadata criteria (e.g., {'product_type': 'Demo', 'platform': 'Azure'})
+            limit: Maximum number of results to return
+            
+        Returns:
+            List of Document objects matching the criteria
+        """
+        try:
+            results = self.vector_store.get_documents_by_metadata(criteria, limit)
+        except AttributeError:
+            # Fallback method
+            print("Using fallback method for metadata retrieval...")
+            return self._get_assets_by_criteria_fallback(criteria, limit)
+        
+        # Convert to Document objects
+        documents = []
+        for result in results:
+            doc = Document(
+                page_content=result['document'],
+                metadata=result['metadata']
+            )
+            documents.append(doc)
+        
+        print(f"Found {len(documents)} assets matching criteria: {criteria}")
+        return documents
+
+    def _manual_metadata_filter(self, results: List[Dict[str, Any]], 
+                               metadata_filter: Dict[str, Any]) -> List[Dict[str, Any]]:
+        """
+        Manually filter results by metadata (fallback method).
+        """
+        filtered_results = []
+        
+        for result in results:
+            metadata = result.get('metadata', {})
+            matches = True
+            
+            for key, value in metadata_filter.items():
+                if key not in metadata:
+                    matches = False
+                    break
+                
+                metadata_value = metadata[key]
+                if isinstance(value, str) and isinstance(metadata_value, str):
+                    # Case-insensitive string matching
+                    if value.lower() not in metadata_value.lower():
+                        matches = False
+                        break
+                elif metadata_value != value:
+                    matches = False
+                    break
+            
+            if matches:
+                filtered_results.append(result)
+        
+        return filtered_results
+
+    def _get_assets_by_criteria_fallback(self, criteria: Dict[str, Any], limit: int) -> List[Document]:
+        """
+        Fallback method to get assets by criteria.
+        """
+        # Use a generic query to get many documents, then filter
+        generic_embedding = self.embedder.embed_query("architecture demo platform solution")
+        if not generic_embedding:
+            return []
+        
+        results = self.vector_store.search(generic_embedding, limit * 2)
+        filtered_results = self._manual_metadata_filter(results, criteria)
+        
+        documents = []
+        for result in filtered_results[:limit]:
+            doc = Document(
+                page_content=result['document'],
+                metadata=result['metadata']
+            )
+            documents.append(doc)
+        
+        return documents
+
+    def get_metadata_summary(self) -> Dict[str, Any]:
+        """
+        Get a summary of available metadata values for filtering.
+        
+        Returns:
+            Dictionary with unique values for each metadata field
+        """
+        # This would require getting all documents and analyzing their metadata
+        # For now, return the known metadata fields based on your file structure
+        return {
+            'product_types': ['Demo', 'Portfolio Architecture', 'AIBlueprint'],
+            'platforms': ['Azure', 'AWS', 'Cloud', 'OpenShift', 'RHEL'],
+            'solutions': ['Automation', 'AI', 'ApplicationPlatform', 'Data'],
+            'verticals': ['Healthcare', 'Financial', 'Retail', 'Manufacturing', 'All'],
+            'asset_types': ['demo', 'architecture']
+        } 

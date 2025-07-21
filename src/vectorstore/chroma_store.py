@@ -114,20 +114,134 @@ class ChromaStore:
             
             # Format results
             search_results = []
-            for i in range(len(results['ids'][0])):
-                result = {
-                    'id': results['ids'][0][i],
-                    'document': results['documents'][0][i],
-                    'metadata': results['metadatas'][0][i],
-                    'distance': results['distances'][0][i],
-                    'similarity': 1 - results['distances'][0][i]  # Convert distance to similarity
-                }
-                search_results.append(result)
+            if results and results.get('ids') and len(results['ids']) > 0:
+                for i in range(len(results['ids'][0])):
+                    result = {
+                        'id': results['ids'][0][i],
+                        'document': results['documents'][0][i],
+                        'metadata': results['metadatas'][0][i],
+                        'distance': results['distances'][0][i],
+                        'similarity': 1 - results['distances'][0][i]  # Convert distance to similarity
+                    }
+                    search_results.append(result)
             
             return search_results
             
         except Exception as e:
             print(f"Error searching ChromaDB: {str(e)}")
+            return []
+
+    def search_with_metadata_filter(self, query_embedding: List[float], 
+                                   metadata_filter: Dict[str, Any], 
+                                   top_k: int = 20) -> List[Dict[str, Any]]:
+        """
+        Search for similar documents using embedding with metadata filtering.
+        
+        Args:
+            query_embedding: Query embedding vector
+            metadata_filter: Dictionary of metadata filters (e.g., {'product_type': 'Demo'})
+            top_k: Number of results to return
+            
+        Returns:
+            List of search results with documents and metadata
+        """
+        try:
+            # Build ChromaDB where clause from metadata filter
+            if len(metadata_filter) == 1:
+                # Single filter
+                key, value = next(iter(metadata_filter.items()))
+                if isinstance(value, str):
+                    where_clause = {key: {"$eq": value}}
+                else:
+                    where_clause = {key: value}
+            else:
+                # Multiple filters - use $and operator
+                conditions = []
+                for key, value in metadata_filter.items():
+                    if isinstance(value, str):
+                        conditions.append({key: {"$eq": value}})
+                    else:
+                        conditions.append({key: value})
+                where_clause = {"$and": conditions}
+            
+            results = self.collection.query(
+                query_embeddings=[query_embedding],
+                where=where_clause,
+                n_results=top_k,
+                include=["documents", "metadatas", "distances"]
+            )
+            
+            # Format results
+            search_results = []
+            if results and results.get('ids') and len(results['ids']) > 0:
+                for i in range(len(results['ids'][0])):
+                    result = {
+                        'id': results['ids'][0][i],
+                        'document': results['documents'][0][i],
+                        'metadata': results['metadatas'][0][i],
+                        'distance': results['distances'][0][i],
+                        'similarity': 1 - results['distances'][0][i]
+                    }
+                    search_results.append(result)
+            
+            print(f"Found {len(search_results)} documents matching metadata filter: {metadata_filter}")
+            return search_results
+            
+        except Exception as e:
+            print(f"Error searching ChromaDB with metadata filter: {str(e)}")
+            return []
+
+    def get_documents_by_metadata(self, metadata_filter: Dict[str, Any], 
+                                 limit: int = 50) -> List[Dict[str, Any]]:
+        """
+        Get documents that match specific metadata criteria without similarity search.
+        
+        Args:
+            metadata_filter: Dictionary of metadata filters
+            limit: Maximum number of results to return
+            
+        Returns:
+            List of documents matching the metadata filter
+        """
+        try:
+            # Build where clause
+            if len(metadata_filter) == 1:
+                # Single filter
+                key, value = next(iter(metadata_filter.items()))
+                if isinstance(value, str):
+                    where_clause = {key: {"$eq": value}}
+                else:
+                    where_clause = {key: value}
+            else:
+                # Multiple filters - use $and operator
+                conditions = []
+                for key, value in metadata_filter.items():
+                    if isinstance(value, str):
+                        conditions.append({key: {"$eq": value}})
+                    else:
+                        conditions.append({key: value})
+                where_clause = {"$and": conditions}
+            
+            results = self.collection.get(
+                where=where_clause,
+                limit=limit,
+                include=["documents", "metadatas"]
+            )
+            
+            documents = []
+            for i in range(len(results['ids'])):
+                doc = {
+                    'id': results['ids'][i],
+                    'document': results['documents'][i],
+                    'metadata': results['metadatas'][i]
+                }
+                documents.append(doc)
+            
+            print(f"Found {len(documents)} documents matching metadata filter: {metadata_filter}")
+            return documents
+            
+        except Exception as e:
+            print(f"Error getting documents by metadata: {str(e)}")
             return []
     
     def get_collection_info(self) -> Dict[str, Any]:
