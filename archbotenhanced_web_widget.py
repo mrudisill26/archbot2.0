@@ -1119,7 +1119,12 @@ Requirements:
         # Handle specificity mismatch
         if specificity_mismatch["has_mismatch"]:
             missing_terms_str = ", ".join(specificity_mismatch["missing_terms"])
-            honest_intro = f"I don't have assets specifically for **{missing_terms_str}**, but here are related {doc_count} assets that might help:"
+            # For specificity mismatches, limit to 2 assets to stay focused
+            mismatch_count = min(doc_count, 2)
+            if mismatch_count == 1:
+                honest_intro = f"I don't have assets specifically for **{missing_terms_str}**, but here is 1 related asset that might help:"
+            else:
+                honest_intro = f"I don't have assets specifically for **{missing_terms_str}**, but here are {mismatch_count} related assets that might help:"
             
             full_prompt = f"""{template['system_prompt']}
 
