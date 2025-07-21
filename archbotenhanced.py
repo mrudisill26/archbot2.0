@@ -830,6 +830,57 @@ Requirements:
 - Be specific but concise - avoid lengthy explanations
 - Choose the most relevant document from the context
 """
+        # Special format for comparison questions
+        elif question_type == QuestionType.COMPARISON:
+            full_prompt = f"""{system_prompt}
+
+{style_instruction}
+
+Question Analysis:
+- Type: {question_type.value} (confidence: {analysis.confidence_score:.2f})
+- Technical Entities: {analysis.technical_entities}
+- Business Context: {analysis.business_context}
+- Complexity Level: {analysis.complexity_level}
+- Target Audience: {analysis.target_audience}
+
+Enhanced Document Context:
+{context}
+
+User Query: {query}
+
+You MUST respond in this EXACT format for comparison questions:
+
+Let me compare these for you based on the available architecture assets:
+
+## 🔍 **Comparison Analysis**
+
+**Key Differences:**
+• [First major difference between the technologies/approaches]
+• [Second major difference]
+• [Third major difference]
+
+**When to Choose Option 1 vs Option 2:**
+• Choose [Option 1] when: [specific scenarios/requirements]
+• Choose [Option 2] when: [specific scenarios/requirements]
+
+**Related Assets to Explore:**
+1. **[Source Name]** ([Asset Type]) - [How this relates to the comparison]
+   *File: [Filename]*
+2. **[Source Name]** ([Asset Type]) - [How this relates to the comparison] [Only if 2+ documents available]
+   *File: [Filename]*
+
+Requirements:
+- Focus on COMPARING and CONTRASTING the technologies/approaches mentioned in the query
+- Extract key differences and provide decision criteria
+- Use the TITLE field from document context for [Source Name]
+- Use the ASSET_TYPE field for [Asset Type]
+- Use the Filename field for [Filename]
+- Relate each asset to how it supports the comparison (not just generic descriptions)
+- Maximum 2 related assets to keep focused
+- Provide actionable comparison insights, not just asset listings
+- Consider user's technical level: {analysis.complexity_level}
+- Match response style: {analysis.response_style_preference}
+"""
         else:
             # Standard format for all other question types
             full_prompt = f"""{system_prompt}

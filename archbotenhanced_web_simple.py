@@ -884,6 +884,10 @@ Summary should focus on what the {demo_or_arch} demonstrates or shows, nothing e
             response = self._generate_conversational_demo_description_response(
                 query, analysis, context, conversation_context, is_followup
             )
+        elif question_type == QuestionType.COMPARISON:
+            response = self._generate_conversational_comparison_response(
+                query, analysis, context, conversation_context, is_followup, ranked_docs_profiles
+            )
         else:
             response = self._generate_conversational_standard_response(
                 query, analysis, context, conversation_context, is_followup, template, ranked_docs_profiles
@@ -973,6 +977,80 @@ Requirements:
         
         response = self.llm_client.generate_response(full_prompt, max_tokens=500)
         return response if response else "Error generating demo description response"
+    
+    def _generate_conversational_comparison_response(self, query: str, analysis, context: str,
+                                                   conversation_context: str, is_followup: bool, ranked_docs_profiles) -> str:
+        """Generate conversational comparison response"""
+        
+        conversation_prefix = ""
+        if is_followup and conversation_context:
+            conversation_prefix = "Building on our previous discussion, "
+        
+        # Extract comparison entities from query
+        comparison_terms = []
+        query_lower = query.lower()
+        
+        # Common comparison patterns
+        if ' vs ' in query_lower or ' versus ' in query_lower:
+            parts = query_lower.replace(' versus ', ' vs ').split(' vs ')
+            if len(parts) == 2:
+                comparison_terms = [parts[0].strip(), parts[1].strip()]
+        elif ' and ' in query_lower and ('compare' in query_lower or 'difference' in query_lower):
+            # Handle "compare X and Y" format
+            import re
+            match = re.search(r'compare\s+(.+?)\s+and\s+(.+?)(?:\s|$)', query_lower)
+            if match:
+                comparison_terms = [match.group(1).strip(), match.group(2).strip()]
+        
+        # Build comparison prompt
+        full_prompt = f"""You are a technology analyst having a conversation with a user. 
+Provide a natural, conversational comparison analysis.
+
+{conversation_prefix}
+
+Previous Conversation Context:
+{conversation_context}
+
+Enhanced Document Context:
+{context}
+
+Current Query: {query}
+
+You MUST respond in this EXACT format for comparison questions:
+
+{conversation_prefix}Let me compare these for you based on the available architecture assets:
+
+## 🔍 **Comparison Analysis**
+
+**Key Differences:**
+• [First major difference between the technologies/approaches]
+• [Second major difference]
+• [Third major difference]
+
+**When to Choose Option 1 vs Option 2:**
+• Choose [Option 1] when: [specific scenarios/requirements]
+• Choose [Option 2] when: [specific scenarios/requirements]
+
+**Related Assets to Explore:**
+1. **[Source Name]** ([Asset Type]) - [How this relates to the comparison]
+   *File: [Filename]*
+2. **[Source Name]** ([Asset Type]) - [How this relates to the comparison] [Only if 2+ documents available]
+   *File: [Filename]*
+
+Requirements:
+- Be conversational and reference previous context when appropriate
+- Focus on COMPARING and CONTRASTING the technologies/approaches mentioned in the query
+- Extract key differences and provide decision criteria
+- Use the TITLE field from document context for [Source Name]
+- Use the ASSET_TYPE field for [Asset Type]
+- Use the Filename field for [Filename]
+- Relate each asset to how it supports the comparison (not just generic descriptions)
+- Maximum 2 related assets to keep focused
+- Provide actionable comparison insights, not just asset listings
+"""
+        
+        response = self.llm_client.generate_response(full_prompt, max_tokens=1500)
+        return response if response else "Error generating comparison response"
     
     def _generate_conversational_standard_response(self, query: str, analysis, context: str,
                                                  conversation_context: str, is_followup: bool, template: Dict, ranked_docs_profiles) -> str:
