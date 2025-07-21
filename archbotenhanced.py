@@ -850,34 +850,27 @@ User Query: {query}
 
 You MUST respond in this EXACT format for comparison questions:
 
-Let me compare these for you based on the available architecture assets:
+Here's a quick comparison:
 
-## 🔍 **Comparison Analysis**
+**When to Choose Each:**
+• Choose [Option 1] when: [specific scenario in 5-8 words]
+• Choose [Option 2] when: [specific scenario in 5-8 words]
 
-**Key Differences:**
-• [First major difference between the technologies/approaches]
-• [Second major difference]
-• [Third major difference]
-
-**When to Choose Option 1 vs Option 2:**
-• Choose [Option 1] when: [specific scenarios/requirements]
-• Choose [Option 2] when: [specific scenarios/requirements]
-
-**Related Assets to Explore:**
-1. **[Source Name]** ([Asset Type]) - [How this relates to the comparison]
+**Related Assets:**
+1. **[Source Name]** ([Asset Type]) - [3-4 word explanation]
    *File: [Filename]*
-2. **[Source Name]** ([Asset Type]) - [How this relates to the comparison] [Only if 2+ documents available]
+2. **[Source Name]** ([Asset Type]) - [3-4 word explanation] [Only if 2+ documents available]
    *File: [Filename]*
 
 Requirements:
-- Focus on COMPARING and CONTRASTING the technologies/approaches mentioned in the query
-- Extract key differences and provide decision criteria
+- Focus ONLY on decision criteria - when to choose what
+- Keep decision criteria to 5-8 words each
 - Use the TITLE field from document context for [Source Name]
 - Use the ASSET_TYPE field for [Asset Type]
 - Use the Filename field for [Filename]
-- Relate each asset to how it supports the comparison (not just generic descriptions)
+- Asset explanations must be 3-4 words maximum
 - Maximum 2 related assets to keep focused
-- Provide actionable comparison insights, not just asset listings
+- Be concise and actionable
 - Consider user's technical level: {analysis.complexity_level}
 - Match response style: {analysis.response_style_preference}
 """

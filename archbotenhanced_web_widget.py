@@ -949,9 +949,9 @@ Requirements:
             if match:
                 comparison_terms = [match.group(1).strip(), match.group(2).strip()]
         
-        # Build comparison prompt
+                 # Build comparison prompt
         full_prompt = f"""You are a technology analyst having a conversation with a user. 
-Provide a natural, conversational comparison analysis.
+Provide a concise, focused comparison.
 
 {conversation_prefix}
 
@@ -965,35 +965,28 @@ Current Query: {query}
 
 You MUST respond in this EXACT format for comparison questions:
 
-{conversation_prefix}Let me compare these for you based on the available architecture assets:
+{conversation_prefix}Here's a quick comparison:
 
-## 🔍 **Comparison Analysis**
+**When to Choose Each:**
+• Choose [Option 1] when: [specific scenario in 5-8 words]
+• Choose [Option 2] when: [specific scenario in 5-8 words]
 
-**Key Differences:**
-• [First major difference between the technologies/approaches]
-• [Second major difference]
-• [Third major difference]
-
-**When to Choose Option 1 vs Option 2:**
-• Choose [Option 1] when: [specific scenarios/requirements]
-• Choose [Option 2] when: [specific scenarios/requirements]
-
-**Related Assets to Explore:**
-1. [**[Source Name]**]([URL]) ([Asset Type]) - [How this relates to the comparison]
-2. [**[Source Name]**]([URL]) ([Asset Type]) - [How this relates to the comparison] [Only if 2+ documents available]
+**Related Assets:**
+1. [**[Source Name]**]([URL]) ([Asset Type]) - [3-4 word explanation]
+2. [**[Source Name]**]([URL]) ([Asset Type]) - [3-4 word explanation] [Only if 2+ documents available]
 
 Note: If no URL is available for a document (URL field is empty), use **[Source Name]** instead of the link format.
 
 Requirements:
 - Be conversational and reference previous context when appropriate
-- Focus on COMPARING and CONTRASTING the technologies/approaches mentioned in the query
-- Extract key differences and provide decision criteria
+- Focus ONLY on decision criteria - when to choose what
+- Keep decision criteria to 5-8 words each
 - Use the TITLE field from document context for [Source Name]
 - Use the exact URL field from document context for [URL] - do not modify it
 - Use the ASSET_TYPE field for [Asset Type]
-- Relate each asset to how it supports the comparison (not just generic descriptions)
+- Asset explanations must be 3-4 words maximum
 - Maximum 2 related assets to keep focused
-- Provide actionable comparison insights, not just asset listings
+- Be concise and actionable
 """
         
         response = self.llm_client.generate_response(full_prompt, max_tokens=1500)
