@@ -158,41 +158,64 @@ BUSINESS_CONTEXT_PATTERNS = {
 # Question type detection patterns
 QUESTION_TYPE_PATTERNS = {
     QuestionType.DEMO_REQUEST: [
-        r'\b(give me.*demo|show me.*demo|i want.*demo|i need.*demo|find.*demo|looking for.*demo|search.*demo|demo.*for|demonstrations.*for)\b',
-        r'\b(working example|hands.?on|try|test|proof of concept|poc)\b'
+        r'\b(?:show me|give me|find|get|need|want|looking for|search for)\b.*\b(?:demo|demonstration|example|tutorial|guide|walkthrough|poc|proof of concept)\b',
+        r'\bdemo\b.*\b(?:for|about|on|with|using|involving)\b',
+        r'\b(?:ansible|openshift|kubernetes|container|cloud|aws|azure|automation|security|monitoring)\b.*\bdemo\b',
+        r'\bhow to\b.*\b(?:demo|demonstrate|show|implement|setup|deploy|configure)\b'
     ],
+    
     QuestionType.DEMO_DESCRIPTION: [
-        r'\b(what is .* demo about|what does .* demo do|tell me about .* demo|describe .* demo|what is that demo|what does that demo|what is this demo|what does this demo)\b',
-        r'\b(what is (the |a )?[\w\s]+ demo(?!\s+(for|about|that|which)))\b',
-        r'\b(what does (the |a )?[\w\s]+ demo(?!\s+(for|about|that|which)))\b',
-        r'\b(learn more about .* demo|want to learn more about .* demo|tell me more about .* demo)\b',
-        r'\b(learn more about .* architecture|want to learn more about .* architecture|tell me more about .* architecture)\b',
-        r'\b(learn more about that demo|learn more about that architecture|learn more about this demo|learn more about this architecture)\b'
+        r'\bwhat\s+is\s+(?:the\s+)?(.+?)\s+(?:demo|architecture|solution|pattern)\s+(?:about|for)?\??$',
+        r'\btell me about\s+(?:the\s+)?(.+?)\s+(?:demo|architecture|solution|pattern)',
+        r'\blearn more about\s+(?:the\s+)?(.+?)\s+(?:demo|architecture|solution|pattern)',
+        r'\bdescribe\s+(?:the\s+)?(.+?)\s+(?:demo|architecture|solution|pattern)',
+        r'\bexplain\s+(?:the\s+)?(.+?)\s+(?:demo|architecture|solution|pattern)',
+        # ADD THESE NEW PATTERNS:
+        r'\bwhat\s+does\s+(?:the\s+)?(.+?)\s+(?:mean|refer to|involve|include|cover)\??$',
+        r'\bwhat\s+does\s+(?:the\s+)?(.+?)\s+(?:demo|architecture|solution|pattern)\s+(?:mean|refer to|involve|include|cover)\??$',
+        r'\bwhat\s+is\s+meant\s+by\s+(?:the\s+)?(.+?)(?:\s+(?:demo|architecture|solution|pattern))?\??$'
     ],
+    
     QuestionType.HOW_TO_GUIDE: [
         r'\b(how to|how do|how can|steps to|guide|tutorial|walkthrough|implement|setup|configure|deploy|install)\b'
     ],
+    
     QuestionType.WHAT_IS_EXPLANATION: [
-        r'\b(what is|what are|explain|definition|overview|introduction|basics|fundamentals|describe)\b'
+        r'\bwhat\s+is\s+(.+?)\??$',
+        r'\bdefine\s+(.+?)$',
+        r'\bexplain\s+(.+?)$',
+        r'\btell me about\s+(.+?)$',
+        r'\bdescribe\s+(.+?)$',
+        # ADD THESE NEW PATTERNS:
+        r'\bwhat\s+does\s+(.+?)\s+(?:mean|refer to|involve|include|cover)\??$',
+        r'\bwhat\s+is\s+meant\s+by\s+(.+?)\??$',
+        r'\bwhat\s+are\s+(.+?)\??$'
     ],
+    
     QuestionType.COMPARISON: [
         r'\b(compare|versus|vs\.?|difference|better|which|alternatives|options|pros and cons|choose between)\b'
     ],
+    
     QuestionType.BEST_PRACTICES: [
         r'\b(best practices|recommendations|guidelines|standards|patterns|principles|conventions|methodology)\b'
     ],
+    
     QuestionType.TROUBLESHOOTING: [
         r'\b(troubleshoot|problem|issue|error|fix|debug|resolve|solution|help|broken|not working)\b'
     ],
+    
     QuestionType.IMPLEMENTATION: [
         r'\b(implement|build|create|develop|architect|design|plan|strategy|construct)\b'
     ],
+    
     QuestionType.TECHNOLOGY_SELECTION: [
         r'\b(choose|select|decision|evaluate|assess|which technology|tool selection|recommend)\b'
     ],
+    
     QuestionType.ARCHITECTURE_REVIEW: [
         r'\b(review|evaluate|assess|analyze|audit|validate|architecture review)\b'
     ],
+    
     QuestionType.METADATA_FILTER: [
         r'\b(show me assets that are|assets that are|find assets that are|list assets that are|filter by|assets on|hosted on)\b',
         r'\b(solution patterns|architecture patterns|portfolio architectures|demos|on cloud|on azure|on aws)\b',

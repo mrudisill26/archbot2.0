@@ -660,7 +660,18 @@ class ArchBotWeb(ArchBotTwoEnhanced):
             'want to learn more about that demo',
             'want to learn more about that architecture',
             'tell me more about that demo',
-            'tell me more about that architecture'
+            'tell me more about that architecture',
+            # Add colloquial variations
+            'whats that demo about',
+            'whats that architecture about',
+            'what\'s that demo about',
+            'what\'s that architecture about',
+            'whats that about',
+            'what\'s that about',
+            'that demo about',
+            'that architecture about',
+            'about that demo',
+            'about that architecture'
         ]
         
         return any(pattern in query_lower for pattern in demo_summary_patterns)
@@ -685,12 +696,29 @@ class ArchBotWeb(ArchBotTwoEnhanced):
         else:
             # Look for conversational patterns like "check out this architecture: Name (architecture)"
             architecture_patterns = [
+                # Handle bold markdown format: **Name** (type)
+                r'check out this architecture: \*\*([^*]+)\*\* \(architecture\)',
+                r'check out this demo: \*\*([^*]+)\*\* \(demo\)',
+                r'check out this architecture: \[?\*\*([^*]+)\*\*\]?\([^)]+\) \(architecture\)',
+                r'check out this demo: \[?\*\*([^*]+)\*\*\]?\([^)]+\) \(demo\)',
+                
+                # Handle link format: [**Name**](URL) (type)
+                r'check out this architecture: \[\*\*([^*]+)\*\*\]\([^)]+\) \(architecture\)',
+                r'check out this demo: \[\*\*([^*]+)\*\*\]\([^)]+\) \(demo\)',
+                
+                # Original patterns for backward compatibility
                 r'check out this architecture: ([^(]+) \(architecture\)',
                 r'check out this demo: ([^(]+) \(demo\)',
                 r'\[?\*?\*?([^*\]]+)\*?\*?\]?\([^)]+\) \(architecture\)',
                 r'\[?\*?\*?([^*\]]+)\*?\*?\]?\([^)]+\) \(demo\)',
                 r'architecture: ([^(]+) \(architecture\)',
-                r'demo: ([^(]+) \(demo\)'
+                r'demo: ([^(]+) \(demo\)',
+                
+                # Handle "If you want to learn more" pattern specifically
+                r'If you want to learn more, check out this architecture: \*\*([^*]+)\*\* \(architecture\)',
+                r'If you want to learn more, check out this demo: \*\*([^*]+)\*\* \(demo\)',
+                r'If you want to learn more, check out this architecture: \[\*\*([^*]+)\*\*\]\([^)]+\) \(architecture\)',
+                r'If you want to learn more, check out this demo: \[\*\*([^*]+)\*\*\]\([^)]+\) \(demo\)'
             ]
             
             for pattern in architecture_patterns:
